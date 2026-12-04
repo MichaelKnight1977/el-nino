@@ -1,0 +1,94 @@
+// Kalibrierung der Modellfaktoren an allen Messwerten in daten/messreihen.js.
+// Aufruf (im Ordner skripte): /System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc -m kalibrieren.js
+// Gibt die gefundenen Werte und den Abgleich je Messwert aus. Übernommen werden sie von Hand in js/modell.js, daten/regionen.js und js/szenarien.js.
+
+import { simuliere, FAKTOREN } from '../js/modell.js';
+import { wendeSzenarioAn } from '../js/szenarien.js';
+import { MESSREIHEN } from '../daten/messreihen.js';
+import { REGIONEN } from '../daten/regionen.js';
+const EV = ['1997_98', '2017', '2023'];
+const lg = (a, b) => Math.log((a + 20) / (b + 20));
+// Parameter: [name, start, min, max]
+const ANDEN = { tumbes: 0.3, piura: 0.5, lambayeque: 0.6, la_libertad: 1, el_oro: 0.5, guayas: 0.5, manabi: 0.2 };
+const P = [
+  ['regenFaktor', 234, 40, 1500], ['regenMax', 1000, 200, 2000], ['regenSchwelle', 24.1, 22, 29],
+  ['s4', 0.5, 0.2, 1], ['s1011', 0.3, 0.05, 1], ['anden', 20, 0.5, 500],
+  ['kv2017', 1.2, 0.5, 5], ['a_la_libertad', 1, 0.2, 15], ['a_piura', 0.5, 0.05, 20], ['kv2023', 1, 1, 1],
+  ...REGIONEN.map((r) => [`m_${r.id}`, 1.5, 0.2, 6]),
+  ...REGIONEN.map((r) => [`g_${r.id}`, r.abflussGrenze, 10, 3000]),
+];
+function baue(x) {
+  const v = Object.fromEntries(P.map(([n], i) => [n, x[i]]));
+  const F = { ...FAKTOREN, regenMax: v.regenMax, messKueste: 1, andenFaktor: v.anden, regenFaktor: v.regenFaktor, regenSchwelle: v.regenSchwelle,
+    saison: FAKTOREN.saison.map((s, m) => (m === 4 ? v.s4 : m === 10 || m === 11 ? v.s1011 : s)) };
+  const R = REGIONEN.map((r) => ({ ...r, abflussGrenze: v[`g_${r.id}`], messFaktor: v[`m_${r.id}`], andenAnteil: r.id === 'la_libertad' ? v.a_la_libertad : r.id === 'piura' ? v.a_piura : ANDEN[r.id] }));
+  return { F, R, v };
+}
+export function bewerte(x, ausgabe = false) {
+  const { F, R, v } = baue(x);
+  let f = 0; const zeilen = [];
+  for (const id of EV) {
+    const param = wendeSzenarioAn(id);
+    if (id === '2017') param.kuestenVerstaerkung = v.kv2017;
+    if (id === '2023') param.kuestenVerstaerkung = v.kv2023;
+    const e = simuliere(param, R, F);
+    const m = MESSREIHEN[id];
+    for (const [reg, reihe] of Object.entries(m.regen)) reihe.forEach((g, i) => {
+      if (g == null) return; const mod = e.regionen[reg].regen[i]; f += 3 * lg(mod, g) ** 2;
+      zeilen.push(`${id} regen ${reg} ${m.monate[i]} gem ${g} mod ${mod.toFixed(0)}`);
+    });
+    for (const s of m.regenSummen) {
+      const a = m.monate.indexOf(s.von), b = m.monate.indexOf(s.bis);
+      const mod = e.regionen[s.region].regen.slice(a, b + 1).reduce((p, q) => p + q, 0);
+      f += (s.ungefaehr ? 1 : 2) * lg(mod, s.mm) ** 2; zeilen.push(`${id} summe ${s.region} gem ${s.mm} mod ${mod.toFixed(0)}`);
+    }
+    for (const k of m.kuesteSst) {
+      const reg = R.find((r) => r.id === k.region);
+      const a = m.monate.indexOf(k.von), b = m.monate.indexOf(k.bis);
+      let su = 0; for (let i = a; i <= b; i++) su += e.regionen[k.region].sst[i] - reg.sstKlima[e.monate[i]];
+      const mittel = su / (b - a + 1);
+      const d = mittel < k.min ? k.min - mittel : k.max !== null && mittel > k.max ? mittel - k.max : 0;
+      f += 1.5 * d * d; zeilen.push(`${id} kueste ${k.region} gem ${k.min}–${k.max} mod ${mittel.toFixed(2)}`);
+    }
+    for (const [reg, n] of Object.entries(m.betroffene)) {
+      const mod = Math.max(...e.regionen[reg].betroffene);
+      const pe = ['tumbes', 'piura', 'lambayeque', 'la_libertad'].includes(reg);
+      const d = Math.log((mod + 1000) / (n + 1000));
+      if (id === '1997_98' && pe) f += d < 0 ? d * d : Math.max(0, d - Math.log(4)) ** 2;
+      else f += (id === '1997_98' ? 0.5 : 1) * d * d; zeilen.push(`${id} betroffen ${reg} gem ${n} mod ${mod.toFixed(0)}`);
+    }
+    if (id === '2023') {
+      const pe = ['tumbes', 'piura', 'lambayeque', 'la_libertad'].reduce((q, r) => q + Math.max(...e.regionen[r].betroffene), 0);
+      f += 2 * Math.log(pe / 301000) ** 2; zeilen.push(`2023 betroffen Peru-4 Ziel ~301000 mod ${pe.toFixed(0)}`);
+    }
+  }
+  if (ausgabe) print(zeilen.join('\n'));
+  return f;
+}
+const START = {"regenFaktor": 371, "regenMax": 448, "regenSchwelle": 24.3, "s4": 0.48, "s1011": 0.32, "anden": 3.92, "kv2017": 1.23, "a_la_libertad": 1.29, "a_piura": 2.5, "kv2023": 1, "m_tumbes": 1.22, "m_piura": 3.34, "m_lambayeque": 1.51, "m_la_libertad": 3.18, "m_el_oro": 1.66, "m_guayas": 2.11, "m_manabi": 0.62, "g_tumbes": 259, "g_piura": 398, "g_lambayeque": 69, "g_la_libertad": 86, "g_el_oro": 656, "g_guayas": 907, "g_manabi": 462};
+let x = P.map((p) => START[p[0]] ?? p[1]);
+let best = bewerte(x);
+print('start', best.toFixed(3));
+function abstieg(x0) {
+  let x = x0.slice(), best = bewerte(x), schritt = 0.3;
+  for (let runde = 0; runde < 80; runde++) {
+    let besser = false;
+    for (let i = 0; i < P.length; i++) for (const s of [1 + schritt, 1 / (1 + schritt)]) {
+      const y = x.slice(); const [, , lo, hi] = P[i];
+      y[i] = P[i][0] === 'regenSchwelle' ? Math.min(hi, Math.max(lo, x[i] + (s > 1 ? 1 : -1) * schritt)) : Math.min(hi, Math.max(lo, x[i] * s));
+      const f = bewerte(y); if (f < best - 1e-9) { best = f; x = y; besser = true; }
+    }
+    if (!besser) { schritt /= 2; if (schritt < 0.005) break; }
+  }
+  return [x, best];
+}
+let zufall = 12345; const rnd = () => ((zufall = (zufall * 1103515245 + 12345) % 2147483648) / 2147483648);
+[x, best] = abstieg(x);
+for (let k = 0; k < 12; k++) {
+  const y = x.map((v, i) => { const [n, , lo, hi] = P[i]; return n === 'regenSchwelle' ? Math.min(hi, Math.max(lo, v + (rnd() - 0.5))) : Math.min(hi, Math.max(lo, v * Math.exp((rnd() - 0.5) * 0.6))); });
+  const [z, f] = abstieg(y);
+  if (f < best) { x = z; best = f; }
+}
+print('ende', best.toFixed(3));
+print(JSON.stringify(Object.fromEntries(P.map(([n], i) => [n, +x[i].toFixed(3)]))));
+bewerte(x, true);

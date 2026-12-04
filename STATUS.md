@@ -1,0 +1,25 @@
+# Projektstatus
+
+Stand: 04.12.2026
+
+Der Simulator ist fertig und nutzbar. Keine laufenden Arbeitssitzungen.
+
+## Nächste Schritte
+
+| Priorität | Schritt |
+| --------- | ------- |
+| 1 | Szenario 2026 monatlich nachführen: neuen NOAA-Wert in die Messreihe, Verläufe in `daten/varianten2026.js` an die nächste ENFEN-Mitteilung anpassen |
+| 2 | Nach der Regenzeit 2027 Regen und Betroffene mit den Meldungen von SENAMHI und INDECI abgleichen |
+| 3 | Fehlende Messwerte suchen, siehe [IDEEN.md](IDEEN.md) |
+
+## Zuletzt abgeschlossen
+
+- 04.12.2026: Reise aus Vault-Übersicht, README, Entwurf und Plan entfernt
+- 04.12.2026: Prüfung und Korrektur von Annahmen, Formeln und Ergebnissen, neue Kalibrierung
+- 04.12.2026: Reiter „Formeln“ und docs/Formeln.md
+- 04.12.2026: Szenario 2026 mit drei Verläufen ab Dezember
+- 04.12.2026: Repository auf GitHub und Projekt im Vault
+- 04.12.2026: Knöpfe und Pfeiltasten für Monat zurück und vor
+- 04.12.2026: Gestaltung geprüft und überarbeitet
+- 04.12.2026: Reiter „Grundlagen“
+- 04.12.2026: Messwerte in allen Diagrammen, Neukalibrierung

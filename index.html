@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Niño Peru</title>
+<meta name="description" content="Interaktives Modell: wie El Niño in Nordperu und Ecuador Regen, Überschwemmungen und Folgen für die Bevölkerung auslöst.">
+<link rel="stylesheet" href="css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-innen">
+    <div class="marke">
+      <h1 data-t="seite.titel">El Niño in Peru und Ecuador</h1>
+      <p class="unterzeile" data-t="seite.untertitel"></p>
+    </div>
+    <nav class="segment" role="tablist" data-t-aria="reiter.label" id="reiter">
+      <button role="tab" aria-selected="true" aria-controls="ansicht-simulation" data-ansicht="simulation" data-t="reiter.simulation">Simulation</button>
+      <button role="tab" aria-selected="false" aria-controls="ansicht-info" data-ansicht="info" data-t="reiter.info">Grundlagen</button>
+      <button role="tab" aria-selected="false" aria-controls="ansicht-formeln" data-ansicht="formeln" data-t="reiter.formeln">Formeln</button>
+      <button role="tab" aria-selected="false" aria-controls="ansicht-ereignisse" data-ansicht="ereignisse" data-t="reiter.ereignisse">Gemessene Werte</button>
+    </nav>
+    <div class="segment segment-klein" role="group" data-t-aria="sprache.label" id="sprachwahl">
+      <button data-sprache="de" aria-pressed="true">DE</button>
+      <button data-sprache="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="ansicht-info" class="ansicht" role="tabpanel" hidden>
+    <article class="info">
+      <header class="info-kopf">
+        <h2 data-t="info.titel"></h2>
+        <p class="einleitung" data-t="info.einleitung"></p>
+      </header>
+      <section class="info-abschnitt" id="info-normal">
+        <h3 data-t="info.normal.titel"></h3>
+        <p data-t="info.normal.p1"></p>
+        <p data-t="info.normal.p2"></p>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.normal.app1"></li>
+            <li data-t="info.normal.app2"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-probe="normal" data-t="info.normal.knopf1"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-entstehung">
+        <h3 data-t="info.entstehung.titel"></h3>
+        <p data-t="info.entstehung.p1"></p>
+        <p data-t="info.entstehung.p2"></p>
+        <figure class="schema" role="img" data-t-aria="info.schema.alt">
+          <div class="schema-paar">
+          <svg viewBox="0 0 340 210" aria-hidden="true">
+            <defs><marker id="spitze" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+            <g class="schema-feld">
+              <text class="schema-titel" x="10" y="16" data-t="info.schema.normal"></text>
+              <rect class="schema-meer" x="10" y="70" width="320" height="130" rx="6"/>
+              <path class="schema-warm" d="M10 70 H330 V76 Q200 80 120 100 Q60 118 10 122 Z"/>
+              <path class="schema-sprung" d="M10 150 Q150 140 250 100 Q300 82 330 78"/>
+              <path class="schema-pfeil" d="M300 46 H60" marker-end="url(#spitze)"/>
+              <text class="schema-text" x="180" y="35" text-anchor="middle" data-t="info.schema.passat"></text>
+              <path class="schema-wolke" d="M28 56 q4 -14 18 -10 q6 -10 18 -2 q12 -2 12 10 z"/>
+              <path class="schema-regen" d="M36 58 l-3 8 M46 58 l-3 8 M56 58 l-3 8"/>
+              <path class="schema-pfeil auf" d="M318 120 V84" marker-end="url(#spitze)"/>
+              <text class="schema-text" x="14" y="196" data-t="info.schema.asien"></text>
+              <text class="schema-text" x="326" y="196" text-anchor="end" data-t="info.schema.amerika"></text>
+              <text class="schema-text hell" x="40" y="96" data-t="info.schema.warm"></text>
+              <text class="schema-text" x="200" y="160" data-t="info.schema.kalt"></text>
+            </g>
+          </svg>
+          <svg viewBox="0 0 340 210" aria-hidden="true">
+            <g class="schema-feld">
+              <text class="schema-titel" x="10" y="16" data-t="info.schema.elnino"></text>
+              <rect class="schema-meer" x="10" y="70" width="320" height="130" rx="6"/>
+              <path class="schema-warm" d="M10 70 H330 V100 Q250 104 160 104 Q80 104 10 106 Z"/>
+              <path class="schema-sprung" d="M10 128 Q170 120 330 118"/>
+              <path class="schema-pfeil schwach" d="M220 46 H140" marker-end="url(#spitze)"/>
+              <text class="schema-text" x="180" y="35" text-anchor="middle" data-t="info.schema.passatSchwach"></text>
+              <path class="schema-wolke" d="M266 56 q4 -14 18 -10 q6 -10 18 -2 q12 -2 12 10 z"/>
+              <path class="schema-regen" d="M274 58 l-3 8 M284 58 l-3 8 M294 58 l-3 8 M304 58 l-3 8"/>
+              <text class="schema-text" x="14" y="196" data-t="info.schema.asien"></text>
+              <text class="schema-text" x="326" y="196" text-anchor="end" data-t="info.schema.amerika"></text>
+              <text class="schema-text hell" x="120" y="90" data-t="info.schema.warm"></text>
+              <text class="schema-text" x="200" y="160" data-t="info.schema.kalt"></text>
+            </g>
+          </svg>
+          </div>
+          <figcaption class="klein leise" data-t="info.schema.legende"></figcaption>
+        </figure>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.entstehung.app1"></li>
+            <li data-t="info.entstehung.app2"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-probe="pazifik" data-t="info.entstehung.knopf1"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-arten">
+        <h3 data-t="info.arten.titel"></h3>
+        <p data-t="info.arten.p1"></p>
+        <p data-t="info.arten.p2"></p>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.arten.app1"></li>
+            <li data-t="info.arten.app2"></li>
+            <li data-t="info.arten.app3"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-probe="kueste" data-t="info.arten.knopf1"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-regen">
+        <h3 data-t="info.regen.titel"></h3>
+        <p data-t="info.regen.p1"></p>
+        <p data-t="info.regen.p2"></p>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.regen.app1"></li>
+            <li data-t="info.regen.app2"></li>
+            <li data-t="info.regen.app3"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-probe="e2017" data-t="info.regen.knopf1"></button>
+          <button type="button" class="probe-knopf" data-probe="versatz" data-t="info.regen.knopf2"></button>
+          <button type="button" class="probe-knopf" data-probe="trockenzeit" data-t="info.regen.knopf3"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-menschen">
+        <h3 data-t="info.menschen.titel"></h3>
+        <p data-t="info.menschen.p1"></p>
+        <p data-t="info.menschen.p2"></p>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.menschen.app1"></li>
+            <li data-t="info.menschen.app2"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-probe="vorsorge" data-t="info.menschen.knopf1"></button>
+          <button type="button" class="probe-knopf" data-probe="flussnaehe" data-t="info.menschen.knopf2"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-regionen">
+        <h3 data-t="info.regionen.titel"></h3>
+        <p data-t="info.regionen.p1"></p>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.regionen.app1"></li>
+            <li data-t="info.regionen.app2"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-probe="regionen" data-t="info.regionen.knopf1"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-messen">
+        <h3 data-t="info.messen.titel"></h3>
+        <p data-t="info.messen.p1"></p>
+        <p data-t="info.messen.p2"></p>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.messen.app1"></li>
+            <li data-t="info.messen.app2"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-ziel="ereignisse" data-t="info.messen.knopf1"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-jetzt">
+        <h3 data-t="info.jetzt.titel"></h3>
+        <p data-t="info.jetzt.p1"></p>
+        <div class="probe">
+          <p class="probe-titel" data-t="info.inapp"></p>
+          <ol>
+            <li data-t="info.jetzt.app1"></li>
+          </ol>
+          <div class="probe-knoepfe">
+          <button type="button" class="probe-knopf" data-probe="e2026" data-t="info.jetzt.knopf1"></button>
+          <button type="button" class="probe-knopf" data-probe="e2026warm" data-t="info.jetzt.knopf2"></button>
+          <button type="button" class="probe-knopf" data-probe="e2026schnell" data-t="info.jetzt.knopf3"></button>
+          </div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-bedienung">
+        <h3 data-t="info.bedienung.titel"></h3>
+        <dl class="info-liste">
+          <dt data-t="info.bedienung.szenario"></dt><dd data-t="info.bedienung.szenario.text"></dd>
+          <dt data-t="info.bedienung.regler"></dt><dd data-t="info.bedienung.regler.text"></dd>
+          <dt data-t="info.bedienung.zeit"></dt><dd data-t="info.bedienung.zeit.text"></dd>
+          <dt data-t="info.bedienung.karte"></dt><dd data-t="info.bedienung.karte.text"></dd>
+          <dt data-t="info.bedienung.kette"></dt><dd data-t="info.bedienung.kette.text"></dd>
+          <dt data-t="info.bedienung.diagramme"></dt><dd data-t="info.bedienung.diagramme.text"></dd>
+          <dt data-t="info.bedienung.formeln"></dt><dd data-t="info.bedienung.formeln.text"></dd>
+          <dt data-t="info.bedienung.ereignisse"></dt><dd data-t="info.bedienung.ereignisse.text"></dd>
+        </dl>
+        <div class="probe-knoepfe"><button type="button" class="probe-knopf" data-ziel="simulation" data-t="info.bedienung.knopf"></button></div>
+      </section>
+    </article>
+  </section>
+  <section id="ansicht-simulation" class="ansicht" role="tabpanel">
+    <div class="sim-raster">
+      <aside class="reglerleiste" id="regler"></aside>
+      <div class="sim-inhalt">
+        <div class="regionwahl">
+          <span class="etikett" data-t="region.titel"></span>
+          <div class="chips" id="regionwahl" role="radiogroup" data-t-aria="region.titel"></div>
+        </div>
+        <div class="zeitleiste">
+          <button type="button" class="abspielen" id="abspielen" aria-pressed="false">
+            <svg class="symbol-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg>
+            <svg class="symbol-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.5h2.5v9H4.5zM9 3.5h2.5v9H9z" fill="currentColor"/></svg>
+            <span data-t="zeit.abspielen"></span>
+          </button>
+          <input type="range" id="zeitregler" min="0" max="17" step="1" value="9" data-t-aria="zeit.regler">
+          <div class="schritt">
+            <button type="button" class="schritt-knopf" id="monat-zurueck" data-t-aria="zeit.zurueck" data-t-title="zeit.zurueck">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <output id="zeitwert" class="zeitwert" aria-live="polite"></output>
+            <button type="button" class="schritt-knopf" id="monat-vor" data-t-aria="zeit.vor" data-t-title="zeit.vor">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="buehne">
+          <div class="karte-flaeche" id="karte"></div>
+          <div class="kette" id="kette"></div>
+        </div>
+        <div class="diagramme" id="diagramme"></div>
+        <section class="erklaerung" id="erklaerung">
+          <h2 data-t="erkl.titel"></h2>
+          <p class="einleitung" data-t="erkl.einleitung"></p>
+          <p><button type="button" class="textknopf" data-ziel="info" data-t="erkl.grundlagen"></button></p>
+          <div class="erkl-raster">
+            <div><h3 data-t="erkl.wind.titel"></h3><p data-t="erkl.wind.text"></p></div>
+            <div><h3 data-t="erkl.meer.titel"></h3><p data-t="erkl.meer.text"></p></div>
+            <div><h3 data-t="erkl.regen.titel"></h3><p data-t="erkl.regen.text"></p></div>
+            <div><h3 data-t="erkl.fluesse.titel"></h3><p data-t="erkl.fluesse.text"></p></div>
+            <div><h3 data-t="erkl.menschen.titel"></h3><p data-t="erkl.menschen.text"></p></div>
+          </div>
+          <h3 class="begriffe-titel" data-t="real.titel"></h3>
+          <p class="einleitung" data-t="real.einleitung"></p>
+          <div class="erkl-raster">
+            <div><h3 data-t="real.gemessen.titel"></h3><p data-t="real.gemessen.text"></p></div>
+            <div><h3 data-t="real.simuliert.titel"></h3><p data-t="real.simuliert.text"></p></div>
+            <div><h3 data-t="real.szenarien.titel"></h3><p data-t="real.szenarien.text"></p></div>
+            <div><h3 data-t="real.waswaere.titel"></h3><p data-t="real.waswaere.text"></p></div>
+            <div><h3 data-t="real.grenzen.titel"></h3><p data-t="real.grenzen.text"></p></div>
+          </div>
+          <h3 class="begriffe-titel" data-t="erkl.begriffe"></h3>
+          <div class="begriffe">
+            <details><summary data-t="begriff.auftrieb"></summary><p data-t="begriff.auftrieb.text"></p></details>
+            <details><summary data-t="begriff.humboldt"></summary><p data-t="begriff.humboldt.text"></p></details>
+            <details><summary data-t="begriff.nino12"></summary><p data-t="begriff.nino12.text"></p></details>
+            <details><summary data-t="begriff.thermokline"></summary><p data-t="begriff.thermokline.text"></p></details>
+            <details><summary data-t="begriff.costero"></summary><p data-t="begriff.costero.text"></p></details>
+            <details><summary data-t="begriff.huaico"></summary><p data-t="begriff.huaico.text"></p></details>
+          </div>
+        </section>
+        <aside class="lage">
+          <h3 data-t="lage.titel"></h3>
+          <p data-t="lage.text1"></p>
+          <p data-t="lage.text2"></p>
+          <p class="klein leise" data-t="lage.quelle"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <section id="ansicht-ereignisse" class="ansicht" role="tabpanel" hidden>
+    <div class="ereignisse" id="ereignisse"></div>
+  </section>
+  <section id="ansicht-formeln" class="ansicht" role="tabpanel" hidden>
+    <div id="formeln"></div>
+  </section>
+</main>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

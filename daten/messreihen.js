@@ -1,0 +1,563 @@
+// Gemessene Werte je Ereignis. Erzeugt mit skripte/messreihen_aufbereiten.py. Quellen: daten/QUELLEN.md
+export const MESSREIHEN = {
+ "1997_98": {
+  "monate": [
+   "1997-06",
+   "1997-07",
+   "1997-08",
+   "1997-09",
+   "1997-10",
+   "1997-11",
+   "1997-12",
+   "1998-01",
+   "1998-02",
+   "1998-03",
+   "1998-04",
+   "1998-05",
+   "1998-06",
+   "1998-07",
+   "1998-08",
+   "1998-09",
+   "1998-10",
+   "1998-11"
+  ],
+  "sstAnomalie": [
+   2.79,
+   3.59,
+   3.71,
+   3.63,
+   3.57,
+   3.73,
+   3.73,
+   2.88,
+   1.91,
+   1.91,
+   2.34,
+   2.84,
+   1.92,
+   1.64,
+   1.12,
+   0.53,
+   0.79,
+   -0.17
+  ],
+  "sstVor": [
+   -0.45,
+   0.23,
+   0.8,
+   1.83
+  ],
+  "sstNach": [
+   0.24,
+   -0.69,
+   -0.42,
+   0.01
+  ],
+  "regen": {
+   "piura": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    412.2,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "guayas": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    549.4,
+    null,
+    null,
+    795.2,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "el_oro": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    390.8,
+    null,
+    null,
+    700.6,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "manabi": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    157.0,
+    null,
+    null,
+    null,
+    460.2,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "regenSummen": [
+   {
+    "region": "piura",
+    "von": "1997-12",
+    "bis": "1998-04",
+    "mm": 1802
+   },
+   {
+    "region": "tumbes",
+    "von": "1997-09",
+    "bis": "1998-04",
+    "mm": 3200
+   },
+   {
+    "region": "lambayeque",
+    "von": "1997-09",
+    "bis": "1998-04",
+    "mm": 380
+   }
+  ],
+  "betroffene": {
+   "tumbes": 32055,
+   "piura": 120637,
+   "lambayeque": 152305,
+   "la_libertad": 72306,
+   "el_oro": 7577,
+   "guayas": 36492,
+   "manabi": 26135
+  },
+  "untergrenze": [
+   "tumbes",
+   "piura",
+   "lambayeque",
+   "la_libertad"
+  ],
+  "kuesteSst": [
+   {
+    "region": "piura",
+    "von": "1997-12",
+    "bis": "1998-04",
+    "min": 8.0,
+    "max": null
+   }
+  ],
+  "folgen": [
+   {
+    "land": "PE",
+    "betroffene": null,
+    "obdachlose": 549000,
+    "haeuser": null,
+    "bruecken": 58,
+    "tote": 366,
+    "dengue": null
+   },
+   {
+    "land": "EC",
+    "betroffene": 63896,
+    "obdachlose": 29655,
+    "haeuser": null,
+    "bruecken": null,
+    "tote": 292,
+    "dengue": null
+   }
+  ],
+  "quellen": [
+   {
+    "de": "NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)",
+    "es": "NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)"
+   },
+   {
+    "de": "INDECI über Rocha 1998 und INDECI-Dokumentation: rund 549.000 damnificados, 366–374 Tote, rund 58 Brücken",
+    "es": "INDECI, citado por Rocha 1998 y documentación de INDECI: unos 549,000 damnificados, 366–374 fallecidos, unos 58 puentes"
+   },
+   {
+    "de": "OPS/WHO, Crónicas de desastres El Niño 1997–1998, Kap. 10 (Defensa Civil Ecuador): Betroffene je Provinz, 292 Tote",
+    "es": "OPS/OMS, Crónicas de desastres El Niño 1997–1998, cap. 10 (Defensa Civil Ecuador): afectados por provincia, 292 fallecidos"
+   },
+   {
+    "de": "Betroffene je Region Peru: INDECI (über Rocha, El Meganiño 1997-98) und PREDES (über Tapia 2004), jeweils der höhere Wert, eher Untergrenze",
+    "es": "Afectados por región en el Perú: INDECI (según Rocha, El Meganiño 1997-98) y PREDES (según Tapia 2004), se usa el valor mayor, más bien un mínimo"
+   },
+   {
+    "de": "Regen Piura Dez–Apr 1.802 mm: Takahashi 2004, Annales Geophysicae 22. Februar 1998 412 mm: OPS/WHO Crónicas, Kap. 4. Tumbes und Chiclayo Sep–Apr: SENAMHI über Rocha",
+    "es": "Lluvia en Piura dic–abr 1,802 mm: Takahashi 2004, Annales Geophysicae 22. Febrero de 1998 412 mm: OPS/OMS Crónicas, cap. 4. Tumbes y Chiclayo sep–abr: SENAMHI según Rocha"
+   },
+   {
+    "de": "Meer vor Paita Dez 1997–Apr 1998 über 29 °C, Abweichung über +8 °C: Takahashi 2004, Annales Geophysicae 22",
+    "es": "Mar frente a Paita dic 1997–abr 1998 sobre 29 °C, anomalía mayor a +8 °C: Takahashi 2004, Annales Geophysicae 22"
+   },
+   {
+    "de": "Regen Guayaquil, Machala, Portoviejo: INAMHI über CAF, El Fenómeno El Niño 1997-1998, Band Ecuador",
+    "es": "Lluvia en Guayaquil, Machala, Portoviejo: INAMHI según CAF, El Fenómeno El Niño 1997-1998, volumen Ecuador"
+   }
+  ]
+ },
+ "2017": {
+  "monate": [
+   "2016-06",
+   "2016-07",
+   "2016-08",
+   "2016-09",
+   "2016-10",
+   "2016-11",
+   "2016-12",
+   "2017-01",
+   "2017-02",
+   "2017-03",
+   "2017-04",
+   "2017-05",
+   "2017-06",
+   "2017-07",
+   "2017-08",
+   "2017-09",
+   "2017-10",
+   "2017-11"
+  ],
+  "sstAnomalie": [
+   0.37,
+   0.39,
+   0.4,
+   0.59,
+   0.48,
+   0.26,
+   0.42,
+   1.07,
+   1.14,
+   1.83,
+   0.77,
+   0.35,
+   -0.03,
+   -0.32,
+   -0.28,
+   -0.71,
+   -1.07,
+   -1.12
+  ],
+  "sstVor": [
+   1.01,
+   1.11,
+   0.45,
+   0.44
+  ],
+  "sstNach": [
+   -1.22,
+   -0.74,
+   -0.49,
+   -0.75
+  ],
+  "regen": {
+   "piura": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    78.6,
+    205.0,
+    481.0,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "regenSummen": [
+   {
+    "region": "tumbes",
+    "von": "2017-01",
+    "bis": "2017-03",
+    "mm": 750,
+    "ungefaehr": true
+   },
+   {
+    "region": "la_libertad",
+    "von": "2017-01",
+    "bis": "2017-03",
+    "mm": 300,
+    "ungefaehr": true
+   }
+  ],
+  "betroffene": {
+   "tumbes": 75084,
+   "piura": 464974,
+   "lambayeque": 182955,
+   "la_libertad": 466144
+  },
+  "untergrenze": [],
+  "kuesteSst": [
+   {
+    "region": "piura",
+    "von": "2017-02",
+    "bis": "2017-03",
+    "min": 5.0,
+    "max": 6.0
+   }
+  ],
+  "folgen": [
+   {
+    "land": "PE",
+    "betroffene": 1454051,
+    "obdachlose": 285453,
+    "haeuser": 66093,
+    "bruecken": 449,
+    "tote": 162,
+    "dengue": 64431
+   }
+  ],
+  "quellen": [
+   {
+    "de": "NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)",
+    "es": "NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)"
+   },
+   {
+    "de": "Regen Piura Januar–März 2017: MDPI Remote Sensing 14(4):824",
+    "es": "Lluvia en Piura enero–marzo de 2017: MDPI Remote Sensing 14(4):824"
+   },
+   {
+    "de": "Meer vor Paita und Talara Feb–Mär 2017: +5 bis +6 °C (ENFEN, Informe Técnico Extraordinario 001-2017)",
+    "es": "Mar frente a Paita y Talara feb–mar 2017: +5 a +6 °C (ENFEN, Informe Técnico Extraordinario 001-2017)"
+   },
+   {
+    "de": "Regensummen Tumbes und La Libertad Jan–Mär 2017: SENAMHI, Monitoreo de lluvias en el norte, aus der Karte abgelesen (ungefähr)",
+    "es": "Lluvia acumulada en Tumbes y La Libertad ene–mar 2017: SENAMHI, Monitoreo de lluvias en el norte, leída del mapa (aproximada)"
+   },
+   {
+    "de": "INDECI, Boletín Estadístico N°07 (Stand 04.07.2017): Betroffene und damnificados je Region und für Peru, 449 Brücken. INDECI August 2017: 162 Tote, 66.093 zerstörte Häuser, 64.431 Dengue-Fälle",
+    "es": "INDECI, Boletín Estadístico N°07 (al 04/07/2017): afectados y damnificados por región y para el Perú, 449 puentes. INDECI agosto de 2017: 162 fallecidos, 66,093 viviendas destruidas, 64,431 casos de dengue"
+   }
+  ]
+ },
+ "2023": {
+  "monate": [
+   "2022-06",
+   "2022-07",
+   "2022-08",
+   "2022-09",
+   "2022-10",
+   "2022-11",
+   "2022-12",
+   "2023-01",
+   "2023-02",
+   "2023-03",
+   "2023-04",
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11"
+  ],
+  "sstAnomalie": [
+   -1.41,
+   -1.16,
+   -0.57,
+   -1.12,
+   -1.81,
+   -1.36,
+   -0.3,
+   -0.24,
+   0.71,
+   1.52,
+   2.45,
+   2.02,
+   2.63,
+   3.21,
+   3.3,
+   2.82,
+   2.46,
+   2.22
+  ],
+  "sstVor": [
+   -1.43,
+   -0.66,
+   -1.42,
+   -1.42
+  ],
+  "sstNach": [
+   1.41,
+   0.83,
+   0.92,
+   0.28
+  ],
+  "regen": {},
+  "regenSummen": [],
+  "betroffene": {
+   "el_oro": 2355,
+   "guayas": 48012,
+   "manabi": 13635
+  },
+  "untergrenze": [],
+  "kuesteSst": [],
+  "folgen": [
+   {
+    "land": "PE",
+    "betroffene": 377199,
+    "obdachlose": 65289,
+    "haeuser": 6197,
+    "bruecken": 292,
+    "tote": 99,
+    "dengue": 222620
+   },
+   {
+    "land": "EC",
+    "betroffene": 134087,
+    "obdachlose": null,
+    "haeuser": 620,
+    "bruecken": null,
+    "tote": 37,
+    "dengue": null
+   }
+  ],
+  "quellen": [
+   {
+    "de": "NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)",
+    "es": "NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)"
+   },
+   {
+    "de": "COEN 24.04.2023 (über Infobae): 377.199 Betroffene, 65.289 damnificados, 99 Tote, 292 Brücken. INDECI 17.04.2023: 6.197 zerstörte Häuser. Keine Zahlen je Region gefunden",
+    "es": "COEN 24/04/2023 (según Infobae): 377,199 afectados, 65,289 damnificados, 99 fallecidos, 292 puentes. INDECI 17/04/2023: 6,197 viviendas destruidas. No se encontraron cifras por región"
+   },
+   {
+    "de": "Betroffene je Provinz Ecuador: SNGR SitRep 119 (01.01.–26.12.2023, ganzes Jahr)",
+    "es": "Afectados por provincia en Ecuador: SNGR SitRep 119 (01/01–26/12/2023, todo el año)"
+   },
+   {
+    "de": "CDC MMWR 73(4): 222.620 Dengue-Fälle in Peru bis 29.07.2023",
+    "es": "CDC MMWR 73(4): 222,620 casos de dengue en el Perú hasta el 29/07/2023"
+   },
+   {
+    "de": "SGR Ecuador SITREP 111 (01.01.–12.07.2023): 134.087 Betroffene, 37 Tote, 620 zerstörte Häuser",
+    "es": "SGR Ecuador SITREP 111 (01/01–12/07/2023): 134,087 afectados, 37 fallecidos, 620 viviendas destruidas"
+   }
+  ]
+ },
+ "2026": {
+  "monate": [
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11",
+   "2026-12",
+   "2027-01",
+   "2027-02",
+   "2027-03",
+   "2027-04",
+   "2027-05",
+   "2027-06",
+   "2027-07",
+   "2027-08",
+   "2027-09",
+   "2027-10",
+   "2027-11"
+  ],
+  "sstAnomalie": [
+   2.83,
+   3.56,
+   4.08,
+   4.69,
+   5.25,
+   5.68,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "sstVor": [
+   0.92,
+   1.29,
+   1.52,
+   1.81
+  ],
+  "sstNach": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "regen": {},
+  "regenSummen": [],
+  "betroffene": {},
+  "untergrenze": [],
+  "kuesteSst": [],
+  "folgen": [
+   {
+    "land": "EC",
+    "betroffene": 73295,
+    "obdachlose": 41454,
+    "haeuser": 98,
+    "bruecken": null,
+    "tote": 27,
+    "dengue": null
+   }
+  ],
+  "quellen": [
+   {
+    "de": "NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020), Stand November 2026",
+    "es": "NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020), a noviembre de 2026"
+   },
+   {
+    "de": "SNGR Ecuador über El Mercurio (29.08.–24.11.2026): 73.295 Betroffene, 41.454 damnificados, 27 Tote, 98 zerstörte Häuser",
+    "es": "SNGR Ecuador, según El Mercurio (29/08–24/11/2026): 73,295 afectados, 41,454 damnificados, 27 fallecidos, 98 viviendas destruidas"
+   },
+   {
+    "de": "Peru: noch keine Gesamtzahl. ENFEN Comunicado Oficial N° 21-2026 vom 30.11.2026",
+    "es": "Perú: aún no hay cifra consolidada. ENFEN Comunicado Oficial N° 21-2026 del 30/11/2026"
+   }
+  ]
+ }
+};

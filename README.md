@@ -1,0 +1,118 @@
+# El Niño in Peru und Ecuador
+
+## Letzte Änderungen
+
+| Datum      | Änderung |
+| ---------- | -------- |
+| 04.12.2026 | README: Server im Projektordner starten |
+| 04.12.2026 | Bezug zur Reise aus Vault-Übersicht, README, Entwurf und Plan entfernt |
+| 04.12.2026 | Prüfung von Annahmen, Formeln und Ergebnissen: Abkühlung 2017 nicht mehr verstärkt, Regler „Zeitpunkt“ nutzt echte Messwerte vor und nach dem Zeitfenster, Verläufe 2026 an die ICEN-Grenzen angepasst, Faktoren neu kalibriert, Texte und Quellen berichtigt, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Reiter neu geordnet (Simulation, Grundlagen, Formeln, Gemessene Werte), Hinweise zu Reisen entfernt |
+| 04.12.2026 | Reiter „Formeln“: alle Gleichungen des Modells mit Zeichen, Werten aus dem Modell und Links zu Wikipedia, dazu [docs/Formeln.md](docs/Formeln.md) für den Vault |
+| 04.12.2026 | Szenario 2026 mit drei Verläufen ab Dezember (länger warm, laut ENFEN, rasches Ende), Spanne in „Echte Ereignisse“, Obergrenze der Küstentemperatur, siehe [Varianten 2026](daten/QUELLEN.md#varianten-2026-s) |
+| 04.12.2026 | Repository auf GitHub, Projekt im Vault, README, STATUS, IDEEN und CLAUDE.md angelegt |
+| 04.12.2026 | Zeitleiste: Knöpfe und Pfeiltasten für einen Monat zurück und vor |
+| 04.12.2026 | Gestaltung geprüft: Schriftgrößen, Abstände, Umbrüche, kompakte Kopfleiste auf Tablet und Handy, Schema auf dem Handy lesbar |
+| 04.12.2026 | Reiter „Grundlagen“: was El Niño ist, wie er entsteht und wirkt, mit Knöpfen, die passende Szenarien im Simulator laden, siehe [Bedienung](#bedienung) |
+| 04.12.2026 | Messwerte in allen Diagrammen, Regler „Stärke“ und „Zeitpunkt“ für gemessene Ereignisse, Kalibrierung an Regen, Küstentemperatur und Betroffenen je Region, siehe [Quellen und Abgleich](daten/QUELLEN.md) |
+| 04.12.2026 | Erste Fassung: Rechenmodell, Szenarien, Karte, Wirkungskette, Verläufe, echte Ereignisse, DE/ES, siehe [Entwurf](docs/superpowers/specs/2026-12-04-el-nino-peru-simulation-design.md) und [Bauplan](docs/superpowers/plans/2026-12-04-el-nino-peru-simulator.md) |
+
+<details>
+<summary>Ältere Änderungen (0)</summary>
+<table>
+<tr><th>Datum</th><th>Änderung</th></tr>
+</table>
+</details>
+
+## Worum es geht
+
+Ein interaktiver Simulator, mit dem man El Niño an der Küste von Peru
+und Ecuador verstehen kann. Im Mittelpunkt stehen Regen, Überschwemmungen
+und die Folgen für Menschen. Dazu kommt der laufende starke El Niño
+2026/27.
+
+Die Oberfläche ist zweisprachig (Deutsch und Spanisch). Projektunterlagen
+sind auf Deutsch.
+
+## Stand
+
+Fertig und nutzbar. Vier Ansichten:
+
+- **Simulation**: Szenario und Regler links, dazu Karte, Wirkungskette
+  (Wind, Meer, Regen, Flüsse, Menschen) und Verläufe über 18 Monate mit
+  Messwerten zum Vergleich.
+- **Grundlagen**: Erklärung in neun Abschnitten, jeweils mit Knöpfen, die
+  den Simulator passend einstellen.
+- **Formeln**: alle Gleichungen des Modells mit Zeichen, aktuellen Werten
+  und Links. Dieselben Formeln für Obsidian in [docs/Formeln.md](docs/Formeln.md).
+- **Gemessene Werte**: 1997/98, 2017, 2023 und 2026, Messung neben Modell,
+  mit Quellen.
+
+85 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
+[IDEEN.md](IDEEN.md).
+
+## Starten
+
+Statische Seite ohne Build-Schritt. D3 7.9.0 kommt vom CDN, deshalb ist
+beim ersten Laden ein Netz nötig.
+
+```bash
+cd ~/ClaudeProjekte/el-niño
+python3 -m http.server 8000
+```
+
+Der Server zeigt den Ordner, in dem er gestartet wird. Läuft er in einem
+anderen Ordner, erscheint nur eine Dateiliste.
+
+Dann im Browser `http://localhost:8000` öffnen. Ein Doppelklick auf
+`index.html` reicht nicht, weil Browser ES-Module von `file://` sperren.
+
+## Bedienung
+
+- **Szenario**: Das Normaljahr stellt man frei ein. 1997/98, 2017 und
+  2023 rechnen mit der gemessenen Meerestemperatur im Gebiet Niño 1+2.
+  2026 rechnet bis November mit der Messung, danach wählt man einen von
+  drei Verläufen: länger warm, laut ENFEN oder rasches Ende.
+- **Regler**: Im freien Modus „Stärke El Niño“ (pazifikweit),
+  „Erwärmung vor der Küste“, Dauer und Beginn. Bei gemessenen Ereignissen
+  „Stärke“ (0–200 % der Messung) und „Zeitpunkt“ (±4 Monate). Immer:
+  Vorsorge und Anteil der Bevölkerung in Flussnähe.
+- **Zeit**: Region wählen, Monat mit Schieberegler, den Knöpfen ‹ › oder
+  den Pfeiltasten wechseln, oder die 18 Monate abspielen.
+- **Diagramme**: Punkte, Kästen und gestrichelte Linien sind Messwerte.
+
+## Aufbau
+
+| Ort | Inhalt |
+| --- | ------ |
+| `index.html`, `css/app.css` | Seite und Gestaltung (hell und dunkel) |
+| `js/modell.js` | Rechenmodell der Wirkungskette, Faktoren in `FAKTOREN` |
+| `js/formeln.js` | Formeln, Zeichen und Links für die Ansicht „Formeln“ |
+| `js/szenarien.js`, `js/proben.js` | Szenarien und Voreinstellungen der Knöpfe auf der Infoseite |
+| `js/ui/` | Regler, Karte, Wirkungskette, Diagramme, echte Ereignisse |
+| `js/texte.js` | alle Texte, Deutsch und Spanisch mit gleichen Schlüsseln |
+| `daten/` | Regionen, Karte, Messreihen, Kennzahlen, [Quellen](daten/QUELLEN.md) |
+| `skripte/` | Aufbereitung der Rohdaten und Kalibrierung |
+| `tests/` | eigene kleine Testumgebung |
+| `docs/superpowers/` | Entwurf und Bauplan |
+
+Rohdaten liegen unter `daten/roh/` und sind nicht im Repository.
+
+## Modell in Kürze
+
+Wind → Meerestemperatur → Regen → Abfluss und Überflutung → Betroffene,
+Monat für Monat über 18 Monate (Juni bis November des Folgejahres), für
+sieben Regionen: Tumbes, Piura, Lambayeque, La Libertad, El Oro, Guayas,
+Manabí. Gemessene Ereignisse werden von der gemessenen Niño-1+2-Abweichung
+angetrieben. Die Faktoren sind an Messwerten kalibriert
+(`skripte/kalibrieren.js`). Annahmen, Abgleich und bekannte Schwächen
+stehen in [daten/QUELLEN.md](daten/QUELLEN.md). Das Modell zeigt
+Größenordnungen, keine Vorhersage.
+
+## Tests
+
+```bash
+sh tests/lauf.sh
+```
+
+Läuft mit JavaScriptCore aus macOS, Node ist nicht nötig. Im Browser
+zeigt `tests/index.html` dieselben Tests.

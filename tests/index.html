@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests</title>
+<style>body{font:14px/1.5 ui-monospace,monospace;margin:1rem;background:#fff;color:#111}</style>
+</head>
+<body>
+<pre id="aus"></pre>
+<script type="module">
+  import { TESTMODULE } from './alle.js';
+  import { fuehreAus } from './pruefer.js';
+  const aus = document.getElementById('aus');
+  const schreibe = (z) => { aus.textContent += z + '\n'; };
+  for (const pfad of TESTMODULE) {
+    try { await import(pfad); } catch (e) { schreibe(`FEHLGESCHLAGEN: Laden ${pfad} – ${e.message}`); }
+  }
+  await fuehreAus(schreibe);
+</script>
+</body>
+</html>
