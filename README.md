@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 04.12.2026 | Gemessen und gerechnet gekennzeichnet: Herkunft je Glied der Wirkungskette („aus Messung“ oder „Modell“), gemessener Regen neben dem Modellwert, Summen als Modell betitelt mit Knopf zum Vergleich mit den Meldungen, Hinweis in der Kartenlegende, Modellkurven in den Diagrammen benannt |
 | 04.12.2026 | Zerstörte Brücken im Modell (nur Peru): Straßennetz in 1000 km × stärkste Überflutung × 10,6, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Brücken Peru 1997/98 auf 344 berichtigt (alle Brücken, die frühere 58 zählte nur Straßenbrücken), Ecuador 2023 neu 63 |
 | 04.12.2026 | Grundlagen in drei Teile gegliedert: Was ist El Niño, So rechnet das Modell (aus der Simulation verschoben), Was die App kann und was nicht |
 | 04.12.2026 | Zerstörte oder unbewohnbare Häuser im Modell: Obdachlose ÷ Personen je Haushalt × 0,7, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Häuser Peru 2023 auf 17.934 berichtigt (destruidas + inhabitables), 1997/98 neu 47.409 |
@@ -54,7 +55,7 @@ Fertig und nutzbar. Vier Ansichten:
 - **Gemessene Werte**: 1997/98, 2017, 2023 und 2026, Messung neben Modell,
   mit Quellen.
 
-91 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
+94 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
 [IDEEN.md](IDEEN.md).
 
 ## Starten

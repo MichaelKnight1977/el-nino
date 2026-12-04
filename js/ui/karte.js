@@ -45,6 +45,7 @@ export function erzeugeKarte(wurzel, { beiRegionWahl }) {
     <div class="karte-legende klein leise">
       <span class="leg-zeile"><span class="leg-balken leg-meer"></span><span data-t="karte.legende.meer"></span></span>
       <span class="leg-zeile"><span class="leg-balken leg-land"></span><span class="leg-land-text"></span></span>
+      <span class="leg-zeile" data-t="karte.legende.modell"></span>
     </div>`;
 
   const svg = wurzel.querySelector('svg');
@@ -63,6 +64,7 @@ export function erzeugeKarte(wurzel, { beiRegionWahl }) {
       k.setAttribute('aria-checked', String(k.dataset.ebene === ebene));
     }
     wurzel.querySelector('[data-t="karte.legende.meer"]').textContent = t('karte.legende.meer');
+    wurzel.querySelector('[data-t="karte.legende.modell"]').textContent = t('karte.legende.modell');
     wurzel.querySelector('.leg-land-text').textContent = t(`karte.legende.${ebene}`);
     wurzel.querySelector('.leg-land').dataset.ebene = ebene;
 

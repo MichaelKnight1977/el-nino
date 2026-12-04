@@ -305,6 +305,8 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
   transform: rotate(45deg);
 }
 .glied-name { font-size: 0.8125rem; font-weight: 600; color: var(--text-3); }
+.glied-herkunft { display: block; margin-top: 0.125rem; font-size: 0.6875rem; font-weight: 500; color: var(--text-3); white-space: nowrap; }
+.glied-herkunft .mess-s { width: 0.375rem; height: 0.375rem; margin-right: 0.3125rem; vertical-align: 0.0625rem; }
 .glied-wert { font-size: 1.125rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; hyphens: auto; -webkit-hyphens: auto; }
 .glied-detail { min-height: 2.3em; }
 .pegel { display: block; height: 0.1875rem; border-radius: 999px; background: var(--flaeche-tief); overflow: hidden; margin-top: 0.375rem; }

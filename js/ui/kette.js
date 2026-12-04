@@ -4,6 +4,7 @@ import { zuSpanne, formatiereSpanne, formatiereZahl } from '../spannen.js';
 import { erzeugeFeder } from '../feder.js';
 import { monatsText } from '../zeit.js';
 import { REGIONEN } from '../../daten/regionen.js';
+import { herkunft, gemessenerRegen } from '../herkunft.js';
 
 const GLIEDER = ['wind', 'meer', 'regen', 'fluesse', 'menschen'];
 const begrenze = (x) => Math.max(0, Math.min(1, x));
@@ -19,7 +20,7 @@ export function erzeugeKette(wurzel) {
     <ol class="glieder">
       ${GLIEDER.map((g) => `
         <li class="glied" data-glied="${g}">
-          <span class="glied-name" data-t="kette.${g}"></span>
+          <span class="glied-name"><span data-t="kette.${g}"></span><span class="glied-herkunft"></span></span>
           <span class="glied-wert"></span>
           <span class="glied-detail klein leise"></span>
           <span class="pegel" aria-hidden="true"><span></span></span>
@@ -35,6 +36,7 @@ export function erzeugeKette(wurzel) {
         <div><dt data-t="summe.dengue"></dt><dd id="s-dengue"></dd></div>
       </dl>
       <p class="klein leise" data-t="summe.hinweis"></p>
+      <p class="klein" id="s-vergleich" hidden><button type="button" class="textknopf" data-ziel="ereignisse" data-t="summe.vergleich"></button></p>
     </div>`;
 
   const federn = Object.fromEntries(GLIEDER.map((g) => [g, erzeugeFeder({ wert: 0, ansprechzeit: 0.4 })]));
@@ -68,12 +70,22 @@ export function erzeugeKette(wurzel) {
   }
 
   return {
-    zeige(ergebnis, monat, regionId, jahr0) {
+    zeige(ergebnis, monat, regionId, jahr0, messung = null, ereignisId = null) {
       const sprache = aktuelleSprache();
       const region = REGIONEN.find((r) => r.id === regionId);
       const z = ergebnis.regionen[regionId];
       const m = ergebnis.monate[monat];
       wurzel.querySelector('#kette-monat').textContent = `${t(`region.${regionId}`)} · ${t('kette.monat', { monat: monatsText(monat, jahr0) })}`;
+
+      // Herkunft je Glied: gemessen (Punkt wie in den Diagrammen) oder Modell
+      for (const g of GLIEDER) {
+        const art = herkunft(g, Boolean(messung));
+        wurzel.querySelector(`[data-glied="${g}"] .glied-herkunft`).innerHTML = art === 'messung'
+          ? `<span class="schluessel mess-s"></span>${t('kette.herkunft.messung')}` : t('kette.herkunft.modell');
+      }
+      const vergleich = wurzel.querySelector('#s-vergleich');
+      vergleich.hidden = !(messung && messung.folgen && messung.folgen.length);
+      vergleich.querySelector('button').dataset.ereignis = ereignisId || '';
 
       const wp = ergebnis.wind.pazifik[monat];
       const wk = ergebnis.wind.kueste[monat];
@@ -85,8 +97,10 @@ export function erzeugeKette(wurzel) {
         t('kette.meer.detail', { d: vorzeichen(anomalie, sprache) }), anomalie / 6);
 
       const normal = region.regenNormal[m];
+      const regenGem = gemessenerRegen(messung, regionId, monat);
       setze('regen', `${formatiereZahl(Math.round(z.regen[monat]), sprache)} mm`,
-        t('kette.regen.detail', { n: formatiereZahl(Math.round(normal), sprache) }), Math.log1p(z.regen[monat]) / Math.log1p(800));
+        t('kette.regen.detail', { n: formatiereZahl(Math.round(normal), sprache) })
+          + (regenGem === null ? '' : ` · ${t('kette.regen.gemessen', { n: formatiereZahl(Math.round(regenGem), sprache) })}`), Math.log1p(z.regen[monat]) / Math.log1p(800));
 
       const u = z.ueberflutung[monat];
       const stufe = u < 0.02 ? 0 : u < 0.25 ? 1 : u < 0.65 ? 2 : 3;

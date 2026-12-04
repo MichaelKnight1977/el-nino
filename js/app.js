@@ -85,7 +85,7 @@ function aktualisiere() {
   if (!zustand.regler) return;
   const { param, jahr0, szenarioId } = zustand.regler;
   zustand.ergebnis = simuliere(param);
-  kette.zeige(zustand.ergebnis, zustand.monat, zustand.regionId, jahr0);
+  kette.zeige(zustand.ergebnis, zustand.monat, zustand.regionId, jahr0, MESSREIHEN[szenarioId] || null, szenarioId);
   karte.zeige(zustand.ergebnis, zustand.monat, zustand.regionId);
   diagramme.zeige(zustand.ergebnis, zustand.regionId, jahr0, MESSREIHEN[szenarioId] || null);
   diagramme.markiere(zustand.monat);
@@ -107,7 +107,7 @@ export function waehleMonat(i) {
   document.getElementById('monat-vor').disabled = i >= 17;
   document.getElementById('zeitwert').textContent = monatsText(i, zustand.regler ? zustand.regler.jahr0 : null);
   if (!zustand.ergebnis) return;
-  kette.zeige(zustand.ergebnis, zustand.monat, zustand.regionId, zustand.regler.jahr0);
+  kette.zeige(zustand.ergebnis, zustand.monat, zustand.regionId, zustand.regler.jahr0, MESSREIHEN[zustand.regler.szenarioId] || null, zustand.regler.szenarioId);
   karte.zeige(zustand.ergebnis, zustand.monat, zustand.regionId);
   diagramme.markiere(i);
 }
@@ -191,6 +191,14 @@ function start() {
     if (probe) return fuehreProbeAus(probe.dataset.probe);
     const ziel = e.target.closest('[data-ziel]');
     if (ziel) { setzeSpielt(false); zeigeAnsicht(ziel.dataset.ziel); springe(ziel.dataset.anker); }
+  });
+  document.getElementById('kette').addEventListener('click', (e) => {
+    const ziel = e.target.closest('[data-ziel]');
+    if (!ziel) return;
+    setzeSpielt(false);
+    zeigeAnsicht(ziel.dataset.ziel);
+    if (ziel.dataset.ereignis) ereignisse.zeige(ziel.dataset.ereignis);
+    springe(ziel.dataset.anker);
   });
   document.getElementById('erklaerung').addEventListener('click', (e) => {
     const ziel = e.target.closest('[data-ziel]');

@@ -103,7 +103,7 @@ export function erzeugeDiagramme(wurzel, { beiMonatWahl } = {}) {
       return k.max === null ? t('diagramm.kueste.ab', { min: fmt(k.min) }) : t('diagramm.kueste.spanne', { min: fmt(k.min), max: fmt(k.max) });
     });
     wurzel.querySelector('[data-art="sst"] .legende').innerHTML =
-      eintrag('sst-kueste-s', t('diagramm.sst.kueste', { region: t(`region.${regionId}`) })) + eintrag('sst-nino-s', t('diagramm.sst.nino'))
+      eintrag('sst-kueste-s', `${t('diagramm.sst.kueste', { region: t(`region.${regionId}`) })}, ${t('ereig.modell')}`) + eintrag('sst-nino-s', messung ? t('diagramm.sst.ninoAntrieb') : `${t('diagramm.sst.nino')}, ${t('ereig.modell')}`)
       + (gem.length ? eintrag('mess-s', `${t('diagramm.sst.nino')} ${t('diagramm.gemessen')}`) : '')
       + spannenText.map((x) => `<span class="mess-zeile"><span class="schluessel mess-spanne-s"></span> ${esc(t('diagramm.sst.kueste', { region: t(`region.${regionId}`) }))} ${esc(t('diagramm.gemessen'))}: ${esc(x)}</span>`).join('');
     svg.setAttribute('aria-label', t('diagramm.alt', { titel: t('diagramm.sst'), region: t(`region.${regionId}`) }));

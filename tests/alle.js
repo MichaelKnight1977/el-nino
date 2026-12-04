@@ -12,4 +12,5 @@ export const TESTMODULE = [
   './proben.test.js',
   './varianten.test.js',
   './formeln.test.js',
+  './herkunft.test.js',
 ];
