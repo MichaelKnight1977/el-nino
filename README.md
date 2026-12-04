@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 04.12.2026 | Neues Szenario „1982/83 · Test“: unabhängiger Test des Modells mit einem Ereignis, das nicht in die Kalibrierung eingeht. Piura trifft die Regenmenge, nicht den Verlauf. Lambayeque und La Libertad verfehlt, siehe [Unabhängiger Test](daten/QUELLEN.md#unabhängiger-test-198283) |
 | 04.12.2026 | Gemessen und gerechnet gekennzeichnet: Herkunft je Glied der Wirkungskette („aus Messung“ oder „Modell“), gemessener Regen neben dem Modellwert, Summen als Modell betitelt mit Knopf zum Vergleich mit den Meldungen, Hinweis in der Kartenlegende, Modellkurven in den Diagrammen benannt |
 | 04.12.2026 | Zerstörte Brücken im Modell (nur Peru): Straßennetz in 1000 km × stärkste Überflutung × 10,6, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Brücken Peru 1997/98 auf 344 berichtigt (alle Brücken, die frühere 58 zählte nur Straßenbrücken), Ecuador 2023 neu 63 |
 | 04.12.2026 | Grundlagen in drei Teile gegliedert: Was ist El Niño, So rechnet das Modell (aus der Simulation verschoben), Was die App kann und was nicht |
@@ -55,7 +56,7 @@ Fertig und nutzbar. Vier Ansichten:
 - **Gemessene Werte**: 1997/98, 2017, 2023 und 2026, Messung neben Modell,
   mit Quellen.
 
-94 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
+97 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
 [IDEEN.md](IDEEN.md).
 
 ## Starten

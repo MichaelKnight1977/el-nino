@@ -5,7 +5,7 @@ import { REGIONEN } from '../daten/regionen.js';
 
 const IDS = REGIONEN.map((r) => r.id);
 
-const EREIGNISSE = ['1997_98', '2017', '2023', '2026'];
+const EREIGNISSE = ['1982_83', '1997_98', '2017', '2023', '2026'];
 
 test('Messreihen passen', () => {
   for (const e of EREIGNISSE) {
@@ -79,3 +79,11 @@ test('Betroffene je Region', () => {
   }
   gleich(MESSREIHEN['2017'].betroffene.piura, 464974);
 });
+
+test('1982/83: Messwerte belegt', () => {
+  gleich(MESSREIHEN['1982_83'].regen.piura[9], 427.1, 'Piura-Miraflores März 1983');
+  gleich(MESSREIHEN['1982_83'].regen.la_libertad[9], 1.3, 'Trujillo März 1983');
+  gleich(MESSREIHEN['1982_83'].betroffene.lambayeque, 130350);
+  wahr(MESSREIHEN['1982_83'].untergrenze.includes('piura'), 'damnificados als Untergrenze');
+});
+

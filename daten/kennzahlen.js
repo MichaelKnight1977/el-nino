@@ -3,6 +3,12 @@
 // regenPiuraJanApr: Regen Piura Januar–April des Ereignisjahres, mm
 // betroffenePeru: Betroffene (afectados + damnificados), ganz Peru
 export const KENNZAHLEN = {
+  '1982_83': {
+    sstSpitze: 4.03,
+    regenPiuraJanApr: 1655,
+    betroffenePeru: null,
+    quelle: 'NOAA CPC sstoi.indices. Regen Jan–Mär SENAMHI Miraflores (Tesén 2017), April Flughafen Piura (GSOD). Nicht in der Kalibrierung, unabhängiger Test',
+  },
   '1997_98': {
     sstSpitze: 3.73,
     regenPiuraJanApr: 1650,

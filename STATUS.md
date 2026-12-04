@@ -14,6 +14,7 @@ Der Simulator ist fertig und nutzbar. Keine laufenden Arbeitssitzungen.
 
 ## Zuletzt abgeschlossen
 
+- 04.12.2026: Unabhängiger Test des Modells an 1982/83
 - 04.12.2026: In der Simulation gekennzeichnet, was gemessen und was gerechnet ist
 - 04.12.2026: Zerstörte Brücken im Modell (nur Peru, Ecuador fehlt das Straßennetz)
 - 04.12.2026: Grundlagen in drei Teile gegliedert, Modellerklärung aus der Simulation dorthin verschoben

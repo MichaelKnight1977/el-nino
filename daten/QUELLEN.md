@@ -202,6 +202,40 @@ Bekannte Schwächen:
 - Normalregen Tumbes (1961–1990) enthält das Jahr 1983 und ist für ein Normaljahr eher zu nass (Mai 52,5 mm).
 - Die Dauer eines Ereignisses nach ICEN (1997/98 rund 19 Monate ab April 1997, 2023 rund 14 Monate ab Februar 2023) ist länger als das Zeitfenster von 18 Monaten ab Juni abbildet.
 
+## Unabhängiger Test 1982/83
+
+1982/83 geht nicht in die Kalibrierung ein (`skripte/kalibrieren.js` nutzt nur 1997/98, 2017 und 2023). Das Szenario rechnet mit der gemessenen Niño-1+2-Abweichung (NOAA OISST, Spitze +4,03 °C im Juni 1983) und den unveränderten Faktoren. Die Vorhersage des Modells wurde am 04.12.2026 festgehalten, bevor die Messwerte bekannt waren. Danach wurde nichts nachjustiert.
+
+**Messwerte** (abgerufen am 04.12.2026):
+
+- Regen Piura Jan–Mär 1983: SENAMHI Station Miraflores, nach Tesén 2017, Tesis UDEP „Evaluación y mejora de pronósticos El Niño con la herramienta estadística CPT para la región Piura“, Anexo C, https://pirhua.udep.edu.pe/ (M).
+- Regen Piura Apr–Jun 1983, Tumbes, Chiclayo (Lambayeque) und Trujillo (La Libertad): Flughafenstationen nach GSOD-Meldungen, gelesen auf tutiempo.net (Stationen 844010, 843700, 844520, 845010). Keine SENAMHI-Reihe. Monate mit einzelnen fraglichen Tagen (Tumbes Sep 1982, Piura Jul und Sep 1983) weggelassen.
+- Weitere Regenangaben Piura: 2.147 mm in der Regenzeit 1982/83 (Takahashi 2004, Annales Geophysicae 22, Table 1), rund 2.400 mm im Jahr 1983 (Woodman und Takahashi 2014, IGP Boletín Técnico 1(6)).
+- Meer vor Puerto Chicama (La Libertad) Mai 1983: +9,6 °C, Basis 1981–2010 (Yglesias-González et al. 2023, PLOS One 18(9) e0290767). Vor Paita im April 1983 über +5 °C (Satellit, Paulino et al. 2019, Bol. IMARPE 34(1)).
+- Damnificados je Region: Tumbes 36.580, Piura 172.104, Lambayeque 130.350, La Libertad 97.285 (INDECI über CENEPRED, „Probable escenario de riesgo ante la ocurrencia del Fenómeno El Niño extraordinario y lluvias intensas 2015-2016“, Anexo 3, S. 37). Nur damnificados, daher Untergrenze der Betroffenen. Peru gesamt 1.267.720 einschließlich der Dürre im Süden (Puno, Apurímac).
+- Peru gesamt: 512 Tote, 98.000 zerstörte und 111.000 beschädigte Häuser, 51 zerstörte Brücken, 2.600 km beschädigte Straßen (French und Mechler 2017, IIASA, „Managing El Niño Risks Under Uncertainty in Peru“, Table 3, nach CEPAL, CAF und INDECI). Andere Quellen nennen 380 Tote (OPS). Die Brückenzahl zählt vermutlich wie die 59 von 1997/98 nur Straßenbrücken. Häuser und Brücken je Region fanden sich nicht.
+
+**Ergebnis** (gemessen / Modell):
+
+| Größe | Tumbes | Piura | Lambayeque | La Libertad |
+|---|---|---|---|---|
+| Regen Dez 1982–Jun 1983, mm | 2.014 / 2.610 | 2.361 / 2.293 (Jan–Jun) | 320 / 159 | 8 / 375 |
+| Regen April–Mai 1983, mm | 993 / 878 | 1.429 / 840 | 104 / 5 | 5 / 166 |
+| Meer an der Küste Mai 1983 | – | – | – | +9,6 / +9,7 °C |
+| Betroffene (gemeldet nur damnificados) | mind. 36.580 / 74.134 | mind. 172.104 / 373.846 | mind. 130.350 / 0 | mind. 97.285 / 68.596 |
+
+Summe der vier Regionen: mindestens 436.319 damnificados, Modell 516.577 Betroffene.
+
+**Bewertung:**
+
+- Getroffen: Die Regenmenge in Piura über die ganze Saison (3 % Abweichung) und die Größenordnung in Tumbes (30 % zu viel). Die Erwärmung vor La Libertad (+9,7 gegen +9,6 °C). Betroffene in Tumbes und Piura passen zur Untergrenze.
+- Zeitlicher Verlauf falsch: Gemessen war der Höhepunkt in Piura im April und Mai 1983, das Modell verteilt den Regen gleichmäßig von Januar bis Mai und rechnet für April und Mai 40 % zu wenig. Der Grund ist der Saisonfaktor: Ab Mai lässt das Modell warmes Meer kaum noch Regen bilden. 1983 blieb das Meer bis Juni sehr warm, und es regnete weiter. In Tumbes beginnt der Regen im Modell schon im Dezember 1982, gemessen erst im Januar.
+- Lambayeque verfehlt: Gemeldet sind mindestens 130.350 damnificados, das Modell rechnet keine Überflutung. Wie 2023 fehlt dort im Modell das Hochwasser.
+- La Libertad aus falschem Grund: Trujillo blieb 1983 trotz +9,6 °C im Meer fast trocken (8 mm). Das Modell lässt dort 375 mm regnen. Die Betroffenen liegen trotzdem in der richtigen Größenordnung (unter der Untergrenze, 0,7-fach). Die Hochwasser kamen vermutlich über die Flüsse aus den Anden, nicht aus Regen an der Küste.
+- Häuser und Brücken lassen sich nicht prüfen. Es gibt nur Zahlen für ganz Peru mit anderen Zählweisen.
+
+Folgerungen für das Modell: Regen an der Küste hängt nicht nur von der Meerestemperatur ab. Für La Libertad (kaltes Küstenmeer, Klima 14–19 °C) überschätzt die Schwelle von 24,3 °C den Regen. Für Lambayeque und La Libertad fehlt das Hochwasser aus den Anden. Der Saisonfaktor ab Mai ist für lange Ereignisse zu niedrig.
+
 ## Karte (`daten/karte.js`)
 
 geoBoundaries gbOpen ADM1, vereinfachte Fassung, Peru (gemeinfrei) und Ecuador (CC0 1.0), abgerufen am 04.12.2026 über https://www.geoboundaries.org/api/current/gbOpen/{PER,ECU}/ADM1/. Aufbereitung mit `python3 -I skripte/karte_aufbereiten.py daten/roh/geob-per/per-adm1.geojson daten/roh/geob-ecu/ecu-adm1.geojson daten/karte.js`: Ausschnitt 82,2–77,4° W und 9,2° S–1,6° N, Galápagos entfernt, Douglas-Peucker mit 0,012°, Koordinaten auf drei Nachkommastellen.

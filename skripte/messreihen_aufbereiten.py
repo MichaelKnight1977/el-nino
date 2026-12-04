@@ -6,11 +6,20 @@ Regen und Folgen stammen aus Berichten (siehe daten/QUELLEN.md) und stehen unten
 import json
 import sys
 
-EREIGNISSE = {'1997_98': 1997, '2017': 2016, '2023': 2022, '2026': 2026}
+EREIGNISSE = {'1982_83': 1982, '1997_98': 1997, '2017': 2016, '2023': 2022, '2026': 2026}
 
 # Monatsregen je Region (Station), mm. Nur belegte Monate. Quellen: daten/QUELLEN.md
 # Piura: Miraflores/Piura-Stadt. Guayas: Guayaquil. El Oro: Machala. Manabí: Portoviejo.
 REGEN = {
+    # 1982/83: Piura Jan–Mär SENAMHI Miraflores (Tesén 2017, Anexo C), Apr–Jun Flughafen Piura.
+    # Tumbes, Chiclayo, Trujillo: Flughafenstationen nach GSOD-Meldungen (tutiempo.net), Werte mit
+    # einzelnen fraglichen Tagen weggelassen
+    '1982_83': {
+        'piura': {'1983-01': 324.5, '1983-02': 161.7, '1983-03': 427.1, '1983-04': 741.7, '1983-05': 687.3, '1983-06': 19.1},
+        'tumbes': {'1982-12': 16.3, '1983-01': 329.5, '1983-02': 352.0, '1983-03': 207.3, '1983-04': 502.4, '1983-05': 491.0, '1983-06': 115.8},
+        'lambayeque': {'1982-12': 1.0, '1983-01': 118.1, '1983-02': 2.0, '1983-03': 86.4, '1983-04': 88.9, '1983-05': 15.0, '1983-06': 8.4},
+        'la_libertad': {'1982-12': 0.0, '1983-01': 0.5, '1983-02': 0.8, '1983-03': 1.3, '1983-04': 3.0, '1983-05': 1.5, '1983-06': 0.5},
+    },
     '1997_98': {
         'piura': {'1998-02': 412.2},
         'guayas': {'1997-11': 549.4, '1998-02': 795.2},
@@ -39,15 +48,18 @@ REGEN_SUMMEN = {
 # Gemessene Abweichung der Meerestemperatur direkt an der Küste, °C, als Spanne über mehrere Monate.
 # bis None: nur Untergrenze bekannt
 KUESTE_SST = {
+    '1982_83': [{'region': 'la_libertad', 'von': '1983-05', 'bis': '1983-05', 'min': 9.6, 'max': 9.6}],
     '1997_98': [{'region': 'piura', 'von': '1997-12', 'bis': '1998-04', 'min': 8.0, 'max': None}],
     '2017': [{'region': 'piura', 'von': '2017-02', 'bis': '2017-03', 'min': 5.0, 'max': 6.0}],
 }
 
 # Regionen, deren Meldung nur eine Untergrenze ist
-UNTERGRENZE = {'1997_98': ['tumbes', 'piura', 'lambayeque', 'la_libertad']}
+UNTERGRENZE = {'1982_83': ['tumbes', 'piura', 'lambayeque', 'la_libertad'], '1997_98': ['tumbes', 'piura', 'lambayeque', 'la_libertad']}
 
 # Betroffene je Region (afectados + damnificados), Personen
 BETROFFENE = {
+    # 1982/83: nur damnificados (INDECI über CENEPRED), daher Untergrenze
+    '1982_83': {'tumbes': 36580, 'piura': 172104, 'lambayeque': 130350, 'la_libertad': 97285},
     '1997_98': {'tumbes': 32055, 'piura': 120637, 'lambayeque': 152305, 'la_libertad': 72306,
                 'el_oro': 7577, 'guayas': 36492, 'manabi': 26135},
     '2017': {'tumbes': 75084, 'piura': 464974, 'lambayeque': 182955, 'la_libertad': 466144},
@@ -70,6 +82,9 @@ BRUECKEN = {
 }
 
 FOLGEN = {
+    '1982_83': [
+        {'land': 'PE', 'betroffene': None, 'obdachlose': 1267720, 'haeuser': 98000, 'bruecken': 51, 'tote': 512, 'dengue': None},
+    ],
     '1997_98': [
         {'land': 'PE', 'betroffene': None, 'obdachlose': 549000, 'haeuser': 47409, 'bruecken': 344, 'tote': 366, 'dengue': None},
         {'land': 'EC', 'betroffene': 63896, 'obdachlose': 29655, 'haeuser': None, 'bruecken': None, 'tote': 292, 'dengue': None},
@@ -87,6 +102,18 @@ FOLGEN = {
 }
 
 QUELLEN = {
+    '1982_83': [
+        {'de': 'NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)', 'es': 'NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)'},
+        {'de': 'Nicht in der Kalibrierung: unabhängiger Test des Modells', 'es': 'No incluido en el ajuste: prueba independiente del modelo'},
+        {'de': 'Regen Piura Jan–Mär 1983: SENAMHI Miraflores über Tesén 2017, Tesis UDEP, Anexo C. Apr–Jun und übrige Regionen: Flughafenstationen nach GSOD-Meldungen (tutiempo.net)',
+         'es': 'Lluvia en Piura ene–mar 1983: SENAMHI Miraflores según Tesén 2017, tesis UDEP, anexo C. Abr–jun y demás regiones: estaciones de aeropuerto según reportes GSOD (tutiempo.net)'},
+        {'de': 'Meer vor Puerto Chicama Mai 1983: +9,6 °C (Yglesias-González et al. 2023, PLOS One 18(9))',
+         'es': 'Mar frente a Puerto Chicama mayo de 1983: +9.6 °C (Yglesias-González et al. 2023, PLOS One 18(9))'},
+        {'de': 'Damnificados je Region: INDECI über CENEPRED, Escenario de riesgo FEN 2015-2016, Anexo 3. Peru gesamt 1.267.720 einschließlich der Dürre im Süden',
+         'es': 'Damnificados por región: INDECI según CENEPRED, Escenario de riesgo FEN 2015-2016, anexo 3. Perú total 1,267,720 incluida la sequía en el sur'},
+        {'de': 'Peru gesamt: 512 Tote, 98.000 zerstörte Häuser, 51 zerstörte Brücken (French und Mechler 2017, IIASA, Table 3, nach CEPAL, CAF und INDECI). Ganzes Land, Brücken vermutlich nur Straßenbrücken',
+         'es': 'Perú total: 512 fallecidos, 98,000 viviendas destruidas, 51 puentes destruidos (French y Mechler 2017, IIASA, tabla 3, según CEPAL, CAF e INDECI). Todo el país, puentes probablemente solo viales'},
+    ],
     '1997_98': [
         {'de': 'NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)', 'es': 'NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)'},
         {'de': 'INDECI über Rocha 1998 und INDECI-Dokumentation: rund 549.000 damnificados, 366–374 Tote',

@@ -14,7 +14,7 @@ function inhaltsBreite(el) {
 
 
 const d3 = globalThis.d3;
-const EREIGNISSE = ['1997_98', '2017', '2023', '2026'];
+const EREIGNISSE = ['1982_83', '1997_98', '2017', '2023', '2026'];
 const RAND = { oben: 10, rechts: 12, unten: 24, links: 48 };
 const ZEILEN = ['betroffene', 'obdachlose', 'haeuser', 'bruecken', 'tote', 'dengue'];
 

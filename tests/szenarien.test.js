@@ -6,7 +6,7 @@ import { REGIONEN } from '../daten/regionen.js';
 const PERU = REGIONEN.filter((r) => r.land === 'PE').map((r) => r.id);
 
 test('Szenarien vorhanden', () => {
-  gleich(JSON.stringify(SZENARIEN.map((s) => s.id)), JSON.stringify(['normal', '1997_98', '2017', '2023', '2026']));
+  gleich(JSON.stringify(SZENARIEN.map((s) => s.id)), JSON.stringify(['normal', '1982_83', '1997_98', '2017', '2023', '2026']));
 });
 
 import { MESSREIHEN } from '../daten/messreihen.js';
@@ -15,7 +15,7 @@ const spitze = (reihe) => Math.max(...reihe);
 const imBereich = (mod, gem, faktor) => mod >= gem / faktor && mod <= gem * faktor;
 
 test('Echte Ereignisse folgen der Messkurve', () => {
-  for (const id of ['1997_98', '2017', '2023']) {
+  for (const id of ['1982_83', '1997_98', '2017', '2023']) {
     const e = simuliere(wendeSzenarioAn(id));
     MESSREIHEN[id].sstAnomalie.forEach((g, i) => { if (g !== null) wahr(Math.abs(e.sstAnomalie[i] - g) < 1e-9, `${id} Monat ${i}`); });
   }
@@ -141,3 +141,20 @@ test('Abgleich zerstörte Brücken Peru, Summe der vier Regionen', () => {
     wahr(imBereich(mod, gem, 2.5), `${id}: Modell ${mod.toFixed(0)}, gemessen ${gem}`);
   }
 });
+
+// 1982/83 ist nicht kalibriert. Die Tests halten fest, was das Modell dort trifft.
+// Was es verfehlt, steht in daten/QUELLEN.md unter „Unabhängiger Test 1982/83“.
+test('Unabhängiger Test 1982/83: Regen Piura Januar–Juni 1983', () => {
+  const e = simuliere(wendeSzenarioAn('1982_83'));
+  const gem = MESSREIHEN['1982_83'].regen.piura.slice(7, 13).reduce((s, x) => s + x, 0);
+  const mod = e.regionen.piura.regen.slice(7, 13).reduce((s, x) => s + x, 0);
+  wahr(imBereich(mod, gem, 1.4), `Modell ${mod.toFixed(0)} mm, gemessen ${gem.toFixed(0)} mm`);
+});
+
+test('Unabhängiger Test 1982/83: Betroffene Peru mindestens die gemeldeten damnificados', () => {
+  const e = simuliere(wendeSzenarioAn('1982_83'));
+  const gem = PERU.reduce((s, r) => s + MESSREIHEN['1982_83'].betroffene[r], 0);
+  const mod = PERU.reduce((s, r) => s + spitze(e.regionen[r].betroffene), 0);
+  wahr(mod >= gem && mod <= 4 * gem, `Modell ${mod.toFixed(0)}, gemeldet mindestens ${gem}`);
+});
+

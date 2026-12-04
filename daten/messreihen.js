@@ -1,5 +1,202 @@
 // Gemessene Werte je Ereignis. Erzeugt mit skripte/messreihen_aufbereiten.py. Quellen: daten/QUELLEN.md
 export const MESSREIHEN = {
+ "1982_83": {
+  "monate": [
+   "1982-06",
+   "1982-07",
+   "1982-08",
+   "1982-09",
+   "1982-10",
+   "1982-11",
+   "1982-12",
+   "1983-01",
+   "1983-02",
+   "1983-03",
+   "1983-04",
+   "1983-05",
+   "1983-06",
+   "1983-07",
+   "1983-08",
+   "1983-09",
+   "1983-10",
+   "1983-11"
+  ],
+  "sstAnomalie": [
+   -0.29,
+   0.24,
+   0.85,
+   1.33,
+   1.8,
+   2.78,
+   2.89,
+   2.3,
+   1.55,
+   1.73,
+   2.37,
+   3.26,
+   4.03,
+   3.85,
+   2.88,
+   1.58,
+   1.11,
+   0.38
+  ],
+  "sstVor": [
+   -0.72,
+   -1.38,
+   -1.16,
+   -0.62
+  ],
+  "sstNach": [
+   0.11,
+   -0.16,
+   -0.87,
+   -0.88
+  ],
+  "regen": {
+   "piura": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    324.5,
+    161.7,
+    427.1,
+    741.7,
+    687.3,
+    19.1,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "tumbes": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    16.3,
+    329.5,
+    352.0,
+    207.3,
+    502.4,
+    491.0,
+    115.8,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "lambayeque": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    1.0,
+    118.1,
+    2.0,
+    86.4,
+    88.9,
+    15.0,
+    8.4,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "la_libertad": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0.0,
+    0.5,
+    0.8,
+    1.3,
+    3.0,
+    1.5,
+    0.5,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "regenSummen": [],
+  "betroffene": {
+   "tumbes": 36580,
+   "piura": 172104,
+   "lambayeque": 130350,
+   "la_libertad": 97285
+  },
+  "haeuser": {},
+  "bruecken": {},
+  "untergrenze": [
+   "tumbes",
+   "piura",
+   "lambayeque",
+   "la_libertad"
+  ],
+  "kuesteSst": [
+   {
+    "region": "la_libertad",
+    "von": "1983-05",
+    "bis": "1983-05",
+    "min": 9.6,
+    "max": 9.6
+   }
+  ],
+  "folgen": [
+   {
+    "land": "PE",
+    "betroffene": null,
+    "obdachlose": 1267720,
+    "haeuser": 98000,
+    "bruecken": 51,
+    "tote": 512,
+    "dengue": null
+   }
+  ],
+  "quellen": [
+   {
+    "de": "NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)",
+    "es": "NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)"
+   },
+   {
+    "de": "Nicht in der Kalibrierung: unabhängiger Test des Modells",
+    "es": "No incluido en el ajuste: prueba independiente del modelo"
+   },
+   {
+    "de": "Regen Piura Jan–Mär 1983: SENAMHI Miraflores über Tesén 2017, Tesis UDEP, Anexo C. Apr–Jun und übrige Regionen: Flughafenstationen nach GSOD-Meldungen (tutiempo.net)",
+    "es": "Lluvia en Piura ene–mar 1983: SENAMHI Miraflores según Tesén 2017, tesis UDEP, anexo C. Abr–jun y demás regiones: estaciones de aeropuerto según reportes GSOD (tutiempo.net)"
+   },
+   {
+    "de": "Meer vor Puerto Chicama Mai 1983: +9,6 °C (Yglesias-González et al. 2023, PLOS One 18(9))",
+    "es": "Mar frente a Puerto Chicama mayo de 1983: +9.6 °C (Yglesias-González et al. 2023, PLOS One 18(9))"
+   },
+   {
+    "de": "Damnificados je Region: INDECI über CENEPRED, Escenario de riesgo FEN 2015-2016, Anexo 3. Peru gesamt 1.267.720 einschließlich der Dürre im Süden",
+    "es": "Damnificados por región: INDECI según CENEPRED, Escenario de riesgo FEN 2015-2016, anexo 3. Perú total 1,267,720 incluida la sequía en el sur"
+   },
+   {
+    "de": "Peru gesamt: 512 Tote, 98.000 zerstörte Häuser, 51 zerstörte Brücken (French und Mechler 2017, IIASA, Table 3, nach CEPAL, CAF und INDECI). Ganzes Land, Brücken vermutlich nur Straßenbrücken",
+    "es": "Perú total: 512 fallecidos, 98,000 viviendas destruidas, 51 puentes destruidos (French y Mechler 2017, IIASA, tabla 3, según CEPAL, CAF e INDECI). Todo el país, puentes probablemente solo viales"
+   }
+  ]
+ },
  "1997_98": {
   "monate": [
    "1997-06",
