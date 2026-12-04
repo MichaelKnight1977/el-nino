@@ -177,7 +177,7 @@ export function erzeugeEreignisse(wurzel) {
     const zahl = (f, k) => (f && f[k] !== null && f[k] !== undefined ? formatiereZahl(f[k], sprache) : `<span class="leise">${esc(t('ereig.unbekannt'))}</span>`);
     const modellWert = (k) => {
       if (k === 'tote') return `<span class="leise">${esc(t('ereig.toteHinweis'))}</span>`;
-      if (k === 'betroffene' || k === 'obdachlose' || k === 'dengue') return formatiereSpanne(zuSpanne(e.summen[k]), sprache);
+      if (k === 'betroffene' || k === 'obdachlose' || k === 'haeuser' || k === 'dengue') return formatiereSpanne(zuSpanne(e.summen[k]), sprache);
       return `<span class="leise">${esc(t('ereig.nichtModelliert'))}</span>`;
     };
     const kopf = ['groesse', 'pe', 'ec', 'modell'].map((s) => `<th scope="col">${esc(t(`ereig.spalte.${s}`))}</th>`).join('');

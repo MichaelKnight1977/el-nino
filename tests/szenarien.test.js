@@ -123,3 +123,12 @@ test('2026: länger warm bringt mehr Regen als schnelles Ende', () => {
   };
   wahr(regen('warm') > regen('enfen') && regen('enfen') > regen('schnell'));
 });
+
+test('Abgleich zerstörte Häuser Peru, Summe der vier Regionen', () => {
+  for (const id of ['1997_98', '2017', '2023']) {
+    const e = simuliere(wendeSzenarioAn(id));
+    const gem = PERU.reduce((s, r) => s + MESSREIHEN[id].haeuser[r], 0);
+    const mod = PERU.reduce((s, r) => s + spitze(e.regionen[r].haeuser), 0);
+    wahr(imBereich(mod, gem, 1.5), `${id}: Modell ${mod.toFixed(0)}, gemessen ${gem}`);
+  }
+});

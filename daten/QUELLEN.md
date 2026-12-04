@@ -22,6 +22,17 @@ Stand der Recherche: 04.12.2026. Kennzeichnung: **M** = Messwert/Wert aus der Qu
 | Guayas | 4.391.923 | Zensus 2022 | INEC, ecuadorencifras.gob.ec | M |
 | Manabí | 1.592.840 | Zensus 2022 | INEC, ecuadorencifras.gob.ec | M |
 
+## Personen je Haushalt (`daten/regionen.js`, `haushalt`)
+
+Abgerufen am 04.12.2026.
+
+| Region | Personen je Haushalt | Quelle | Art |
+|---|---|---|---|
+| Tumbes / Piura / Lambayeque / La Libertad | 3,5 / 3,7 / 3,8 / 3,7 | INEI, Perú: Perfil Sociodemográfico, Censos Nacionales 2017, Cuadro 6.20 „Promedio de miembros del hogar“ (inei.gob.pe, Lib1539/cap06.pdf) | M |
+| Guayas | 3,3 | INEC, „El nuevo rostro de Guayas“, 03.10.2023, Censo 2022 | M |
+| Manabí | 3,3 | INEC, „201.279 personas más viven en Manabí“, 04.10.2023, Censo 2022 | M |
+| El Oro | 3,2 | berechnet aus 714.592 Einwohnern und 221.627 Haushalten (INEC Datenblatt El Oro, Censo 2022), kein veröffentlichter Wert | S |
+
 ## Normalregen (mm/Monat)
 
 | Region | Station | Zeitraum | Quelle |
@@ -61,9 +72,11 @@ Quelle: https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices
 | 2026 | +5,68 °C, Nov 2026 (M, bisher höchster Wert seit 1982) | noch offen | noch offen |
 
 Weitere Zahlen für die Ansicht „Echte Ereignisse“:
-- 2017 Peru: 162 Tote, 66.093 zerstörte Häuser, 64.431 Dengue-Fälle (INDECI/CDC, Aug 2017), 449 zerstörte Brücken (INDECI Boletín N°07, 04.07.2017).
-- 2023 Peru: 99 Tote (COEN 24.04.2023, INDECI nennt mit früherem Stand 84), 6.197 zerstörte Häuser, 222.620 Dengue-Fälle und 381 Dengue-Tote (INDECI, CDC MMWR 73(4)).
-- 1997/98 Peru: 366–374 Tote, rund 58 Brücken (INDECI, Angaben schwanken).
+- 2017 Peru: 162 Tote, 66.093 zerstörte Häuser (einschließlich unbewohnbarer, siehe unten), 64.431 Dengue-Fälle (INDECI/CDC, Aug 2017), 449 zerstörte Brücken (INDECI Boletín N°07, 04.07.2017).
+- 2023 Peru: 99 Tote (COEN 24.04.2023, INDECI nennt mit früherem Stand 84), 17.934 zerstörte oder unbewohnbare Häuser (6.107 destruidas und 11.827 inhabitables, INDECI über EFE/swissinfo 17.04.2023), 222.620 Dengue-Fälle und 381 Dengue-Tote (INDECI, CDC MMWR 73(4)).
+- 1997/98 Peru: 366–374 Tote, rund 58 Brücken (INDECI, Angaben schwanken), 47.409 zerstörte Häuser (INDECI, Compendio Estadístico 1998, Abschnitt 3.4, bestätigt im Compendio 2002).
+- Häuser Ecuador (620 im Jahr 2023, 98 im Jahr 2026) zählen nur zerstörte Häuser. Sie sind mit dem Modell, das unbewohnbare einschließt, nur bedingt vergleichbar.
+- Früher stand für Peru 2023 „6.197 zerstörte Häuser (INDECI 17.04.2023)“. Diese Zahl ließ sich am 04.12.2026 nicht bestätigen. Die einzige Quelle mit diesem Datum nennt 6.107.
 - 1997/98 Ecuador: 292 Tote, 63.896 afectados, 29.655 damnificados (Defensa Civil über OPS/WHO Crónicas).
 - 2023 Ecuador: 37 Tote, 134.087 Betroffene (SGR SITREP 111).
 - 2026 Ecuador (29.08.–24.11.2026): 27 Tote, 73.295 afectados und 41.454 damnificados (SNGR via El Mercurio). Eine früher notierte Summe von 114.148 passte nicht zu den Teilwerten (Summe 114.749) und ist gestrichen. Bei der Prüfung am 04.12.2026 fand eine Suche nur ältere SNGR-Stände (18.11.2026: 16 Tote, 56.224 afectados, 36.729 damnificados). Die Zahlen vom 24.11. sind daher nicht erneut bestätigt.
@@ -85,11 +98,24 @@ Gemessen ist Niño 1+2 bis November 2026 (+5,68 °C). Ab Dezember 2026 gibt es d
 
 Grundlage: ENFEN Comunicado Oficial N° 21-2026 vom 30.11.2026 (außergewöhnlich bis Februar, stark bis Mai 2027) und N° 20-2026 vom 13.11.2026 (Abklingen bis Juli 2027), https://www.gob.pe/institucion/senamhi/informes-publicaciones/8827660-comunicado-oficial-enfen-n-20-2026 und https://enfen.imarpe.gob.pe/comunicados/, abgerufen am 04.12.2026. Stärkeklassen nach dem ICEN (gleitendes Dreimonatsmittel von Niño 1+2): El Niño Costero ab 0,4 °C, mäßig ab 1,0 °C, stark ab 1,7 °C, außergewöhnlich ab 3,0 °C. Die Tests in `tests/varianten.test.js` prüfen diese Grenzen für jeden Verlauf. Näherung: ENFEN rechnet den ICEN mit ERSST, hier dient die OISST-Reihe von NOAA. Rasches Ende: NOAA Niño 1+2, Januar 2016 bei 59 % des Werts von November 2015. Die Verläufe sind Annahmen, keine Vorhersage.
 
+## Zerstörte oder unbewohnbare Häuser je Region (`daten/messreihen.js`, `haeuser`)
+
+Abgerufen am 04.12.2026. INDECI zählt nicht immer gleich: 2017 umfasst „destruidas“ auch unbewohnbare Häuser (IOM DTM, Evaluación final de sitios, April 2018: „66,093 viviendas destruidas e inhabitables“, dazu passt Lambayeque mit 5.063 colapsadas + 4.973 inhabitables = 10.036). 2023 weist INDECI „destruida“ und „inhabitable“ getrennt aus, beide werden addiert. 1997/98 kennt keine Kategorie „inhabitable“.
+
+| Ereignis | Tumbes | Piura | Lambayeque | La Libertad | Quelle |
+|---|---|---|---|---|---|
+| 1997/98 | 478 | 13.672 | 14.500 | 11.500 | INDECI, Compendio Estadístico de Emergencias 1998, 3.4 (Nov 1997–Jun 1998), Seitenbild abgelesen |
+| 2017 | 313 | 21.412 | 10.051 | 19.151 | INDECI, Boletín Estadístico N°07, Stand 04.07.2017 |
+| 2023 | 121 | 8.243 | 8.296 | 4.186 | INDECI Informes de Emergencia 1429 (Tumbes, 26.04.2023), 1720 (Piura, 19.05.2023), 1444 (Lambayeque, 26.04.2023). La Libertad: COER über Andina, 23.03.2023 (2.819 colapsadas + 1.367 inhabitables) |
+
+Die Stichtage 2023 sind je Region verschieden.
+
 ## Modellannahmen (S)
 
 - `anteilFlussnaehe`: Anteil der Bevölkerung in überflutungsgefährdeten Gebieten. Geschätzt, kein Messwert.
 - Obergrenzen der Meerestemperatur an der Küste: Die Erwärmung wird ab +8 °C weich auf höchstens +10 °C begrenzt (`anomalieWeich`, `anomalieGrenze`), die Temperatur ab 29,5 °C weich auf höchstens 31,5 °C (`sstWeich`, `sstGrenze`). Mehr wurde an der Küste nie gemessen (1983 und 1998 etwa +8 bis +10 °C, Wasser bis gut 30 °C). Ohne Grenze ergäbe die Rekordabweichung 2026 mit den hohen `messFaktor` über 35 °C.
 - `abflussGrenze`, `messFaktor`: je Region kalibriert, `andenAnteil` nur für Piura und La Libertad, sonst geschätzt (siehe Abgleich). Keine Messwerte, sondern Werte, mit denen das Modell die Messungen am besten trifft. `kuestenFaktor` ist geschätzt.
+- `hausZerstoert` 0,7: Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist. Getrennt kalibriert (siehe Abgleich). Die Haushalte ergeben sich aus den Obdachlosen geteilt durch `haushalt`.
 - `regenSchwelle` 24,3 °C ist ein kalibrierter, effektiver Wert und keine physikalische Schwelle. In der Literatur gelten für tiefe Konvektion meist 26–27 °C. Der niedrigere Wert gleicht unter anderem aus, dass die Klimawerte der Küstentemperatur (Paita) kälter sind als das offene Meer, über dem die Gewitter entstehen.
 
 ## Abgleich (Stand 04.12.2026, nach Prüfung neu kalibriert)
@@ -127,6 +153,14 @@ Ergebnis (gemessen / Modell):
 | 2023 | Regen Piura Jan–Apr (Kennzahl) | 800 mm (S) | 1.143 mm |
 | 2023 | Betroffene Peru, vier Regionen | ~301.000 (68 % der Landeszahl) | 442.152 |
 | 2023 | Betroffene El Oro / Guayas / Manabí | 2.355 / 48.012 / 13.635 | 2.559 / 53.219 / 14.141 |
+| 1997/98 | Häuser Peru, vier Regionen | 40.150 | 46.721 |
+| 2017 | Häuser Peru, vier Regionen | 50.927 | 42.987 |
+| 2023 | Häuser Peru, vier Regionen | 20.846 | 21.115 |
+| 1997/98 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 478 / 13.672 / 14.500 / 11.500 | 3.743 / 17.959 / 7.232 / 17.786 |
+| 2017 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 313 / 21.412 / 10.051 / 19.151 | 3.396 / 14.022 / 9.608 / 15.961 |
+| 2023 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 121 / 8.243 / 8.296 / 4.186 | 3.738 / 16.800 / 0 / 577 |
+
+**Häuser:** `hausZerstoert` wird nach den übrigen Faktoren bestimmt (`skripte/kalibrieren.js`, letzter Abschnitt). Je Ereignis: gemessene Häuser der vier Regionen Perus geteilt durch die Haushalte ohne Obdach im Modell. Verhältnisse 0,60 (1997/98), 0,83 (2017), 0,69 (2023), geometrisches Mittel 0,70.
 
 Bekannte Schwächen:
 - Februar 2017 in Piura doppelt so nass wie gemessen. Tumbes 2017 zu nass.
@@ -135,6 +169,7 @@ Bekannte Schwächen:
 - Für 1997/98 liegen die Betroffenen in Peru weit über den Meldungen, die als unvollständig gelten.
 - Peru 2023: Summe der vier Regionen 47 % über dem Ziel. Zahlen je Region fehlen.
 - `messFaktor` von La Libertad (3,2), Piura (3,3) und Guayas (2,1) sind hoch. Für Piura und La Libertad passt das zur starken Erwärmung an Auftriebsküsten. Für Guayas und El Oro bringt es das Küstenmeer bei großen Ereignissen bis an die Obergrenze von 31,5 °C. Gemessene Küstentemperaturen für Ecuador fehlen im Abgleich, der Wert ist daher unsicher.
+- Häuser: Die Summe für Peru trifft alle drei Ereignisse auf 20 % genau, die einzelnen Regionen nicht. Tumbes liegt 8- bis 30-fach zu hoch (gemeldet wurden dort nur wenige Hundert Häuser bei vielen Betroffenen). Lambayeque und La Libertad 2023 sind zu niedrig, weil das Modell dort 2023 kaum Überflutung rechnet. Die Fehler gleichen sich in der Summe aus.
 - Normalregen Tumbes (1961–1990) enthält das Jahr 1983 und ist für ein Normaljahr eher zu nass (Mai 52,5 mm).
 - Die Dauer eines Ereignisses nach ICEN (1997/98 rund 19 Monate ab April 1997, 2023 rund 14 Monate ab Februar 2023) ist länger als das Zeitfenster von 18 Monaten ab Juni abbildet.
 

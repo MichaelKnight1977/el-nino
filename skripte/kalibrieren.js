@@ -92,3 +92,17 @@ for (let k = 0; k < 12; k++) {
 print('ende', best.toFixed(3));
 print(JSON.stringify(Object.fromEntries(P.map(([n], i) => [n, +x[i].toFixed(3)]))));
 bewerte(x, true);
+
+// Anteil zerstörter Häuser (hausZerstoert): mit den aktuellen Modellwerten, geometrisches Mittel
+// über die drei Ereignisse. Verglichen wird je Ereignis die Summe der vier Regionen Perus.
+{
+  const PERU = REGIONEN.filter((r) => r.land === 'PE');
+  const logs = EV.map((id) => {
+    const e = simuliere(wendeSzenarioAn(id));
+    const gem = PERU.reduce((s, r) => s + MESSREIHEN[id].haeuser[r.id], 0);
+    const haushalte = PERU.reduce((s, r) => s + Math.max(...e.regionen[r.id].obdachlose) / r.haushalt, 0);
+    print(`Häuser ${id}: gemessen ${gem}, Haushalte ohne Obdach im Modell ${haushalte.toFixed(0)}, Verhältnis ${(gem / haushalte).toFixed(3)}`);
+    return Math.log(gem / haushalte);
+  });
+  print('hausZerstoert', Math.exp(logs.reduce((s, x) => s + x, 0) / logs.length).toFixed(3));
+}

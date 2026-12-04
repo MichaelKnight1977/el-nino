@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 04.12.2026 | Zerstörte oder unbewohnbare Häuser im Modell: Obdachlose ÷ Personen je Haushalt × 0,7, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Häuser Peru 2023 auf 17.934 berichtigt (destruidas + inhabitables), 1997/98 neu 47.409 |
 | 04.12.2026 | Grundlagen: neuer Abschnitt „Was die App kann und was nicht“ |
 | 04.12.2026 | MIT-Lizenz, Lizenzen der Daten in QUELLEN.md |
 | 04.12.2026 | README: Server im Projektordner starten |
@@ -49,7 +50,7 @@ Fertig und nutzbar. Vier Ansichten:
 - **Gemessene Werte**: 1997/98, 2017, 2023 und 2026, Messung neben Modell,
   mit Quellen.
 
-85 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
+88 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
 [IDEEN.md](IDEEN.md).
 
 ## Starten

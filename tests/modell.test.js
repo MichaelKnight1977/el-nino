@@ -73,7 +73,7 @@ test('Grenzfälle bleiben endlich', () => {
       for (const x of reihe) wahr(Number.isFinite(x), `nicht endlich: ${x}`);
     }
     for (const r of Object.values(e.regionen)) {
-      for (const k of ['regen', 'abfluss', 'betroffene', 'obdachlose', 'dengue']) {
+      for (const k of ['regen', 'abfluss', 'betroffene', 'obdachlose', 'haeuser', 'dengue']) {
         wahr(r[k].every((x) => x >= 0), `negativ in ${k}`);
       }
       wahr(r.ueberflutung.every((x) => x >= 0 && x <= 1), 'ueberflutung außerhalb 0..1');
@@ -196,4 +196,23 @@ test('Abkühlung wird an der Küste nicht verstärkt', () => {
   const a = simuliere(p({ messkurve: kalt, kuestenVerstaerkung: 1 }));
   const b = simuliere(p({ messkurve: kalt, kuestenVerstaerkung: 1.35 }));
   for (const r of REGIONEN) nahe(b.regionen[r.id].sst[3], a.regionen[r.id].sst[3], 1e-9, r.id);
+});
+
+test('Zerstörte Häuser: Obdachlose geteilt durch Haushaltsgröße mal Anteil zerstört', () => {
+  const e = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4 }));
+  let summeMax = 0;
+  for (const r of REGIONEN) {
+    wahr(r.haushalt > 2 && r.haushalt < 6, `${r.id} Haushalt ${r.haushalt}`);
+    const z = e.regionen[r.id];
+    z.haeuser.forEach((h, i) => nahe(h, z.obdachlose[i] / r.haushalt * FAKTOREN.hausZerstoert, 1e-6));
+    summeMax += Math.max(...z.haeuser);
+  }
+  nahe(e.summen.haeuser, summeMax, 1e-6);
+  wahr(e.summen.haeuser > 0, 'Häuser > 0');
+});
+
+test('Mehr Vorsorge, weniger zerstörte Häuser', () => {
+  const wenig = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'gering' }));
+  const viel = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'hoch' }));
+  wahr(viel.summen.haeuser < wenig.summen.haeuser);
 });

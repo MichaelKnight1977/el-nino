@@ -191,6 +191,7 @@ export const ABSCHNITTE = [
     formeln: [
       gl(sub(mi('B'), t_), mo('='), mi('E'), mal, mi('φ'), mal, sub(mi('U'), t_)),
       gl(sub(mi('O'), t_), mo('='), sub(mi('o'), mi('V')), mal, sub(mi('B'), t_), '<mspace width="2em"/>', mtext('formeln.ernte'), mo('='), mi('ε'), mal, sub(mi('U'), t_)),
+      gl(sub(mi('H'), t_), mo('='), frac(sub(mi('O'), t_), mi('η')), mal, mi('ζ')),
       gl(sub(row(delta, mi('R')), t_), mo('='), fn('max', mn('0'), mo(','), sub(mi('R'), t_), mo('−'), Rq)),
       gl(sub(mi('D'), t_), mo('='), mi('E'), mal, mi('δ'), mal, fn('min', mn('1'), mo(','), frac(row(sub(row(delta, mi('R')), tm1), mo('+'), sub(row(delta, mi('R')), tm2)), sub(mi('R'), mi('D')))), mal, fall([mn('1'), row(mtext('formeln.wenn'), mi('T'), mo('&gt;'), sub(mi('T'), mi('D')))], [mn('0.3'), mtext('formeln.sonst')])),
     ],
@@ -199,6 +200,9 @@ export const ABSCHNITTE = [
       { s: sym(mi('E')), k: 'formeln.sym.E', r: 'einwohner' },
       { s: sym(mi('φ')), k: 'formeln.sym.phi', r: 'anteilFlussnaehe' },
       { s: sym(sub(mi('o'), mi('V'))), k: 'formeln.sym.oV', f: 'vorsorgeObdachlos' },
+      { s: sym(sub(mi('H'), t_)), k: 'formeln.sym.H' },
+      { s: sym(mi('η')), k: 'formeln.sym.eta', r: 'haushalt' },
+      { s: sym(mi('ζ')), k: 'formeln.sym.zeta', f: 'hausZerstoert' },
       { s: sym(mi('ε')), k: 'formeln.sym.eps', f: 'ernteAnteil' },
       { s: sym(mi('δ')), k: 'formeln.sym.delta', f: 'dengueRate' },
       { s: sym(sub(mi('R'), mi('D'))), k: 'formeln.sym.RD', f: 'dengueRegen', e: 'mm' },
@@ -213,12 +217,14 @@ export const ABSCHNITTE = [
     id: 'einordnung',
     formeln: [
       gl(sub(mi('B'), mtext('formeln.idx.ges')), mo('='), row(`<munder><mo>∑</mo><mi>r</mi></munder>`), sub(mi('max'), t_), sub(mi('B'), row(mi('r'), mo(','), t_)), '<mspace width="2em"/>', sub(mi('D'), mtext('formeln.idx.ges')), mo('='), row(`<munder><mo>∑</mo><mi>r</mi></munder>`), row(`<munder><mo>∑</mo><mi>t</mi></munder>`), sub(mi('D'), row(mi('r'), mo(','), t_))),
+      gl(sub(mi('H'), mtext('formeln.idx.ges')), mo('='), row(`<munder><mo>∑</mo><mi>r</mi></munder>`), sub(mi('max'), t_), sub(mi('H'), row(mi('r'), mo(','), t_))),
       gl(fn('S', mi('x')), mo('='), row(mo('['), frac(mi('x'), mn('2')), mo(','), mn('2'), mi('x'), mo(']'))),
       gl(sub(mi('ICEN'), t_), mo('='), frac(row(sub(dTN, tm1), mo('+'), sub(dTN, t_), mo('+'), sub(dTN, row(mi('t'), mo('+'), mn('1')))), mn('3'))),
     ],
     symbole: [
       { s: sym(sub(mi('B'), mtext('formeln.idx.ges'))), k: 'formeln.sym.Bges' },
       { s: sym(sub(mi('D'), mtext('formeln.idx.ges'))), k: 'formeln.sym.Dges' },
+      { s: sym(sub(mi('H'), mtext('formeln.idx.ges'))), k: 'formeln.sym.Hges' },
       { s: sym(fn('S', mi('x'))), k: 'formeln.sym.Spanne' },
       { s: sym(mi('ICEN')), k: 'formeln.sym.ICEN', e: '°C' },
     ],
@@ -254,6 +260,7 @@ function mtext(schluessel) {
 export const REGIONEN_SPALTEN = [
   { r: 'einwohner', k: 'formeln.sym.E', s: sym(mi('E')) },
   { r: 'anteilFlussnaehe', k: 'formeln.sym.phi', s: sym(mi('φ')) },
+  { r: 'haushalt', k: 'formeln.sym.eta', s: sym(mi('η')) },
   { r: 'kuestenFaktor', k: 'formeln.sym.kappa', s: sym(mi('κ')) },
   { r: 'messFaktor', k: 'formeln.sym.mu', s: sym(mi('μ')) },
   { r: 'andenAnteil', k: 'formeln.sym.lambda', s: sym(mi('λ')) },

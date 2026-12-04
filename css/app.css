@@ -315,7 +315,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 
 .summen { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--linie); }
 .summen-titel { margin-bottom: 0.5rem; }
-.summen dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 0.75rem; }
+.summen dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1rem; margin: 0 0 0.75rem; }
 .summen dt { font-size: 0.8125rem; color: var(--text-2); }
 .summen dd { margin: 0.125rem 0 0; font-size: 1.0625rem; font-weight: 650; letter-spacing: -0.01em; }
 
