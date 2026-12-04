@@ -32,6 +32,15 @@
   <section id="ansicht-info" class="ansicht" role="tabpanel" hidden>
     <article class="info">
       <header class="info-kopf">
+        <h2 data-t="grundlagen.titel"></h2>
+        <p class="einleitung" data-t="grundlagen.einleitung"></p>
+        <nav class="f-inhalt" data-t-aria="grundlagen.titel">
+          <a href="#teil-elnino" data-t="info.titel"></a>
+          <a href="#teil-modell" data-t="erkl.titel"></a>
+          <a href="#teil-grenzen" data-t="info.grenzen.titel"></a>
+        </nav>
+      </header>
+      <header class="teil-kopf" id="teil-elnino">
         <h2 data-t="info.titel"></h2>
         <p class="einleitung" data-t="info.einleitung"></p>
       </header>
@@ -198,9 +207,60 @@
           </div>
         </div>
       </section>
+      <section class="info-abschnitt" id="info-begriffe">
+        <h3 data-t="erkl.begriffe"></h3>
+        <div class="begriffe">
+          <details><summary data-t="begriff.auftrieb"></summary><p data-t="begriff.auftrieb.text"></p></details>
+          <details><summary data-t="begriff.humboldt"></summary><p data-t="begriff.humboldt.text"></p></details>
+          <details><summary data-t="begriff.nino12"></summary><p data-t="begriff.nino12.text"></p></details>
+          <details><summary data-t="begriff.thermokline"></summary><p data-t="begriff.thermokline.text"></p></details>
+          <details><summary data-t="begriff.costero"></summary><p data-t="begriff.costero.text"></p></details>
+          <details><summary data-t="begriff.huaico"></summary><p data-t="begriff.huaico.text"></p></details>
+        </div>
+      </section>
+      <header class="teil-kopf" id="teil-modell">
+        <h2 data-t="erkl.titel"></h2>
+        <p class="einleitung" data-t="erkl.einleitung"></p>
+      </header>
+      <section class="info-abschnitt" id="info-kette">
+        <h3 data-t="erkl.kette"></h3>
+        <div class="erkl-raster">
+          <div><h4 data-t="erkl.wind.titel"></h4><p data-t="erkl.wind.text"></p></div>
+          <div><h4 data-t="erkl.meer.titel"></h4><p data-t="erkl.meer.text"></p></div>
+          <div><h4 data-t="erkl.regen.titel"></h4><p data-t="erkl.regen.text"></p></div>
+          <div><h4 data-t="erkl.fluesse.titel"></h4><p data-t="erkl.fluesse.text"></p></div>
+          <div><h4 data-t="erkl.menschen.titel"></h4><p data-t="erkl.menschen.text"></p></div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-gemessen">
+        <h3 data-t="real.titel"></h3>
+        <p data-t="real.einleitung"></p>
+        <div class="erkl-raster">
+          <div><h4 data-t="real.gemessen.titel"></h4><p data-t="real.gemessen.text"></p></div>
+          <div><h4 data-t="real.simuliert.titel"></h4><p data-t="real.simuliert.text"></p></div>
+          <div><h4 data-t="real.szenarien.titel"></h4><p data-t="real.szenarien.text"></p></div>
+          <div><h4 data-t="real.waswaere.titel"></h4><p data-t="real.waswaere.text"></p></div>
+        </div>
+      </section>
+      <section class="info-abschnitt" id="info-bedienung">
+        <h3 data-t="info.bedienung.titel"></h3>
+        <dl class="info-liste">
+          <dt data-t="info.bedienung.szenario"></dt><dd data-t="info.bedienung.szenario.text"></dd>
+          <dt data-t="info.bedienung.regler"></dt><dd data-t="info.bedienung.regler.text"></dd>
+          <dt data-t="info.bedienung.zeit"></dt><dd data-t="info.bedienung.zeit.text"></dd>
+          <dt data-t="info.bedienung.karte"></dt><dd data-t="info.bedienung.karte.text"></dd>
+          <dt data-t="info.bedienung.kette"></dt><dd data-t="info.bedienung.kette.text"></dd>
+          <dt data-t="info.bedienung.diagramme"></dt><dd data-t="info.bedienung.diagramme.text"></dd>
+          <dt data-t="info.bedienung.formeln"></dt><dd data-t="info.bedienung.formeln.text"></dd>
+          <dt data-t="info.bedienung.ereignisse"></dt><dd data-t="info.bedienung.ereignisse.text"></dd>
+        </dl>
+        <div class="probe-knoepfe"><button type="button" class="probe-knopf" data-ziel="simulation" data-t="info.bedienung.knopf"></button></div>
+      </section>
+      <header class="teil-kopf" id="teil-grenzen">
+        <h2 data-t="info.grenzen.titel"></h2>
+        <p class="einleitung" data-t="info.grenzen.p1"></p>
+      </header>
       <section class="info-abschnitt" id="info-grenzen">
-        <h3 data-t="info.grenzen.titel"></h3>
-        <p data-t="info.grenzen.p1"></p>
         <div class="grenzen">
           <div class="grenzen-spalte">
             <h4 data-t="info.grenzen.kann"></h4>
@@ -225,19 +285,9 @@
           </div>
         </div>
       </section>
-      <section class="info-abschnitt" id="info-bedienung">
-        <h3 data-t="info.bedienung.titel"></h3>
-        <dl class="info-liste">
-          <dt data-t="info.bedienung.szenario"></dt><dd data-t="info.bedienung.szenario.text"></dd>
-          <dt data-t="info.bedienung.regler"></dt><dd data-t="info.bedienung.regler.text"></dd>
-          <dt data-t="info.bedienung.zeit"></dt><dd data-t="info.bedienung.zeit.text"></dd>
-          <dt data-t="info.bedienung.karte"></dt><dd data-t="info.bedienung.karte.text"></dd>
-          <dt data-t="info.bedienung.kette"></dt><dd data-t="info.bedienung.kette.text"></dd>
-          <dt data-t="info.bedienung.diagramme"></dt><dd data-t="info.bedienung.diagramme.text"></dd>
-          <dt data-t="info.bedienung.formeln"></dt><dd data-t="info.bedienung.formeln.text"></dd>
-          <dt data-t="info.bedienung.ereignisse"></dt><dd data-t="info.bedienung.ereignisse.text"></dd>
-        </dl>
-        <div class="probe-knoepfe"><button type="button" class="probe-knopf" data-ziel="simulation" data-t="info.bedienung.knopf"></button></div>
+      <section class="info-abschnitt" id="info-fehlt">
+        <h3 data-t="real.grenzen.titel"></h3>
+        <p data-t="real.grenzen.text"></p>
       </section>
     </article>
   </section>
@@ -273,33 +323,8 @@
         <div class="diagramme" id="diagramme"></div>
         <section class="erklaerung" id="erklaerung">
           <h2 data-t="erkl.titel"></h2>
-          <p class="einleitung" data-t="erkl.einleitung"></p>
-          <p><button type="button" class="textknopf" data-ziel="info" data-t="erkl.grundlagen"></button></p>
-          <div class="erkl-raster">
-            <div><h3 data-t="erkl.wind.titel"></h3><p data-t="erkl.wind.text"></p></div>
-            <div><h3 data-t="erkl.meer.titel"></h3><p data-t="erkl.meer.text"></p></div>
-            <div><h3 data-t="erkl.regen.titel"></h3><p data-t="erkl.regen.text"></p></div>
-            <div><h3 data-t="erkl.fluesse.titel"></h3><p data-t="erkl.fluesse.text"></p></div>
-            <div><h3 data-t="erkl.menschen.titel"></h3><p data-t="erkl.menschen.text"></p></div>
-          </div>
-          <h3 class="begriffe-titel" data-t="real.titel"></h3>
-          <p class="einleitung" data-t="real.einleitung"></p>
-          <div class="erkl-raster">
-            <div><h3 data-t="real.gemessen.titel"></h3><p data-t="real.gemessen.text"></p></div>
-            <div><h3 data-t="real.simuliert.titel"></h3><p data-t="real.simuliert.text"></p></div>
-            <div><h3 data-t="real.szenarien.titel"></h3><p data-t="real.szenarien.text"></p></div>
-            <div><h3 data-t="real.waswaere.titel"></h3><p data-t="real.waswaere.text"></p></div>
-            <div><h3 data-t="real.grenzen.titel"></h3><p data-t="real.grenzen.text"></p></div>
-          </div>
-          <h3 class="begriffe-titel" data-t="erkl.begriffe"></h3>
-          <div class="begriffe">
-            <details><summary data-t="begriff.auftrieb"></summary><p data-t="begriff.auftrieb.text"></p></details>
-            <details><summary data-t="begriff.humboldt"></summary><p data-t="begriff.humboldt.text"></p></details>
-            <details><summary data-t="begriff.nino12"></summary><p data-t="begriff.nino12.text"></p></details>
-            <details><summary data-t="begriff.thermokline"></summary><p data-t="begriff.thermokline.text"></p></details>
-            <details><summary data-t="begriff.costero"></summary><p data-t="begriff.costero.text"></p></details>
-            <details><summary data-t="begriff.huaico"></summary><p data-t="begriff.huaico.text"></p></details>
-          </div>
+          <p class="einleitung" data-t="erkl.kurz"></p>
+          <p><button type="button" class="textknopf" data-ziel="info" data-anker="teil-modell" data-t="erkl.mehr"></button></p>
         </section>
         <aside class="lage">
           <h3 data-t="lage.titel"></h3>

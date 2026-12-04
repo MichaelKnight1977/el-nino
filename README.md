@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 04.12.2026 | Grundlagen in drei Teile gegliedert: Was ist El Niño, So rechnet das Modell (aus der Simulation verschoben), Was die App kann und was nicht |
 | 04.12.2026 | Zerstörte oder unbewohnbare Häuser im Modell: Obdachlose ÷ Personen je Haushalt × 0,7, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Häuser Peru 2023 auf 17.934 berichtigt (destruidas + inhabitables), 1997/98 neu 47.409 |
 | 04.12.2026 | Grundlagen: neuer Abschnitt „Was die App kann und was nicht“ |
 | 04.12.2026 | MIT-Lizenz, Lizenzen der Daten in QUELLEN.md |
@@ -43,8 +44,10 @@ Fertig und nutzbar. Vier Ansichten:
 - **Simulation**: Szenario und Regler links, dazu Karte, Wirkungskette
   (Wind, Meer, Regen, Flüsse, Menschen) und Verläufe über 18 Monate mit
   Messwerten zum Vergleich.
-- **Grundlagen**: Erklärung in neun Abschnitten, jeweils mit Knöpfen, die
-  den Simulator passend einstellen.
+- **Grundlagen** in drei Teilen: was El Niño ist (mit Knöpfen, die den
+  Simulator passend einstellen, und Begriffen), wie das Modell rechnet
+  (Kette, gemessen und simuliert, So liest du den Simulator) und was die
+  App kann und was nicht.
 - **Formeln**: alle Gleichungen des Modells mit Zeichen, aktuellen Werten
   und Links. Dieselben Formeln für Obsidian in [docs/Formeln.md](docs/Formeln.md).
 - **Gemessene Werte**: 1997/98, 2017, 2023 und 2026, Messung neben Modell,

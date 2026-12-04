@@ -27,6 +27,13 @@ let karte;
 let ereignisse;
 let formeln;
 
+// Nach einem Ansichtswechsel an den Anfang oder zu einem Abschnitt springen
+function springe(anker) {
+  const ziel = anker && document.getElementById(anker);
+  if (ziel) ziel.scrollIntoView({ behavior: 'instant', block: 'start' });
+  else scrollTo({ top: 0, behavior: 'instant' });
+}
+
 function zeigeAnsicht(name) {
   zustand.ansicht = name;
   for (const knopf of document.querySelectorAll('#reiter [data-ansicht]')) {
@@ -183,11 +190,11 @@ function start() {
     const probe = e.target.closest('[data-probe]');
     if (probe) return fuehreProbeAus(probe.dataset.probe);
     const ziel = e.target.closest('[data-ziel]');
-    if (ziel) { setzeSpielt(false); zeigeAnsicht(ziel.dataset.ziel); scrollTo({ top: 0, behavior: 'instant' }); }
+    if (ziel) { setzeSpielt(false); zeigeAnsicht(ziel.dataset.ziel); springe(ziel.dataset.anker); }
   });
   document.getElementById('erklaerung').addEventListener('click', (e) => {
     const ziel = e.target.closest('[data-ziel]');
-    if (ziel) { zeigeAnsicht(ziel.dataset.ziel); scrollTo({ top: 0, behavior: 'instant' }); }
+    if (ziel) { setzeSpielt(false); zeigeAnsicht(ziel.dataset.ziel); springe(ziel.dataset.anker); }
   });
   document.getElementById('sprachwahl').addEventListener('click', (e) => {
     const knopf = e.target.closest('[data-sprache]');
