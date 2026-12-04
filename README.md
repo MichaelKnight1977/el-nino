@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 04.12.2026 | MIT-Lizenz, Lizenzen der Daten in QUELLEN.md |
 | 04.12.2026 | README: Server im Projektordner starten |
 | 04.12.2026 | Bezug zur Reise aus Vault-Übersicht, README, Entwurf und Plan entfernt |
 | 04.12.2026 | Prüfung von Annahmen, Formeln und Ergebnissen: Abkühlung 2017 nicht mehr verstärkt, Regler „Zeitpunkt“ nutzt echte Messwerte vor und nach dem Zeitfenster, Verläufe 2026 an die ICEN-Grenzen angepasst, Faktoren neu kalibriert, Texte und Quellen berichtigt, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Reiter neu geordnet (Simulation, Grundlagen, Formeln, Gemessene Werte), Hinweise zu Reisen entfernt |
@@ -116,3 +117,8 @@ sh tests/lauf.sh
 
 Läuft mit JavaScriptCore aus macOS, Node ist nicht nötig. Im Browser
 zeigt `tests/index.html` dieselben Tests.
+
+## Lizenz
+
+Code unter der MIT-Lizenz, siehe [LICENSE](LICENSE). Lizenzen der Daten
+stehen in [daten/QUELLEN.md](daten/QUELLEN.md#lizenzen).

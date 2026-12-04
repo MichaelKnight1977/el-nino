@@ -2,6 +2,14 @@
 
 Stand der Recherche: 04.12.2026. Kennzeichnung: **M** = Messwert/Wert aus der Quelle, **B** = aus Quellwerten berechnet, **S** = Schätzung oder Modellannahme.
 
+## Lizenzen
+
+- **Code** des Repositorys: MIT-Lizenz, siehe [LICENSE](../LICENSE).
+- **Niño 1+2 (NOAA CPC):** Werke von US-Bundesbehörden, gemeinfrei.
+- **Kartenumrisse (geoBoundaries gbOpen):** Peru gemeinfrei, Ecuador CC0 1.0. Ein Quellenhinweis ist nicht vorgeschrieben, steht aber unter [Karte](#karte-datenkartejs).
+- **Zahlen aus Berichten** (SENAMHI, ENFEN, INDECI, INAMHI, SNGR, COEN, PAHO, Fachliteratur): einzelne Fakten mit Quelle zitiert, keine Texte übernommen.
+- **D3 7.9.0:** ISC-Lizenz, wird zur Laufzeit vom CDN geladen und ist nicht Teil des Repositorys.
+
 ## Einwohner (`daten/regionen.js`)
 
 | Region | Einwohner | Basis | Quelle | Art |
