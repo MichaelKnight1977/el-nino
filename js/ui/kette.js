@@ -31,6 +31,7 @@ export function erzeugeKette(wurzel) {
         <div><dt data-t="summe.betroffene"></dt><dd id="s-betroffene"></dd></div>
         <div><dt data-t="summe.obdachlose"></dt><dd id="s-obdachlose"></dd></div>
         <div><dt data-t="summe.haeuser"></dt><dd id="s-haeuser"></dd></div>
+        <div><dt data-t="summe.bruecken"></dt><dd id="s-bruecken"></dd></div>
         <div><dt data-t="summe.dengue"></dt><dd id="s-dengue"></dd></div>
       </dl>
       <p class="klein leise" data-t="summe.hinweis"></p>
@@ -99,6 +100,7 @@ export function erzeugeKette(wurzel) {
       wurzel.querySelector('#s-betroffene').textContent = formatiereSpanne(zuSpanne(ergebnis.summen.betroffene), sprache);
       wurzel.querySelector('#s-obdachlose').textContent = formatiereSpanne(zuSpanne(ergebnis.summen.obdachlose), sprache);
       wurzel.querySelector('#s-haeuser').textContent = formatiereSpanne(zuSpanne(ergebnis.summen.haeuser), sprache);
+      wurzel.querySelector('#s-bruecken').textContent = formatiereSpanne(zuSpanne(ergebnis.summen.bruecken), sprache);
       wurzel.querySelector('#s-dengue').textContent = formatiereSpanne(zuSpanne(ergebnis.summen.dengue), sprache);
       animiere();
     },

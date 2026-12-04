@@ -14,6 +14,7 @@ Der Simulator ist fertig und nutzbar. Keine laufenden Arbeitssitzungen.
 
 ## Zuletzt abgeschlossen
 
+- 04.12.2026: Zerstörte Brücken im Modell (nur Peru, Ecuador fehlt das Straßennetz)
 - 04.12.2026: Grundlagen in drei Teile gegliedert, Modellerklärung aus der Simulation dorthin verschoben
 - 04.12.2026: Zerstörte oder unbewohnbare Häuser im Modell
 - 04.12.2026: Grundlagen um „Was die App kann und was nicht“ ergänzt

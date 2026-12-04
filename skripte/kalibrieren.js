@@ -106,3 +106,17 @@ bewerte(x, true);
   });
   print('hausZerstoert', Math.exp(logs.reduce((s, x) => s + x, 0) / logs.length).toFixed(3));
 }
+
+// Dichte zerstörter Brücken (brueckenDichte): je 1000 km Straßennetz bei voller Überflutung.
+// Geometrisches Mittel über die drei Ereignisse, verglichen wird die Summe der vier Regionen Perus.
+{
+  const PERU = REGIONEN.filter((r) => r.land === 'PE');
+  const logs = EV.map((id) => {
+    const e = simuliere(wendeSzenarioAn(id));
+    const gem = PERU.reduce((s, r) => s + MESSREIHEN[id].bruecken[r.id], 0);
+    const basis = PERU.reduce((s, r) => s + r.strassenKm / 1000 * Math.max(...e.regionen[r.id].ueberflutung), 0);
+    print(`Brücken ${id}: gemessen ${gem}, 1000 km mal Überflutung ${basis.toFixed(2)}, Verhältnis ${(gem / basis).toFixed(2)}`);
+    return Math.log(gem / basis);
+  });
+  print('brueckenDichte', Math.exp(logs.reduce((s, x) => s + x, 0) / logs.length).toFixed(2));
+}

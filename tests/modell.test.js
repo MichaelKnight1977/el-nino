@@ -73,7 +73,7 @@ test('Grenzfälle bleiben endlich', () => {
       for (const x of reihe) wahr(Number.isFinite(x), `nicht endlich: ${x}`);
     }
     for (const r of Object.values(e.regionen)) {
-      for (const k of ['regen', 'abfluss', 'betroffene', 'obdachlose', 'haeuser', 'dengue']) {
+      for (const k of ['regen', 'abfluss', 'betroffene', 'obdachlose', 'haeuser', 'bruecken', 'dengue']) {
         wahr(r[k].every((x) => x >= 0), `negativ in ${k}`);
       }
       wahr(r.ueberflutung.every((x) => x >= 0 && x <= 1), 'ueberflutung außerhalb 0..1');
@@ -215,4 +215,25 @@ test('Mehr Vorsorge, weniger zerstörte Häuser', () => {
   const wenig = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'gering' }));
   const viel = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'hoch' }));
   wahr(viel.summen.haeuser < wenig.summen.haeuser);
+});
+
+test('Zerstörte Brücken: Dichte mal Straßennetz mal stärkste Überflutung', () => {
+  const e = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4 }));
+  let summe = 0;
+  for (const r of REGIONEN) {
+    const z = e.regionen[r.id];
+    const erwartet = Number.isFinite(r.strassenKm) ? FAKTOREN.brueckenDichte * r.strassenKm / 1000 * Math.max(...z.ueberflutung) : 0;
+    nahe(z.bruecken[z.bruecken.length - 1], erwartet, 1e-9, r.id);
+    z.bruecken.forEach((x, i) => wahr(i === 0 || x >= z.bruecken[i - 1], `${r.id} steigt nicht ab`));
+    summe += erwartet;
+  }
+  wahr(REGIONEN.filter((r) => r.land === 'PE').every((r) => r.strassenKm > 500), 'Straßennetz Peru belegt');
+  nahe(e.summen.bruecken, summe, 1e-9);
+  wahr(e.summen.bruecken > 0, 'Brücken > 0');
+});
+
+test('Mehr Vorsorge, weniger zerstörte Brücken', () => {
+  const wenig = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'gering' }));
+  const viel = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'hoch' }));
+  wahr(viel.summen.bruecken < wenig.summen.bruecken);
 });

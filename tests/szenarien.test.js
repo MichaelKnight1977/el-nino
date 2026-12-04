@@ -132,3 +132,12 @@ test('Abgleich zerstörte Häuser Peru, Summe der vier Regionen', () => {
     wahr(imBereich(mod, gem, 1.5), `${id}: Modell ${mod.toFixed(0)}, gemessen ${gem}`);
   }
 });
+
+test('Abgleich zerstörte Brücken Peru, Summe der vier Regionen', () => {
+  for (const id of ['1997_98', '2017', '2023']) {
+    const e = simuliere(wendeSzenarioAn(id));
+    const gem = PERU.reduce((s, r) => s + MESSREIHEN[id].bruecken[r], 0);
+    const mod = PERU.reduce((s, r) => s + spitze(e.regionen[r].bruecken), 0);
+    wahr(imBereich(mod, gem, 2.5), `${id}: Modell ${mod.toFixed(0)}, gemessen ${gem}`);
+  }
+});

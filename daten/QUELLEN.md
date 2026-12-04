@@ -74,11 +74,12 @@ Quelle: https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices
 Weitere Zahlen für die Ansicht „Echte Ereignisse“:
 - 2017 Peru: 162 Tote, 66.093 zerstörte Häuser (einschließlich unbewohnbarer, siehe unten), 64.431 Dengue-Fälle (INDECI/CDC, Aug 2017), 449 zerstörte Brücken (INDECI Boletín N°07, 04.07.2017).
 - 2023 Peru: 99 Tote (COEN 24.04.2023, INDECI nennt mit früherem Stand 84), 17.934 zerstörte oder unbewohnbare Häuser (6.107 destruidas und 11.827 inhabitables, INDECI über EFE/swissinfo 17.04.2023), 222.620 Dengue-Fälle und 381 Dengue-Tote (INDECI, CDC MMWR 73(4)).
-- 1997/98 Peru: 366–374 Tote, rund 58 Brücken (INDECI, Angaben schwanken), 47.409 zerstörte Häuser (INDECI, Compendio Estadístico 1998, Abschnitt 3.4, bestätigt im Compendio 2002).
+- 1997/98 Peru: 366–374 Tote, 344 zerstörte Brücken (INDECI, siehe „Zerstörte Brücken je Region“), 47.409 zerstörte Häuser (INDECI, Compendio Estadístico 1998, Abschnitt 3.4, bestätigt im Compendio 2002).
 - Häuser Ecuador (620 im Jahr 2023, 98 im Jahr 2026) zählen nur zerstörte Häuser. Sie sind mit dem Modell, das unbewohnbare einschließt, nur bedingt vergleichbar.
 - Früher stand für Peru 2023 „6.197 zerstörte Häuser (INDECI 17.04.2023)“. Diese Zahl ließ sich am 04.12.2026 nicht bestätigen. Die einzige Quelle mit diesem Datum nennt 6.107.
 - 1997/98 Ecuador: 292 Tote, 63.896 afectados, 29.655 damnificados (Defensa Civil über OPS/WHO Crónicas).
-- 2023 Ecuador: 37 Tote, 134.087 Betroffene (SGR SITREP 111).
+- 2023 Ecuador: 37 Tote, 134.087 Betroffene (SGR SITREP 111). 63 zerstörte Brücken, davon El Oro 10, Guayas 0, Manabí 1 (SNGR SitRep 119, ganzes Jahr 2023, S. 2–3).
+- 2023 Peru: 292 zerstörte Brücken (COEN über Andina, 24.04.2023). Ob Fußgängerbrücken mitgezählt sind, lässt der Artikel offen.
 - 2026 Ecuador (29.08.–24.11.2026): 27 Tote, 73.295 afectados und 41.454 damnificados (SNGR via El Mercurio). Eine früher notierte Summe von 114.148 passte nicht zu den Teilwerten (Summe 114.749) und ist gestrichen. Bei der Prüfung am 04.12.2026 fand eine Suche nur ältere SNGR-Stände (18.11.2026: 16 Tote, 56.224 afectados, 36.729 damnificados). Die Zahlen vom 24.11. sind daher nicht erneut bestätigt.
 - 2017 Küstenmeer Paita/Talara: +5 bis +6 °C im Februar/März (ENFEN Informe Técnico Extraordinario 001-2017).
 
@@ -110,12 +111,31 @@ Abgerufen am 04.12.2026. INDECI zählt nicht immer gleich: 2017 umfasst „destr
 
 Die Stichtage 2023 sind je Region verschieden.
 
+## Zerstörte Brücken je Region (`daten/messreihen.js`, `bruecken`)
+
+Abgerufen am 04.12.2026. Gezählt werden zerstörte Brücken, Fußgänger- und Fahrzeugbrücken zusammen. Beschädigte Brücken („afectados“) zählen nicht.
+
+| Ereignis | Tumbes | Piura | Lambayeque | La Libertad | Quelle |
+|---|---|---|---|---|---|
+| 1997/98 | 2 | 9 | 51 | 31 | INDECI, Compendio Estadístico 1998, „Cuadro consolidado de daños producidos por Fenómeno El Niño periodo 1997-1998“, S. 17, Spalte „Puente dest.“, https://portal.indeci.gob.pe/wp-content/uploads/2019/01/3.4_cons.pdf. Piura: INDECI nennt 0, CAF nennt 9 namentlich eingestürzte Brücken (CAF, El Fenómeno El Niño 1997-1998, Band Perú, Cuadro V.3.3-2), verwendet wird 9 als Untergrenze |
+| 2017 | 0 | 27 | 63 | 38 | INDECI, Boletín Estadístico Virtual de la Gestión Reactiva N°07, S. 15, „Puentes destruidos“, Stand 04.07.2017. Tumbes ohne Eintrag |
+| 2023 | 0 | 89 | 0 | 18 | INDECI Informes de Emergencia N° 1770 (Tumbes, 23.05.2023, keine Brücken), 1812 (Piura, Stand 24.05.2023: 38 „puente peatonal destruido“ + 51 „puente vehicular destruido“), 1728 (Lambayeque, 19.05.2023: nur 2 beschädigt), 1803 (La Libertad, Stand 19.05.2023: 4 + 14), https://portal.indeci.gob.pe/wp-content/uploads/2023/05/ |
+
+Landessummen Peru: 1997/98 344 (INDECI, alle Brücken einschließlich Fußgänger- und Bailey-Brücken). Nur Straßenbrücken des Verkehrssektors: 59 zerstört und 89 beschädigt (Rocha, El Meganiño 1997-98, Cuadro 5, und MTC). Die früher verwendete Zahl „rund 58“ zählt nur diese Straßenbrücken. 2017 449 (Boletín N°07). 2023 292 (COEN, Stand 24.04.2023).
+
+Die Zählweisen unterscheiden sich je Jahr. 2023 trennt INDECI Fußgänger- und Fahrzeugbrücken, 2017 nicht. Tumbes meldet 2017 und 2023 keine Brücken, Lambayeque 2023 keine zerstörten. Ob dort keine Brücken brachen oder keine erfasst wurden, geht aus den Berichten nicht hervor.
+
+## Straßennetz (`daten/regionen.js`, `strassenKm`)
+
+MTC, „Red Vial Existente del Sistema Nacional de Carreteras, según Departamento 2010–Jun.2026“, Stand 31.07.2023, Summe aus nationalem, departamentalem und kommunalem Netz (Red Vial Nacional, Departamental, Vecinal), abgerufen am 04.12.2026 über cdn.www.gob.pe: Tumbes 1.003 km, Piura 8.961 km, Lambayeque 3.260 km, La Libertad 8.879 km. Die Zahl der Brücken je Region fand sich nicht, das Straßennetz dient als Ersatz. Für Ecuador fehlt eine vergleichbare Zahl je Provinz, dort rechnet das Modell keine Brücken.
+
 ## Modellannahmen (S)
 
 - `anteilFlussnaehe`: Anteil der Bevölkerung in überflutungsgefährdeten Gebieten. Geschätzt, kein Messwert.
 - Obergrenzen der Meerestemperatur an der Küste: Die Erwärmung wird ab +8 °C weich auf höchstens +10 °C begrenzt (`anomalieWeich`, `anomalieGrenze`), die Temperatur ab 29,5 °C weich auf höchstens 31,5 °C (`sstWeich`, `sstGrenze`). Mehr wurde an der Küste nie gemessen (1983 und 1998 etwa +8 bis +10 °C, Wasser bis gut 30 °C). Ohne Grenze ergäbe die Rekordabweichung 2026 mit den hohen `messFaktor` über 35 °C.
 - `abflussGrenze`, `messFaktor`: je Region kalibriert, `andenAnteil` nur für Piura und La Libertad, sonst geschätzt (siehe Abgleich). Keine Messwerte, sondern Werte, mit denen das Modell die Messungen am besten trifft. `kuestenFaktor` ist geschätzt.
 - `hausZerstoert` 0,7: Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist. Getrennt kalibriert (siehe Abgleich). Die Haushalte ergeben sich aus den Obdachlosen geteilt durch `haushalt`.
+- `brueckenDichte` 10,6: zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung. Getrennt kalibriert (siehe Abgleich). Je Region zählt die stärkste Überflutung bis zum jeweiligen Monat, weil Brücken beim höchsten Hochwasser brechen.
 - `regenSchwelle` 24,3 °C ist ein kalibrierter, effektiver Wert und keine physikalische Schwelle. In der Literatur gelten für tiefe Konvektion meist 26–27 °C. Der niedrigere Wert gleicht unter anderem aus, dass die Klimawerte der Küstentemperatur (Paita) kälter sind als das offene Meer, über dem die Gewitter entstehen.
 
 ## Abgleich (Stand 04.12.2026, nach Prüfung neu kalibriert)
@@ -159,8 +179,16 @@ Ergebnis (gemessen / Modell):
 | 1997/98 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 478 / 13.672 / 14.500 / 11.500 | 3.743 / 17.959 / 7.232 / 17.786 |
 | 2017 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 313 / 21.412 / 10.051 / 19.151 | 3.396 / 14.022 / 9.608 / 15.961 |
 | 2023 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 121 / 8.243 / 8.296 / 4.186 | 3.738 / 16.800 / 0 / 577 |
+| 1997/98 | Brücken Peru, vier Regionen | 93 | 158 |
+| 2017 | Brücken Peru, vier Regionen | 128 | 143 |
+| 2023 | Brücken Peru, vier Regionen | 107 | 56 |
+| 1997/98 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 2 / 9 / 51 / 31 | 8 / 49 / 15 / 86 |
+| 2017 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 0 / 27 / 63 / 38 | 7 / 38 / 21 / 77 |
+| 2023 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 0 / 89 / 0 / 18 | 8 / 46 / 0 / 3 |
 
 **Häuser:** `hausZerstoert` wird nach den übrigen Faktoren bestimmt (`skripte/kalibrieren.js`, letzter Abschnitt). Je Ereignis: gemessene Häuser der vier Regionen Perus geteilt durch die Haushalte ohne Obdach im Modell. Verhältnisse 0,60 (1997/98), 0,83 (2017), 0,69 (2023), geometrisches Mittel 0,70.
+
+**Brücken:** `brueckenDichte` wird ebenfalls zuletzt bestimmt. Je Ereignis: gemessene Brücken der vier Regionen Perus geteilt durch die Summe aus Straßennetz in 1000 km mal stärkster Überflutung. Verhältnisse 6,2 (1997/98), 9,5 (2017), 20,2 (2023), geometrisches Mittel 10,6.
 
 Bekannte Schwächen:
 - Februar 2017 in Piura doppelt so nass wie gemessen. Tumbes 2017 zu nass.
@@ -170,6 +198,7 @@ Bekannte Schwächen:
 - Peru 2023: Summe der vier Regionen 47 % über dem Ziel. Zahlen je Region fehlen.
 - `messFaktor` von La Libertad (3,2), Piura (3,3) und Guayas (2,1) sind hoch. Für Piura und La Libertad passt das zur starken Erwärmung an Auftriebsküsten. Für Guayas und El Oro bringt es das Küstenmeer bei großen Ereignissen bis an die Obergrenze von 31,5 °C. Gemessene Küstentemperaturen für Ecuador fehlen im Abgleich, der Wert ist daher unsicher.
 - Häuser: Die Summe für Peru trifft alle drei Ereignisse auf 20 % genau, die einzelnen Regionen nicht. Tumbes liegt 8- bis 30-fach zu hoch (gemeldet wurden dort nur wenige Hundert Häuser bei vielen Betroffenen). Lambayeque und La Libertad 2023 sind zu niedrig, weil das Modell dort 2023 kaum Überflutung rechnet. Die Fehler gleichen sich in der Summe aus.
+- Brücken: Die Summe für Peru liegt zwischen der Hälfte (2023) und dem 1,7-Fachen (1997/98) der Meldungen. Die Regionen streuen stärker: Lambayeque ist 1997/98 und 2017 zu niedrig, La Libertad 1997/98 und 2017 zu hoch, Piura 2023 nur halb so hoch wie gemeldet. Das Straßennetz ist ein grober Ersatz für die Zahl der Brücken. Wie viele Brücken über Flüsse führen, die bei Hochwasser anschwellen, weiß das Modell nicht.
 - Normalregen Tumbes (1961–1990) enthält das Jahr 1983 und ist für ein Normaljahr eher zu nass (Mai 52,5 mm).
 - Die Dauer eines Ereignisses nach ICEN (1997/98 rund 19 Monate ab April 1997, 2023 rund 14 Monate ab Februar 2023) ist länger als das Zeitfenster von 18 Monaten ab Juni abbildet.
 

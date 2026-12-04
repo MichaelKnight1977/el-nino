@@ -43,5 +43,8 @@ test('Formeln: Werte mit Dezimaltrenner der Sprache', () => {
 });
 
 test('Formeln: regionale Werte gibt es für jede Region', () => {
-  for (const r of REGIONEN) for (const sp of REGIONEN_SPALTEN) wahr(Number.isFinite(r[sp.r]), `${r.id} ${sp.r}`);
+  for (const r of REGIONEN) for (const sp of REGIONEN_SPALTEN) {
+    if (sp.nurPeru && r.land !== 'PE') continue;
+    wahr(Number.isFinite(r[sp.r]), `${r.id} ${sp.r}`);
+  }
 });

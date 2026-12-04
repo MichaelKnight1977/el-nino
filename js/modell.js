@@ -30,6 +30,7 @@ export const FAKTOREN = {
   vorsorgeGrenze: { gering: 0.7, mittel: 1.0, hoch: 1.5 },
   vorsorgeObdachlos: { gering: 0.35, mittel: 0.25, hoch: 0.15 },
   hausZerstoert: 0.7,       // Anteil der Haushalte ohne Obdach, deren Haus zerstört ist (kalibriert)
+  brueckenDichte: 10.6,      // zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung (kalibriert)
   ernteAnteil: 0.6,
   dengueRate: 0.002,       // Fälle je Einwohner bei vollem Risiko
   dengueRegen: 300,        // mm Regenüberschuss für volles Risiko
@@ -115,15 +116,17 @@ export function simuliere(param, regionen = REGIONEN, F = FAKTOREN) {
   let betroffeneSumme = 0;
   let obdachlosSumme = 0;
   let haeuserSumme = 0;
+  let brueckenSumme = 0;
   let dengueSumme = 0;
 
   for (const r of regionen) {
     const anteil = p.flussnaehe == null ? r.anteilFlussnaehe : p.flussnaehe;
     const grenze = r.abflussGrenze * F.vorsorgeGrenze[p.vorsorge];
-    const z = { sst: [], regen: [], abfluss: [], ueberflutung: [], betroffene: [], obdachlose: [], haeuser: [], strassen: [], ernte: [], dengue: [] };
+    const z = { sst: [], regen: [], abfluss: [], ueberflutung: [], betroffene: [], obdachlose: [], haeuser: [], bruecken: [], strassen: [], ernte: [], dengue: [] };
     let speicher = 0;
     let abflussVorher = 0;
     let maxBetroffen = 0;
+    let maxUeber = 0;
     for (let t = 0; t < n; t++) {
       const m = ZEITFENSTER[t];
       const klima = r.sstKlima[m];
@@ -158,6 +161,9 @@ export function simuliere(param, regionen = REGIONEN, F = FAKTOREN) {
       const obdachlose = betroffene * F.vorsorgeObdachlos[p.vorsorge];
       z.obdachlose.push(obdachlose);
       z.haeuser.push(obdachlose / r.haushalt * F.hausZerstoert);
+      // Brücken brechen beim höchsten Hochwasser: zerstört bis Monat t, aus der stärksten Überflutung bis dahin
+      maxUeber = Math.max(maxUeber, ueber);
+      z.bruecken.push(Number.isFinite(r.strassenKm) ? F.brueckenDichte * r.strassenKm / 1000 * maxUeber : 0);
       z.strassen.push(ueber);
       z.ernte.push(F.ernteAnteil * ueber);
       z.dengue.push(dengue);
@@ -167,6 +173,7 @@ export function simuliere(param, regionen = REGIONEN, F = FAKTOREN) {
     betroffeneSumme += maxBetroffen;
     obdachlosSumme += maxBetroffen * F.vorsorgeObdachlos[p.vorsorge];
     haeuserSumme += Math.max(...z.haeuser);
+    brueckenSumme += z.bruecken[n - 1];
     ergebnis.regionen[r.id] = z;
   }
 
@@ -175,6 +182,7 @@ export function simuliere(param, regionen = REGIONEN, F = FAKTOREN) {
     betroffene: betroffeneSumme,
     obdachlose: obdachlosSumme,
     haeuser: haeuserSumme,
+    bruecken: brueckenSumme,
     dengue: dengueSumme,
     regenPiuraJanApr: piura ? piura.regen.slice(7, 11).reduce((s, x) => s + x, 0) : 0,
   };

@@ -62,9 +62,16 @@ HAEUSER = {
     '2023': {'tumbes': 121, 'piura': 8243, 'lambayeque': 8296, 'la_libertad': 4186},
 }
 
+# Zerstörte Brücken je Region (Fußgänger- und Fahrzeugbrücken). Quellen: daten/QUELLEN.md
+BRUECKEN = {
+    '1997_98': {'tumbes': 2, 'piura': 9, 'lambayeque': 51, 'la_libertad': 31},
+    '2017': {'tumbes': 0, 'piura': 27, 'lambayeque': 63, 'la_libertad': 38},
+    '2023': {'tumbes': 0, 'piura': 89, 'lambayeque': 0, 'la_libertad': 18},
+}
+
 FOLGEN = {
     '1997_98': [
-        {'land': 'PE', 'betroffene': None, 'obdachlose': 549000, 'haeuser': 47409, 'bruecken': 58, 'tote': 366, 'dengue': None},
+        {'land': 'PE', 'betroffene': None, 'obdachlose': 549000, 'haeuser': 47409, 'bruecken': 344, 'tote': 366, 'dengue': None},
         {'land': 'EC', 'betroffene': 63896, 'obdachlose': 29655, 'haeuser': None, 'bruecken': None, 'tote': 292, 'dengue': None},
     ],
     '2017': [
@@ -72,7 +79,7 @@ FOLGEN = {
     ],
     '2023': [
         {'land': 'PE', 'betroffene': 377199, 'obdachlose': 65289, 'haeuser': 17934, 'bruecken': 292, 'tote': 99, 'dengue': 222620},
-        {'land': 'EC', 'betroffene': 134087, 'obdachlose': None, 'haeuser': 620, 'bruecken': None, 'tote': 37, 'dengue': None},
+        {'land': 'EC', 'betroffene': 134087, 'obdachlose': None, 'haeuser': 620, 'bruecken': 63, 'tote': 37, 'dengue': None},
     ],
     '2026': [
         {'land': 'EC', 'betroffene': 73295, 'obdachlose': 41454, 'haeuser': 98, 'bruecken': None, 'tote': 27, 'dengue': None},
@@ -82,10 +89,12 @@ FOLGEN = {
 QUELLEN = {
     '1997_98': [
         {'de': 'NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)', 'es': 'NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)'},
-        {'de': 'INDECI über Rocha 1998 und INDECI-Dokumentation: rund 549.000 damnificados, 366–374 Tote, rund 58 Brücken',
-         'es': 'INDECI, citado por Rocha 1998 y documentación de INDECI: unos 549,000 damnificados, 366–374 fallecidos, unos 58 puentes'},
+        {'de': 'INDECI über Rocha 1998 und INDECI-Dokumentation: rund 549.000 damnificados, 366–374 Tote',
+         'es': 'INDECI, citado por Rocha 1998 y documentación de INDECI: unos 549,000 damnificados, 366–374 fallecidos'},
         {'de': 'Zerstörte Häuser je Region und 47.409 für Peru: INDECI, Compendio Estadístico de Emergencias 1998, Abschnitt 3.4 (Nov 1997–Jun 1998)',
          'es': 'Viviendas destruidas por región y 47,409 para el Perú: INDECI, Compendio Estadístico de Emergencias 1998, sección 3.4 (nov 1997–jun 1998)'},
+        {'de': 'Zerstörte Brücken je Region und 344 für Peru (alle Brücken, auch Fußgängerbrücken): INDECI, Compendio Estadístico 1998, Cuadro consolidado 1997-1998. Nur Straßenbrücken: 59 (MTC). Piura: mindestens 9 eingestürzte Brücken laut CAF, Band Peru, Cuadro V.3.3-2 (INDECI nennt 0)',
+         'es': 'Puentes destruidos por región y 344 para el Perú (todos los puentes, también peatonales): INDECI, Compendio Estadístico 1998, Cuadro consolidado 1997-1998. Solo puentes viales: 59 (MTC). Piura: al menos 9 puentes colapsados según CAF, volumen Perú, Cuadro V.3.3-2 (INDECI indica 0)'},
         {'de': 'OPS/WHO, Crónicas de desastres El Niño 1997–1998, Kap. 10 (Defensa Civil Ecuador): Betroffene je Provinz, 292 Tote',
          'es': 'OPS/OMS, Crónicas de desastres El Niño 1997–1998, cap. 10 (Defensa Civil Ecuador): afectados por provincia, 292 fallecidos'},
         {'de': 'Betroffene je Region Peru: INDECI (über Rocha, El Meganiño 1997-98) und PREDES (über Tapia 2004), jeweils der höhere Wert, eher Untergrenze',
@@ -101,6 +110,8 @@ QUELLEN = {
         {'de': 'NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020)', 'es': 'NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)'},
         {'de': 'Zerstörte Häuser je Region: INDECI, Boletín Estadístico N°07 (Stand 04.07.2017). „Destruidas“ schließt 2017 unbewohnbare Häuser ein (IOM DTM, April 2018)',
          'es': 'Viviendas destruidas por región: INDECI, Boletín Estadístico N°07 (al 04/07/2017). En 2017 «destruidas» incluye las inhabitables (OIM DTM, abril de 2018)'},
+        {'de': 'Zerstörte Brücken je Region: INDECI, Boletín Estadístico N°07, S. 15 (Stand 04.07.2017)',
+         'es': 'Puentes destruidos por región: INDECI, Boletín Estadístico N°07, p. 15 (al 04/07/2017)'},
         {'de': 'Regen Piura Januar–März 2017: MDPI Remote Sensing 14(4):824', 'es': 'Lluvia en Piura enero–marzo de 2017: MDPI Remote Sensing 14(4):824'},
         {'de': 'Meer vor Paita und Talara Feb–Mär 2017: +5 bis +6 °C (ENFEN, Informe Técnico Extraordinario 001-2017)',
          'es': 'Mar frente a Paita y Talara feb–mar 2017: +5 a +6 °C (ENFEN, Informe Técnico Extraordinario 001-2017)'},
@@ -115,8 +126,12 @@ QUELLEN = {
          'es': 'COEN 24/04/2023 (según Infobae): 377,199 afectados, 65,289 damnificados, 99 fallecidos, 292 puentes. INDECI según EFE 17/04/2023: 6,107 viviendas destruidas y 11,827 inhabitables, en total 17,934'},
         {'de': 'Zerstörte und unbewohnbare Häuser je Region: INDECI Informes de Emergencia 1429 (Tumbes, 26.04.), 1720 (Piura, 19.05.), 1444 (Lambayeque, 26.04.2023). La Libertad: COER über Andina, 23.03.2023',
          'es': 'Viviendas destruidas e inhabitables por región: INDECI Informes de Emergencia 1429 (Tumbes, 26/04), 1720 (Piura, 19/05), 1444 (Lambayeque, 26/04/2023). La Libertad: COER según Andina, 23/03/2023'},
+        {'de': 'Zerstörte Brücken je Region (Fußgänger- und Fahrzeugbrücken): INDECI Informes de Emergencia 1770 (Tumbes, 23.05.), 1812 (Piura, Stand 24.05.), 1728 (Lambayeque, 19.05.), 1803 (La Libertad, Stand 19.05.2023)',
+         'es': 'Puentes destruidos por región (peatonales y vehiculares): INDECI Informes de Emergencia 1770 (Tumbes, 23/05), 1812 (Piura, al 24/05), 1728 (Lambayeque, 19/05), 1803 (La Libertad, al 19/05/2023)'},
         {'de': 'Betroffene je Provinz Ecuador: SNGR SitRep 119 (01.01.–26.12.2023, ganzes Jahr)',
          'es': 'Afectados por provincia en Ecuador: SNGR SitRep 119 (01/01–26/12/2023, todo el año)'},
+        {'de': 'Ecuador: 63 zerstörte Brücken (davon El Oro 10, Guayas 0, Manabí 1), SNGR SitRep 119 (01.01.–26.12.2023, ganzes Jahr)',
+         'es': 'Ecuador: 63 puentes destruidos (El Oro 10, Guayas 0, Manabí 1), SNGR SitRep 119 (01/01–26/12/2023, todo el año)'},
         {'de': 'CDC MMWR 73(4): 222.620 Dengue-Fälle in Peru bis 29.07.2023', 'es': 'CDC MMWR 73(4): 222,620 casos de dengue en el Perú hasta el 29/07/2023'},
         {'de': 'SGR Ecuador SITREP 111 (01.01.–12.07.2023): 134.087 Betroffene, 37 Tote, 620 zerstörte Häuser',
          'es': 'SGR Ecuador SITREP 111 (01/01–12/07/2023): 134,087 afectados, 37 fallecidos, 620 viviendas destruidas'},
@@ -173,6 +188,7 @@ def main(sst_pfad, ausgabe):
             'regenSummen': REGEN_SUMMEN.get(ereignis, []),
             'betroffene': BETROFFENE.get(ereignis, {}),
             'haeuser': HAEUSER.get(ereignis, {}),
+            'bruecken': BRUECKEN.get(ereignis, {}),
             'untergrenze': UNTERGRENZE.get(ereignis, []),
             'kuesteSst': KUESTE_SST.get(ereignis, []),
             'folgen': FOLGEN[ereignis],

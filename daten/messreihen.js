@@ -170,6 +170,12 @@ export const MESSREIHEN = {
    "lambayeque": 14500,
    "la_libertad": 11500
   },
+  "bruecken": {
+   "tumbes": 2,
+   "piura": 9,
+   "lambayeque": 51,
+   "la_libertad": 31
+  },
   "untergrenze": [
    "tumbes",
    "piura",
@@ -191,7 +197,7 @@ export const MESSREIHEN = {
     "betroffene": null,
     "obdachlose": 549000,
     "haeuser": 47409,
-    "bruecken": 58,
+    "bruecken": 344,
     "tote": 366,
     "dengue": null
    },
@@ -211,12 +217,16 @@ export const MESSREIHEN = {
     "es": "NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020)"
    },
    {
-    "de": "INDECI über Rocha 1998 und INDECI-Dokumentation: rund 549.000 damnificados, 366–374 Tote, rund 58 Brücken",
-    "es": "INDECI, citado por Rocha 1998 y documentación de INDECI: unos 549,000 damnificados, 366–374 fallecidos, unos 58 puentes"
+    "de": "INDECI über Rocha 1998 und INDECI-Dokumentation: rund 549.000 damnificados, 366–374 Tote",
+    "es": "INDECI, citado por Rocha 1998 y documentación de INDECI: unos 549,000 damnificados, 366–374 fallecidos"
    },
    {
     "de": "Zerstörte Häuser je Region und 47.409 für Peru: INDECI, Compendio Estadístico de Emergencias 1998, Abschnitt 3.4 (Nov 1997–Jun 1998)",
     "es": "Viviendas destruidas por región y 47,409 para el Perú: INDECI, Compendio Estadístico de Emergencias 1998, sección 3.4 (nov 1997–jun 1998)"
+   },
+   {
+    "de": "Zerstörte Brücken je Region und 344 für Peru (alle Brücken, auch Fußgängerbrücken): INDECI, Compendio Estadístico 1998, Cuadro consolidado 1997-1998. Nur Straßenbrücken: 59 (MTC). Piura: mindestens 9 eingestürzte Brücken laut CAF, Band Peru, Cuadro V.3.3-2 (INDECI nennt 0)",
+    "es": "Puentes destruidos por región y 344 para el Perú (todos los puentes, también peatonales): INDECI, Compendio Estadístico 1998, Cuadro consolidado 1997-1998. Solo puentes viales: 59 (MTC). Piura: al menos 9 puentes colapsados según CAF, volumen Perú, Cuadro V.3.3-2 (INDECI indica 0)"
    },
    {
     "de": "OPS/WHO, Crónicas de desastres El Niño 1997–1998, Kap. 10 (Defensa Civil Ecuador): Betroffene je Provinz, 292 Tote",
@@ -343,6 +353,12 @@ export const MESSREIHEN = {
    "lambayeque": 10051,
    "la_libertad": 19151
   },
+  "bruecken": {
+   "tumbes": 0,
+   "piura": 27,
+   "lambayeque": 63,
+   "la_libertad": 38
+  },
   "untergrenze": [],
   "kuesteSst": [
    {
@@ -372,6 +388,10 @@ export const MESSREIHEN = {
    {
     "de": "Zerstörte Häuser je Region: INDECI, Boletín Estadístico N°07 (Stand 04.07.2017). „Destruidas“ schließt 2017 unbewohnbare Häuser ein (IOM DTM, April 2018)",
     "es": "Viviendas destruidas por región: INDECI, Boletín Estadístico N°07 (al 04/07/2017). En 2017 «destruidas» incluye las inhabitables (OIM DTM, abril de 2018)"
+   },
+   {
+    "de": "Zerstörte Brücken je Region: INDECI, Boletín Estadístico N°07, S. 15 (Stand 04.07.2017)",
+    "es": "Puentes destruidos por región: INDECI, Boletín Estadístico N°07, p. 15 (al 04/07/2017)"
    },
    {
     "de": "Regen Piura Januar–März 2017: MDPI Remote Sensing 14(4):824",
@@ -457,6 +477,12 @@ export const MESSREIHEN = {
    "lambayeque": 8296,
    "la_libertad": 4186
   },
+  "bruecken": {
+   "tumbes": 0,
+   "piura": 89,
+   "lambayeque": 0,
+   "la_libertad": 18
+  },
   "untergrenze": [],
   "kuesteSst": [],
   "folgen": [
@@ -474,7 +500,7 @@ export const MESSREIHEN = {
     "betroffene": 134087,
     "obdachlose": null,
     "haeuser": 620,
-    "bruecken": null,
+    "bruecken": 63,
     "tote": 37,
     "dengue": null
    }
@@ -493,8 +519,16 @@ export const MESSREIHEN = {
     "es": "Viviendas destruidas e inhabitables por región: INDECI Informes de Emergencia 1429 (Tumbes, 26/04), 1720 (Piura, 19/05), 1444 (Lambayeque, 26/04/2023). La Libertad: COER según Andina, 23/03/2023"
    },
    {
+    "de": "Zerstörte Brücken je Region (Fußgänger- und Fahrzeugbrücken): INDECI Informes de Emergencia 1770 (Tumbes, 23.05.), 1812 (Piura, Stand 24.05.), 1728 (Lambayeque, 19.05.), 1803 (La Libertad, Stand 19.05.2023)",
+    "es": "Puentes destruidos por región (peatonales y vehiculares): INDECI Informes de Emergencia 1770 (Tumbes, 23/05), 1812 (Piura, al 24/05), 1728 (Lambayeque, 19/05), 1803 (La Libertad, al 19/05/2023)"
+   },
+   {
     "de": "Betroffene je Provinz Ecuador: SNGR SitRep 119 (01.01.–26.12.2023, ganzes Jahr)",
     "es": "Afectados por provincia en Ecuador: SNGR SitRep 119 (01/01–26/12/2023, todo el año)"
+   },
+   {
+    "de": "Ecuador: 63 zerstörte Brücken (davon El Oro 10, Guayas 0, Manabí 1), SNGR SitRep 119 (01.01.–26.12.2023, ganzes Jahr)",
+    "es": "Ecuador: 63 puentes destruidos (El Oro 10, Guayas 0, Manabí 1), SNGR SitRep 119 (01/01–26/12/2023, todo el año)"
    },
    {
     "de": "CDC MMWR 73(4): 222.620 Dengue-Fälle in Peru bis 29.07.2023",
@@ -563,6 +597,7 @@ export const MESSREIHEN = {
   "regenSummen": [],
   "betroffene": {},
   "haeuser": {},
+  "bruecken": {},
   "untergrenze": [],
   "kuesteSst": [],
   "folgen": [

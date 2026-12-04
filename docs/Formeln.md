@@ -180,11 +180,16 @@ Mehr dazu: [Hochwasser](https://de.wikipedia.org/wiki/Hochwasser), [Mure (in Per
 
 Betroffen sind die Menschen in Flussnähe, im Verhältnis zur Überflutung.
 Aus den Obdachlosen folgen die zerstörten oder unbewohnbaren Häuser.
+Brücken brechen beim höchsten Hochwasser: Sie folgen aus dem Straßennetz
+und der stärksten Überflutung bis zum Monat $t$. Für Ecuador fehlt das
+Straßennetz, dort rechnet das Modell keine Brücken.
 Dengue steigt ein bis zwei Monate nach starkem Regen.
 
 $$B_t = E\, \varphi\, U_t \qquad O_t = o_V\, B_t \qquad \text{Ernte}_t = \varepsilon\, U_t$$
 
 $$H_t = \frac{O_t}{\eta}\, \zeta$$
+
+$$N_t = \rho\, \frac{\ell}{1000}\, \max_{s \le t} U_s$$
 
 $$\Delta R_t = \max(0,\ R_t - \overline{R}_m)$$
 
@@ -199,6 +204,9 @@ $$D_t = E\, \delta\, \min\!\left(1,\ \frac{\Delta R_{t-1} + \Delta R_{t-2}}{R_D}
 | $H_t$ | zerstörte oder unbewohnbare Häuser | |
 | $\eta$ | Personen je Haushalt (INEI 2017, INEC 2022) | je Region |
 | $\zeta$ | Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist | 0,7 |
+| $N_t$ | zerstörte Brücken bis Monat $t$ | |
+| $\rho$ | zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung | 10,6 |
+| $\ell$ | Länge des Straßennetzes (MTC, Stand 2023, nur Peru) | je Region, km |
 | $\varepsilon$ | Anteil der Ernte, der bei voller Überflutung verloren geht | 0,6 |
 | $\delta$ | Dengue-Fälle je Einwohner bei vollem Risiko | 0,002 |
 | $R_D$ | Regenüberschuss der beiden Vormonate für volles Risiko | 300 mm |
@@ -209,13 +217,13 @@ Mehr dazu: [Denguefieber](https://de.wikipedia.org/wiki/Denguefieber), [Gelbfieb
 ## Summen, Spannen und Einordnung
 
 Für die Summe der Betroffenen zählt je Region der Monat mit den meisten
-Betroffenen, ebenso bei den Häusern. Dengue-Fälle werden über alle Monate addiert. Die
+Betroffenen, ebenso bei Häusern und Brücken. Dengue-Fälle werden über alle Monate addiert. Die
 Oberfläche zeigt Spannen von der Hälfte bis zum Doppelten, auf zwei Stellen
 gerundet. ENFEN ordnet die Stärke mit dem Küstenindex ICEN ein: ab +0,4 °C
 El Niño Costero, ab +1,0 °C mäßig, ab +1,7 °C stark, ab +3,0 °C außergewöhnlich.
 ENFEN rechnet mit ERSST, die App nähert den Index mit den NOAA-Werten (OISST) an.
 
-$$B_{\text{ges}} = \sum_r \max_t B_{r,t} \qquad H_{\text{ges}} = \sum_r \max_t H_{r,t} \qquad D_{\text{ges}} = \sum_r \sum_t D_{r,t} \qquad S(x) = \left[\frac{x}{2},\ 2x\right] \qquad \text{ICEN}_t = \frac{\Delta T_{1+2,\,t-1} + \Delta T_{1+2,\,t} + \Delta T_{1+2,\,t+1}}{3}$$
+$$B_{\text{ges}} = \sum_r \max_t B_{r,t} \qquad H_{\text{ges}} = \sum_r \max_t H_{r,t} \qquad N_{\text{ges}} = \sum_r \max_t N_{r,t} \qquad D_{\text{ges}} = \sum_r \sum_t D_{r,t} \qquad S(x) = \left[\frac{x}{2},\ 2x\right] \qquad \text{ICEN}_t = \frac{\Delta T_{1+2,\,t-1} + \Delta T_{1+2,\,t} + \Delta T_{1+2,\,t+1}}{3}$$
 
 Mehr dazu: [Gleitender Mittelwert](https://de.wikipedia.org/wiki/Gleitender_Mittelwert), [Niño Costero und ICEN (spanisch)](https://es.wikipedia.org/wiki/Ni%C3%B1o_costero)
 
@@ -238,6 +246,9 @@ Der Anteil $\zeta$ wird danach getrennt bestimmt, mit den fertigen übrigen
 Faktoren. Je Ereignis wird die Summe der gemessenen Häuser in den vier
 Regionen Perus durch die Haushalte ohne Obdach im Modell geteilt. $\zeta$ ist
 das geometrische Mittel dieser drei Verhältnisse (0,60, 0,83, 0,69).
+Ebenso die Brückendichte $\rho$: gemessene Brücken der vier Regionen geteilt
+durch die Summe aus $\ell/1000$ mal stärkster Überflutung, geometrisch
+gemittelt (6,2, 9,5, 20,2).
 
 | Zeichen | Bedeutung |
 |---|---|
@@ -249,16 +260,16 @@ Mehr dazu: [Methode der kleinsten Quadrate](https://de.wikipedia.org/wiki/Method
 
 ## Werte je Region
 
-Einwohner und Personen je Haushalt aus den Volkszählungen. Anteil in Flussnähe und Küstenfaktor sind
+Einwohner und Personen je Haushalt aus den Volkszählungen, Straßennetz vom Verkehrsministerium MTC. Anteil in Flussnähe und Küstenfaktor sind
 geschätzt. Messfaktor und Abflussgrenze sind kalibriert, ebenso der
 Anden-Anteil von Piura und La Libertad (`daten/regionen.js`).
 
-| Region | $E$ | $\eta$ | $\varphi$ | $\kappa$ | $\mu$ | $\lambda$ | $G_r$ |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Tumbes | 257.000 | 3,5 | 0,4 | 1 | 1,22 | 0,3 | 259 |
-| Piura | 2.115.000 | 3,7 | 0,35 | 1 | 3,34 | 2,5 | 398 |
-| Lambayeque | 1.405.000 | 3,8 | 0,25 | 0,9 | 1,51 | 0,6 | 69 |
-| La Libertad | 2.056.560 | 3,7 | 0,2 | 0,7 | 3,18 | 1,29 | 86 |
-| El Oro | 714.592 | 3,2 | 0,25 | 0,6 | 1,66 | 0,5 | 656 |
-| Guayas | 4.391.923 | 3,3 | 0,2 | 0,5 | 2,11 | 0,5 | 907 |
-| Manabí | 1.592.840 | 3,3 | 0,25 | 0,5 | 0,62 | 0,2 | 462 |
+| Region | $E$ | $\eta$ | $\ell$ | $\varphi$ | $\kappa$ | $\mu$ | $\lambda$ | $G_r$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Tumbes | 257.000 | 3,5 | 1.003 | 0,4 | 1 | 1,22 | 0,3 | 259 |
+| Piura | 2.115.000 | 3,7 | 8.961 | 0,35 | 1 | 3,34 | 2,5 | 398 |
+| Lambayeque | 1.405.000 | 3,8 | 3.260 | 0,25 | 0,9 | 1,51 | 0,6 | 69 |
+| La Libertad | 2.056.560 | 3,7 | 8.879 | 0,2 | 0,7 | 3,18 | 1,29 | 86 |
+| El Oro | 714.592 | 3,2 | – | 0,25 | 0,6 | 1,66 | 0,5 | 656 |
+| Guayas | 4.391.923 | 3,3 | – | 0,2 | 0,5 | 2,11 | 0,5 | 907 |
+| Manabí | 1.592.840 | 3,3 | – | 0,25 | 0,5 | 0,62 | 0,2 | 462 |

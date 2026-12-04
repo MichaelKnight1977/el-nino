@@ -44,7 +44,7 @@ function abschnitt(a, sprache) {
 
 function regionenTabelle(sprache) {
   const kopf = REGIONEN_SPALTEN.map((s) => `<th scope="col" title="${esc(t(s.k))}">${formel(s.s, sprache)}</th>`).join('');
-  const zeilen = REGIONEN.map((r) => `<tr><th scope="row">${esc(t(`region.${r.id}`))}</th>${REGIONEN_SPALTEN.map((s) => `<td>${esc(zahlText(r[s.r], sprache, 2))}</td>`).join('')}</tr>`).join('');
+  const zeilen = REGIONEN.map((r) => `<tr><th scope="row">${esc(t(`region.${r.id}`))}</th>${REGIONEN_SPALTEN.map((s) => `<td>${Number.isFinite(r[s.r]) ? esc(zahlText(r[s.r], sprache, 2)) : '–'}</td>`).join('')}</tr>`).join('');
   return `
     <section class="info-abschnitt" id="formel-regionen">
       <h3>${esc(t('formeln.regionen.titel'))}</h3>
