@@ -603,6 +603,19 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px 
 .schema-wolke { fill: var(--normal-linie); }
 .schema-regen { stroke: var(--regen-nass); stroke-width: 1.5; stroke-linecap: round; }
 
+.grenzen { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+.grenzen-spalte {
+  padding: 1rem 1.125rem 1.125rem;
+  background: var(--flaeche-erhoben);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+}
+.grenzen-spalte h4 { font-size: 0.8125rem; font-weight: 600; color: var(--akzent); letter-spacing: 0.01em; margin-bottom: 0.5rem; }
+.grenzen-spalte.nicht h4 { color: var(--text-2); }
+.grenzen-spalte ul { margin: 0; padding-left: 1.125rem; display: grid; gap: 0.375rem; }
+.grenzen-spalte li { line-height: 1.5; }
+@media (max-width: 720px) { .grenzen { grid-template-columns: 1fr; } }
 .info-liste { display: grid; grid-template-columns: max-content 1fr; gap: 0.625rem 1.25rem; margin: 0; }
 .info-liste dt { font-weight: 600; }
 .info-liste dd { margin: 0; color: var(--text-2); }

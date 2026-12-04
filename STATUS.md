@@ -14,6 +14,7 @@ Der Simulator ist fertig und nutzbar. Keine laufenden Arbeitssitzungen.
 
 ## Zuletzt abgeschlossen
 
+- 04.12.2026: Grundlagen um „Was die App kann und was nicht“ ergänzt
 - 04.12.2026: MIT-Lizenz und Lizenzen der Daten
 - 04.12.2026: Reise aus Vault-Übersicht, README, Entwurf und Plan entfernt
 - 04.12.2026: Prüfung und Korrektur von Annahmen, Formeln und Ergebnissen, neue Kalibrierung

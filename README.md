@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 04.12.2026 | Grundlagen: neuer Abschnitt „Was die App kann und was nicht“ |
 | 04.12.2026 | MIT-Lizenz, Lizenzen der Daten in QUELLEN.md |
 | 04.12.2026 | README: Server im Projektordner starten |
 | 04.12.2026 | Bezug zur Reise aus Vault-Übersicht, README, Entwurf und Plan entfernt |
