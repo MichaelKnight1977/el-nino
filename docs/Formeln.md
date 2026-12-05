@@ -95,11 +95,11 @@ $$\mu = \mu_0 + (1-\mu_0)\,\kappa \quad \text{(nur ohne kalibriertes } \mu\text{
 | $c_P$ | Küstenerwärmung vor Piura bei voller Pazifik-Stärke | 7,5 °C |
 | $c_K$ | Küstenerwärmung bei voller Küsten-Erwärmung | 7 °C |
 | $\mu$ | Messfaktor: Küstenerwärmung je °C Niño 1+2 | je Region |
-| $\mu_P$ | Messfaktor von Piura, Bezug für den freien Modus | 3,34 |
+| $\mu_P$ | Messfaktor von Piura, Bezug für den freien Modus | 2,79 |
 | $\mu_0$ | Grundanteil, falls eine Region keinen Messfaktor hat | 0,5 |
 | $\kappa$ | Küstenfaktor: wie stark ein Küsten-Niño die Region erreicht | je Region |
 | $c_M$ | Umrechnung im Messmodus | 1 |
-| $\beta$ | Verstärkung an der Küste beim Küsten-Niño | 2017: 1,23, sonst 1 |
+| $\beta$ | Verstärkung an der Küste beim Küsten-Niño | 2017: 1,67, sonst 1 |
 | $\Delta T_1,\ \Delta T_2$ | Beginn und Obergrenze der weichen Grenze für die Erwärmung | 8 / 10 °C |
 | $T_1,\ T_2$ | Beginn und Obergrenze der weichen Grenze für die Temperatur | 29,5 / 31,5 °C |
 
@@ -108,12 +108,15 @@ Mehr dazu: [Meeresoberflächentemperatur](https://de.wikipedia.org/wiki/Meeresob
 ## Regen
 
 Über warmem Meer steigt feuchte Luft auf und bildet Gewitterwolken, unter
-rund 24 °C kaum. Zusätzlicher Regen wächst mit der Wärme über der Schwelle,
-gewichtet mit der Jahreszeit, und nähert sich einer Obergrenze.
+rund 27 °C kaum. Zusätzlicher Regen wächst mit der Wärme über der Schwelle,
+gewichtet mit der Jahreszeit, und nähert sich einer Obergrenze. Ist das Meer
+sehr warm, gilt die volle Regenzeit auch außerhalb von Januar bis April.
 
 $$g(T) = \max(0,\ T-\theta)^{p}$$
 
-$$R_{\text{roh}} = c_R\, S_m \left(g(T) - g(\overline{T}_m)\right)$$
+$$S^{*}_m = \max\!\left(S_m,\ \min\!\left(1,\ \max\!\left(0,\ \frac{T - T_S}{b_S}\right)\right)\right)$$
+
+$$R_{\text{roh}} = c_R\, S^{*}_m \left(g(T) - g(\overline{T}_m)\right)$$
 
 $$R_{+} = \begin{cases} R_{\max}\left(1 - e^{-R_{\text{roh}}/R_{\max}}\right) & \text{wenn } R_{\text{roh}} > 0 \\ R_{\text{roh}} & \text{sonst} \end{cases}$$
 
@@ -123,26 +126,30 @@ $$R_t = \max\!\left(0,\ \overline{R}_m + R_{+} + I_t\right)$$
 |---|---|---|
 | $R_t$ | Monatsregen | mm |
 | $\overline{R}_m$ | normaler Monatsregen der Hauptstation | je Region und Monat |
-| $\theta$ | Schwelle für Gewitterwolken | 24,3 °C |
+| $\theta$ | Schwelle für Gewitterwolken | 26,9 °C |
 | $p$ | Exponent des Anstiegs über der Schwelle | 1 |
-| $c_R$ | Regen je °C über der Schwelle | 371 mm je °C |
-| $S_m$ | Jahreszeit, Januar bis Dezember | 1 · 1 · 1 · 1 · 0,48 · 0,1 · 0,05 · 0,05 · 0,05 · 0,05 · 0,32 · 0,32 |
-| $R_{\max}$ | Obergrenze des zusätzlichen Regens im Monat | 448 mm |
-| $I_t$ | einzelne Starkregen, nur in eigenen Szenarien | je Szenario |
+| $c_R$ | Regen je °C über der Schwelle | 1062 mm je °C |
+| $S_m$ | Jahreszeit, Januar bis Dezember | 1 · 1 · 1 · 1 · 0,47 · 0,1 · 0,05 · 0,05 · 0,05 · 0,05 · 0,17 · 0,17 |
+| $S^{*}_m$ | wirksame Jahreszeit: bei sehr warmem Meer volle Regenzeit | |
+| $T_S$ | ab dieser Küstentemperatur regnet es unabhängig von der Jahreszeit | 28,8 °C |
+| $b_S$ | Übergang bis zur vollen Regenzeit | 2 °C |
+| $R_{\max}$ | Obergrenze des zusätzlichen Regens im Monat | 541 mm |
+| $I_t$ | einzelne Starkregen, nur in den genannten Regionen (2023: Zyklon Yaku, ohne La Libertad) | je Szenario |
 
 Mehr dazu: [Konvektion](https://de.wikipedia.org/wiki/Konvektion), [Clausius-Clapeyron-Gleichung](https://de.wikipedia.org/wiki/Clausius-Clapeyron-Gleichung), [Beschränktes Wachstum](https://de.wikipedia.org/wiki/Beschr%C3%A4nktes_Wachstum)
 
 ## Boden, Flüsse und Anden
 
 Regen füllt einen Speicher im Boden. Je voller er ist, desto mehr fließt ab.
-Über die Flüsse kommt Regen von den Westhängen der Anden dazu. Ein Teil des
+Über die Flüsse kommt Regen von den Westhängen der Anden dazu. Er wächst mit
+der Erwärmung im Gebiet Niño 1+2. Ein Teil des
 Abflusses läuft im nächsten Monat nach.
 
 $$W_t = r\, W_{t-1} + R_t$$
 
 $$\alpha_t = \min\!\left(\alpha_{\max},\ \alpha_0 + \frac{W_t}{W_0}\right)$$
 
-$$A_t = c_A\, \lambda\, S_m \max(0,\ T - \overline{T}_m)$$
+$$A_t = c_A\, \lambda\, S^{*}_m \max(0,\ \Delta T_{1+2})$$
 
 $$Q_t = \alpha_t\, R_t + A_t + q\, Q_{t-1}$$
 
@@ -154,7 +161,7 @@ $$Q_t = \alpha_t\, R_t + A_t + q\, Q_{t-1}$$
 | $\alpha_0,\ \alpha_{\max}$ | kleinster und größter Abflussanteil | 0,2 / 0,9 |
 | $W_0$ | Bodenwasser, bei dem der Abflussanteil um 1 steigt | 1000 mm |
 | $A_t$ | Zufluss aus den Anden | mm |
-| $c_A$ | Zufluss je °C Küstenerwärmung | 3,92 mm je °C |
+| $c_A$ | Zufluss je °C Erwärmung in Niño 1+2 | 42,6 mm je °C |
 | $\lambda$ | Anden-Anteil der Region | je Region |
 | $Q_t$ | Abfluss | mm |
 | $q$ | Anteil, der im nächsten Monat nachläuft | 0,3 |
@@ -203,9 +210,9 @@ $$D_t = E\, \delta\, \min\!\left(1,\ \frac{\Delta R_{t-1} + \Delta R_{t-2}}{R_D}
 | $o_V$ | Anteil der Betroffenen, die ihr Zuhause verlieren (gering / mittel / hoch) | 0,35 / 0,25 / 0,15 |
 | $H_t$ | zerstörte oder unbewohnbare Häuser | |
 | $\eta$ | Personen je Haushalt (INEI 2017, INEC 2022) | je Region |
-| $\zeta$ | Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist | 0,7 |
+| $\zeta$ | Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist | 0,75 |
 | $N_t$ | zerstörte Brücken bis Monat $t$ | |
-| $\rho$ | zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung | 10,6 |
+| $\rho$ | zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung | 10,2 |
 | $\ell$ | Länge des Straßennetzes (MTC, Stand 2023, nur Peru) | je Region, km |
 | $\varepsilon$ | Anteil der Ernte, der bei voller Überflutung verloren geht | 0,6 |
 | $\delta$ | Dengue-Fälle je Einwohner bei vollem Risiko | 0,002 |
@@ -262,14 +269,14 @@ Mehr dazu: [Methode der kleinsten Quadrate](https://de.wikipedia.org/wiki/Method
 
 Einwohner und Personen je Haushalt aus den Volkszählungen, Straßennetz vom Verkehrsministerium MTC. Anteil in Flussnähe und Küstenfaktor sind
 geschätzt. Messfaktor und Abflussgrenze sind kalibriert, ebenso der
-Anden-Anteil von Piura und La Libertad (`daten/regionen.js`).
+Anden-Anteil von Piura, Lambayeque und La Libertad (`daten/regionen.js`).
 
 | Region | $E$ | $\eta$ | $\ell$ | $\varphi$ | $\kappa$ | $\mu$ | $\lambda$ | $G_r$ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tumbes | 257.000 | 3,5 | 1.003 | 0,4 | 1 | 1,22 | 0,3 | 259 |
-| Piura | 2.115.000 | 3,7 | 8.961 | 0,35 | 1 | 3,34 | 2,5 | 398 |
-| Lambayeque | 1.405.000 | 3,8 | 3.260 | 0,25 | 0,9 | 1,51 | 0,6 | 69 |
-| La Libertad | 2.056.560 | 3,7 | 8.879 | 0,2 | 0,7 | 3,18 | 1,29 | 86 |
-| El Oro | 714.592 | 3,2 | – | 0,25 | 0,6 | 1,66 | 0,5 | 656 |
-| Guayas | 4.391.923 | 3,3 | – | 0,2 | 0,5 | 2,11 | 0,5 | 907 |
-| Manabí | 1.592.840 | 3,3 | – | 0,25 | 0,5 | 0,62 | 0,2 | 462 |
+| Tumbes | 257.000 | 3,5 | 1.003 | 0,4 | 1 | 0,37 | 0,3 | 197 |
+| Piura | 2.115.000 | 3,7 | 8.961 | 0,35 | 1 | 2,79 | 0,97 | 335 |
+| Lambayeque | 1.405.000 | 3,8 | 3.260 | 0,25 | 0,9 | 2,57 | 3,51 | 447 |
+| La Libertad | 2.056.560 | 3,7 | 8.879 | 0,2 | 0,7 | 2,8 | 0,37 | 27 |
+| El Oro | 714.592 | 3,2 | – | 0,25 | 0,6 | 1,43 | 0,5 | 857 |
+| Guayas | 4.391.923 | 3,3 | – | 0,2 | 0,5 | 1,77 | 0,5 | 1088 |
+| Manabí | 1.592.840 | 3,3 | – | 0,25 | 0,5 | 0,89 | 0,2 | 733 |

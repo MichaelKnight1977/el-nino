@@ -16,16 +16,16 @@ const BASIS = { pazifik: 0, kueste: 0, dauer: 6, beginn: 6, vorsorge: 'mittel', 
 export const SZENARIEN = [
   { id: 'normal', jahr0: null, param: { ...BASIS } },
   // Gemessene Werte: angetrieben von der gemessenen Niño-1+2-Abweichung. Regler wirken relativ dazu.
-  // 1982/83: nicht in die Kalibrierung einbezogen, dient als unabhängiger Test des Modells
+  // 1982/83: nicht in die Kalibrierung einbezogen, dient als Prüfung des Modells (siehe daten/QUELLEN.md)
   { id: '1982_83', jahr0: 1982, gemessen: true, test: true, param: { ...BASIS, messkurve: MESSREIHEN['1982_83'].sstAnomalie, ...rand('1982_83'), staerke: 1, versatz: 0 } },
   { id: '1997_98', jahr0: 1997, gemessen: true, param: { ...BASIS, messkurve: MESSREIHEN['1997_98'].sstAnomalie, ...rand('1997_98'), staerke: 1, versatz: 0 } },
-  { id: '2017', jahr0: 2016, gemessen: true, param: { ...BASIS, messkurve: MESSREIHEN['2017'].sstAnomalie, ...rand('2017'), staerke: 1, versatz: 0, kuestenVerstaerkung: 1.23 } },
-  { id: '2023', jahr0: 2022, gemessen: true, param: { ...BASIS, messkurve: MESSREIHEN['2023'].sstAnomalie, ...rand('2023'), staerke: 1, versatz: 0, impulse: [{ monat: 9, regenMm: 150 }] } },
+  { id: '2017', jahr0: 2016, gemessen: true, param: { ...BASIS, messkurve: MESSREIHEN['2017'].sstAnomalie, ...rand('2017'), staerke: 1, versatz: 0, kuestenVerstaerkung: 1.67 } },
+  { id: '2023', jahr0: 2022, gemessen: true, param: { ...BASIS, messkurve: MESSREIHEN['2023'].sstAnomalie, ...rand('2023'), staerke: 1, versatz: 0, impulse: [{ monat: 9, regenMm: 150, regionen: ['tumbes', 'piura', 'lambayeque', 'el_oro', 'guayas', 'manabi'] }] } },
   // 2026: Messung bis November 2026, danach eine von drei Annahmen (daten/varianten2026.js)
   { id: '2026', jahr0: 2026, gemessen: true, prognose: true, param: { ...BASIS, messkurve: kurve2026(STANDARD_2026), ...rand('2026'), variante: STANDARD_2026, staerke: 1, versatz: 0 } },
 ];
 
-const kopie = (p) => ({ ...p, impulse: p.impulse.map((i) => ({ ...i })), ...(p.messkurve ? { messkurve: p.messkurve.slice() } : {}) });
+const kopie = (p) => ({ ...p, impulse: p.impulse.map((i) => ({ ...i, ...(i.regionen ? { regionen: i.regionen.slice() } : {}) })), ...(p.messkurve ? { messkurve: p.messkurve.slice() } : {}) });
 
 export function wendeSzenarioAn(id) {
   const s = SZENARIEN.find((x) => x.id === id) || SZENARIEN[0];

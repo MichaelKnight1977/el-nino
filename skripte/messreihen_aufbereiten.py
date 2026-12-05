@@ -20,14 +20,30 @@ REGEN = {
         'lambayeque': {'1982-12': 1.0, '1983-01': 118.1, '1983-02': 2.0, '1983-03': 86.4, '1983-04': 88.9, '1983-05': 15.0, '1983-06': 8.4},
         'la_libertad': {'1982-12': 0.0, '1983-01': 0.5, '1983-02': 0.8, '1983-03': 1.3, '1983-04': 3.0, '1983-05': 1.5, '1983-06': 0.5},
     },
+    # 1997/98, 2017, 2023 zusätzlich Flughafenstationen nach GSOD-Meldungen (tutiempo.net, abgerufen
+    # 04.12.2026): Piura 844010, Tumbes 843700, Chiclayo 844520 (Lambayeque), Trujillo 845010 (La Libertad).
+    # Nur vollständige Monate ohne Regentage mit fehlender Menge und ohne auffällige Einzeltage.
+    # SENAMHI- und Literaturwerte haben Vorrang, Monate mit gemessener Summe (REGEN_SUMMEN) bleiben weg.
     '1997_98': {
-        'piura': {'1998-02': 412.2},
+        'piura': {'1997-11': 8.9, '1997-12': 150.6, '1998-01': 594.4, '1998-02': 412.2, '1998-03': 430.8, '1998-04': 100.8, '1998-05': 6.1, '1998-06': 0.0},
+        'tumbes': {'1998-05': 181.4, '1998-06': 0.3},
+        'lambayeque': {'1998-05': 1.0, '1998-06': 0.0},
+        'la_libertad': {'1997-11': 6.1, '1998-01': 4.6, '1998-02': 10.7, '1998-03': 16.0, '1998-04': 0.0, '1998-05': 0.0, '1998-06': 0.0},
         'guayas': {'1997-11': 549.4, '1998-02': 795.2},
         'el_oro': {'1997-11': 390.8, '1998-02': 700.6},
         'manabi': {'1997-11': 157.0, '1998-03': 460.2},
     },
     '2017': {
-        'piura': {'2017-01': 78.6, '2017-02': 205.0, '2017-03': 481.0},
+        'piura': {'2016-12': 0.8, '2017-01': 78.6, '2017-02': 205.0, '2017-03': 481.0, '2017-04': 20.1, '2017-05': 4.1, '2017-06': 0.0},
+        'tumbes': {'2016-12': 5.1, '2017-04': 94.0, '2017-05': 56.4, '2017-06': 0.0},
+        'lambayeque': {'2016-12': 0.3, '2017-01': 1.0, '2017-02': 53.1, '2017-04': 2.3, '2017-05': 0.5, '2017-06': 0.0},
+        'la_libertad': {'2016-12': 0.0, '2017-01': 0.3, '2017-02': 3.1, '2017-04': 0.3, '2017-05': 0.0, '2017-06': 0.0},
+    },
+    '2023': {
+        'piura': {'2022-12': 1.0, '2023-01': 0.0, '2023-02': 0.0, '2023-05': 0.0, '2023-06': 0.0},
+        'tumbes': {'2022-12': 0.0, '2023-01': 0.0, '2023-05': 0.0, '2023-06': 0.0},
+        'lambayeque': {'2022-12': 1.0, '2023-01': 3.1, '2023-02': 1.5, '2023-04': 0.5, '2023-05': 0.3, '2023-06': 0.0},
+        'la_libertad': {'2022-12': 0.0, '2023-01': 0.3, '2023-02': 1.0, '2023-03': 5.8, '2023-04': 0.0, '2023-05': 0.0, '2023-06': 0.0},
     },
 }
 
@@ -41,16 +57,19 @@ REGEN_SUMMEN = {
     # SENAMHI-Karte Jan–Mär 2017, abgelesen: ungefähre Werte
     '2017': [
         {'region': 'tumbes', 'von': '2017-01', 'bis': '2017-03', 'mm': 750, 'ungefaehr': True},
-        {'region': 'la_libertad', 'von': '2017-01', 'bis': '2017-03', 'mm': 300, 'ungefaehr': True},
     ],
 }
 
 # Gemessene Abweichung der Meerestemperatur direkt an der Küste, °C, als Spanne über mehrere Monate.
 # bis None: nur Untergrenze bekannt
 KUESTE_SST = {
+    # Puerto Chicama: Yglesias-González et al. 2023 (Basis 1981–2010), 2023 IMARPE GTI Juni–Juli 2023, Tabla 4b
     '1982_83': [{'region': 'la_libertad', 'von': '1983-05', 'bis': '1983-05', 'min': 9.6, 'max': 9.6}],
-    '1997_98': [{'region': 'piura', 'von': '1997-12', 'bis': '1998-04', 'min': 8.0, 'max': None}],
-    '2017': [{'region': 'piura', 'von': '2017-02', 'bis': '2017-03', 'min': 5.0, 'max': 6.0}],
+    '1997_98': [{'region': 'piura', 'von': '1997-12', 'bis': '1998-04', 'min': 8.0, 'max': None},
+                {'region': 'la_libertad', 'von': '1998-01', 'bis': '1998-01', 'min': 8.2, 'max': 9.2}],
+    '2017': [{'region': 'piura', 'von': '2017-02', 'bis': '2017-03', 'min': 5.0, 'max': 6.0},
+             {'region': 'la_libertad', 'von': '2017-02', 'bis': '2017-02', 'min': 4.7, 'max': 5.7}],
+    '2023': [{'region': 'la_libertad', 'von': '2023-03', 'bis': '2023-05', 'min': 4.3, 'max': 5.3}],
 }
 
 # Regionen, deren Meldung nur eine Untergrenze ist

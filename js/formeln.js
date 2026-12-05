@@ -32,6 +32,7 @@ const dT = row(delta, mi('T'));
 const Tq = sub(quer(mi('T')), mi('m'));
 const Rq = sub(quer(mi('R')), mi('m'));
 const S_m = sub(mi('S'), mi('m'));
+const S_s = sub(sup(mi('S'), mo('*')), mi('m'));
 const L = (x, a, b) => row(sub(mi('L'), row(a, mo(','), b)), kl(x));
 
 // ---------- Abschnitte ----------
@@ -124,7 +125,8 @@ export const ABSCHNITTE = [
     id: 'regen',
     formeln: [
       gl(fn('g', mi('T')), mo('='), sup(fn('max', mn('0'), mo(','), mi('T'), mo('−'), mi('θ')), mi('p'))),
-      gl(sub(mi('R'), mtext('formeln.idx.roh')), mo('='), sub(mi('c'), mi('R')), mal, S_m, mal, kl(fn('g', mi('T')), mo('−'), fn('g', Tq))),
+      gl(S_s, mo('='), fn('max', S_m, mo(','), fn('min', mn('1'), mo(','), fn('max', mn('0'), mo(','), frac(row(mi('T'), mo('−'), sub(mi('T'), mi('S'))), sub(mi('b'), mi('S'))))))),
+      gl(sub(mi('R'), mtext('formeln.idx.roh')), mo('='), sub(mi('c'), mi('R')), mal, S_s, mal, kl(fn('g', mi('T')), mo('−'), fn('g', Tq))),
       gl(sub(mi('R'), mo('+')), mo('='), fall([row(sub(mi('R'), mi('max')), mal, kl(mn('1'), mo('−'), sup(mi('e'), row(mo('−'), frac(sub(mi('R'), mtext('formeln.idx.roh')), sub(mi('R'), mi('max'))))))), row(mtext('formeln.wenn'), sub(mi('R'), mtext('formeln.idx.roh')), mo('&gt;'), mn('0'))], [sub(mi('R'), mtext('formeln.idx.roh')), mtext('formeln.sonst')])),
       gl(sub(mi('R'), t_), mo('='), fn('max', mn('0'), mo(','), Rq, mo('+'), sub(mi('R'), mo('+')), mo('+'), sub(mi('I'), t_))),
     ],
@@ -135,6 +137,9 @@ export const ABSCHNITTE = [
       { s: sym(mi('p')), k: 'formeln.sym.p', f: 'regenExponent' },
       { s: sym(sub(mi('c'), mi('R'))), k: 'formeln.sym.cR', f: 'regenFaktor', e: 'formeln.einheit.mmGrad' },
       { s: sym(S_m), k: 'formeln.sym.S', f: 'saison' },
+      { s: sym(S_s), k: 'formeln.sym.Ss' },
+      { s: sym(sub(mi('T'), mi('S'))), k: 'formeln.sym.TS', f: 'saisonFreiAb', e: '°C' },
+      { s: sym(sub(mi('b'), mi('S'))), k: 'formeln.sym.bS', f: 'saisonFreiBreite', e: '°C' },
       { s: sym(sub(mi('R'), mi('max'))), k: 'formeln.sym.Rmax', f: 'regenMax', e: 'mm' },
       { s: sym(sub(mi('I'), t_)), k: 'formeln.sym.I', e: 'mm', w: 'formeln.wert.szenario' },
     ],
@@ -149,7 +154,7 @@ export const ABSCHNITTE = [
     formeln: [
       gl(sub(mi('W'), t_), mo('='), mi('r'), mal, sub(mi('W'), tm1), mo('+'), sub(mi('R'), t_)),
       gl(sub(mi('α'), t_), mo('='), fn('min', sub(mi('α'), mi('max')), mo(','), sub(mi('α'), mn('0')), mo('+'), frac(sub(mi('W'), t_), sub(mi('W'), mn('0'))))),
-      gl(sub(mi('A'), t_), mo('='), sub(mi('c'), mi('A')), mal, mi('λ'), mal, S_m, mal, fn('max', mn('0'), mo(','), mi('T'), mo('−'), Tq)),
+      gl(sub(mi('A'), t_), mo('='), sub(mi('c'), mi('A')), mal, mi('λ'), mal, S_s, mal, fn('max', mn('0'), mo(','), dTN)),
       gl(sub(mi('Q'), t_), mo('='), sub(mi('α'), t_), mal, sub(mi('R'), t_), mo('+'), sub(mi('A'), t_), mo('+'), mi('q'), mal, sub(mi('Q'), tm1)),
     ],
     symbole: [

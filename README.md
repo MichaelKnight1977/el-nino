@@ -4,16 +4,17 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
-| 04.12.2026 | Neues Szenario „1982/83 · Test“: unabhängiger Test des Modells mit einem Ereignis, das nicht in die Kalibrierung eingeht. Piura trifft die Regenmenge, nicht den Verlauf. Lambayeque und La Libertad verfehlt, siehe [Unabhängiger Test](daten/QUELLEN.md#unabhängiger-test-198283) |
+| 05.12.2026 | Modell für Peru verbessert nach der Prüfung an 1982/83: Regenzeit verlängert sich bei sehr warmem Meer, Zufluss aus den Anden folgt Niño 1+2, Zyklon Yaku 2023 nicht in La Libertad, Monatsregen der Flughafenstationen ergänzt, neu kalibriert. Trujillo und Chiclayo 1983 jetzt getroffen, Piura 1983 deutlich zu trocken. Ein Antrieb mit Satellitendaten der Küste wurde getestet und verworfen, siehe [Prüfung 1982/83](daten/QUELLEN.md#prüfung-198283) |
+| 04.12.2026 | Neues Szenario „1982/83 · Test“: unabhängiger Test des Modells mit einem Ereignis, das nicht in die Kalibrierung eingeht. Piura trifft die Regenmenge, nicht den Verlauf. Lambayeque und La Libertad verfehlt, siehe [Unabhängiger Test](daten/QUELLEN.md#prüfung-198283) |
 | 04.12.2026 | Gemessen und gerechnet gekennzeichnet: Herkunft je Glied der Wirkungskette („aus Messung“ oder „Modell“), gemessener Regen neben dem Modellwert, Summen als Modell betitelt mit Knopf zum Vergleich mit den Meldungen, Hinweis in der Kartenlegende, Modellkurven in den Diagrammen benannt |
-| 04.12.2026 | Zerstörte Brücken im Modell (nur Peru): Straßennetz in 1000 km × stärkste Überflutung × 10,6, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Brücken Peru 1997/98 auf 344 berichtigt (alle Brücken, die frühere 58 zählte nur Straßenbrücken), Ecuador 2023 neu 63 |
+| 04.12.2026 | Zerstörte Brücken im Modell (nur Peru): Straßennetz in 1000 km × stärkste Überflutung × 10,6, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-05122026-nach-der-prüfung-an-198283-neu-kalibriert). Brücken Peru 1997/98 auf 344 berichtigt (alle Brücken, die frühere 58 zählte nur Straßenbrücken), Ecuador 2023 neu 63 |
 | 04.12.2026 | Grundlagen in drei Teile gegliedert: Was ist El Niño, So rechnet das Modell (aus der Simulation verschoben), Was die App kann und was nicht |
-| 04.12.2026 | Zerstörte oder unbewohnbare Häuser im Modell: Obdachlose ÷ Personen je Haushalt × 0,7, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Häuser Peru 2023 auf 17.934 berichtigt (destruidas + inhabitables), 1997/98 neu 47.409 |
+| 04.12.2026 | Zerstörte oder unbewohnbare Häuser im Modell: Obdachlose ÷ Personen je Haushalt × 0,7, kalibriert an INDECI-Zahlen je Region 1997/98, 2017 und 2023, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-05122026-nach-der-prüfung-an-198283-neu-kalibriert). Häuser Peru 2023 auf 17.934 berichtigt (destruidas + inhabitables), 1997/98 neu 47.409 |
 | 04.12.2026 | Grundlagen: neuer Abschnitt „Was die App kann und was nicht“ |
 | 04.12.2026 | MIT-Lizenz, Lizenzen der Daten in QUELLEN.md |
 | 04.12.2026 | README: Server im Projektordner starten |
 | 04.12.2026 | Bezug zur Reise aus Vault-Übersicht, README, Entwurf und Plan entfernt |
-| 04.12.2026 | Prüfung von Annahmen, Formeln und Ergebnissen: Abkühlung 2017 nicht mehr verstärkt, Regler „Zeitpunkt“ nutzt echte Messwerte vor und nach dem Zeitfenster, Verläufe 2026 an die ICEN-Grenzen angepasst, Faktoren neu kalibriert, Texte und Quellen berichtigt, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-04122026-nach-prüfung-neu-kalibriert). Reiter neu geordnet (Simulation, Grundlagen, Formeln, Gemessene Werte), Hinweise zu Reisen entfernt |
+| 04.12.2026 | Prüfung von Annahmen, Formeln und Ergebnissen: Abkühlung 2017 nicht mehr verstärkt, Regler „Zeitpunkt“ nutzt echte Messwerte vor und nach dem Zeitfenster, Verläufe 2026 an die ICEN-Grenzen angepasst, Faktoren neu kalibriert, Texte und Quellen berichtigt, siehe [Abgleich](daten/QUELLEN.md#abgleich-stand-05122026-nach-der-prüfung-an-198283-neu-kalibriert). Reiter neu geordnet (Simulation, Grundlagen, Formeln, Gemessene Werte), Hinweise zu Reisen entfernt |
 | 04.12.2026 | Reiter „Formeln“: alle Gleichungen des Modells mit Zeichen, Werten aus dem Modell und Links zu Wikipedia, dazu [docs/Formeln.md](docs/Formeln.md) für den Vault |
 | 04.12.2026 | Szenario 2026 mit drei Verläufen ab Dezember (länger warm, laut ENFEN, rasches Ende), Spanne in „Echte Ereignisse“, Obergrenze der Küstentemperatur, siehe [Varianten 2026](daten/QUELLEN.md#varianten-2026-s) |
 | 04.12.2026 | Repository auf GitHub, Projekt im Vault, README, STATUS, IDEEN und CLAUDE.md angelegt |
@@ -56,7 +57,7 @@ Fertig und nutzbar. Vier Ansichten:
 - **Gemessene Werte**: 1997/98, 2017, 2023 und 2026, Messung neben Modell,
   mit Quellen.
 
-97 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
+104 Tests bestehen. Offene Punkte stehen in [STATUS.md](STATUS.md) und
 [IDEEN.md](IDEEN.md).
 
 ## Starten

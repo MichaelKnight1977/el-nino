@@ -14,14 +14,14 @@ export const FAKTOREN = {
   kuesteNino12: 1.5,       // °C Abweichung Niño 1+2 bei voller Küsten-Erwärmung
   pazifikKueste: 7.5,      // °C Abweichung vor Piura aus dem Pazifik-Anteil (andere Regionen: messFaktor / messBezug)
   kuesteKueste: 7.0,       // °C Abweichung direkt an der Küste aus dem Küsten-Anteil
-  regenSchwelle: 24.3,     // °C, ab hier bilden sich über dem Meer Gewitterwolken
-  regenFaktor: 371,        // mm/Monat je (°C über Schwelle)^regenExponent
+  regenSchwelle: 26.9,     // °C, ab hier bilden sich über dem Meer Gewitterwolken
+  regenFaktor: 1062,        // mm/Monat je (°C über Schwelle)^regenExponent
   regenExponent: 1,
   anomalieWeich: 8,       // °C: ab dieser Erwärmung des Küstenmeers weiche Begrenzung
   anomalieGrenze: 10,     // °C: mehr Erwärmung an der Küste wurde nie gemessen (1983, 1998 etwa +8 bis +10)
   sstWeich: 29.5,           // °C: ab hier wird das Küstenmeer weich begrenzt
   sstGrenze: 31.5,          // °C: wärmer wird tropisches Küstenmeer praktisch nicht (Verdunstung, Durchmischung)
-  regenMax: 448,          // mm/Monat: mehr zusätzlicher Regen ist auch bei extremer Wärme kaum möglich
+  regenMax: 541,          // mm/Monat: mehr zusätzlicher Regen ist auch bei extremer Wärme kaum möglich
   speicherRest: 0.5,       // Anteil des Bodenspeichers, der in den nächsten Monat bleibt
   abflussBasis: 0.2,
   abflussMax: 0.9,
@@ -29,20 +29,35 @@ export const FAKTOREN = {
   abflussRest: 0.3,        // Anteil des Abflusses, der in den nächsten Monat nachläuft
   vorsorgeGrenze: { gering: 0.7, mittel: 1.0, hoch: 1.5 },
   vorsorgeObdachlos: { gering: 0.35, mittel: 0.25, hoch: 0.15 },
-  hausZerstoert: 0.7,       // Anteil der Haushalte ohne Obdach, deren Haus zerstört ist (kalibriert)
-  brueckenDichte: 10.6,      // zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung (kalibriert)
+  hausZerstoert: 0.75,       // Anteil der Haushalte ohne Obdach, deren Haus zerstört ist (kalibriert)
+  brueckenDichte: 10.2,      // zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung (kalibriert)
   ernteAnteil: 0.6,
   dengueRate: 0.002,       // Fälle je Einwohner bei vollem Risiko
   dengueRegen: 300,        // mm Regenüberschuss für volles Risiko
   dengueWaerme: 24,        // °C Meerestemperatur, ab der Mücken sich stark vermehren
   messKueste: 1,           // Messmodus: Küstenabweichung je °C Niño-1+2-Abweichung (mal messFaktor der Region)
-  messBezug: 3.34,         // messFaktor von Piura: Bezug für den freien Modus
+  messBezug: 2.79,         // messFaktor von Piura: Bezug für den freien Modus
   messBasis: 0.5,          // Messmodus: Anteil, der unabhängig vom kuestenFaktor wirkt (ohne messFaktor der Region)
-  andenFaktor: 3.92,        // mm Zufluss aus den Anden je °C Küstenerwärmung und Monat (mal andenAnteil der Region)
+  andenFaktor: 42.6,        // mm Zufluss aus den Anden je °C Erwärmung in Niño 1+2 und Monat (mal andenAnteil der Region)
+  saisonFreiAb: 28.8,         // °C Küstenmeer: ab hier verlängert sich die Regenzeit über das Monatsgewicht hinaus
+  saisonFreiBreite: 2,      // °C: so viel wärmer, und es herrscht volle Regenzeit
   // Wie stark warmes Meer im jeweiligen Kalendermonat Regen auslöst (Jan..Dez)
-  saison: [1, 1, 1, 1, 0.48, 0.1, 0.05, 0.05, 0.05, 0.05, 0.32, 0.32],
+  saison: [1, 1, 1, 1, 0.47, 0.1, 0.05, 0.05, 0.05, 0.05, 0.17, 0.17],
 };
 
+
+// Gewicht der Regenzeit: das Monatsgewicht, bei sehr warmem Küstenmeer bis zur vollen Regenzeit.
+// Das Regenband der Tropen folgt dem warmen Wasser nach Süden, 1983 regnete es bis Juni.
+export function saisonGewicht(m, sst, F = FAKTOREN) {
+  const frei = begrenze((sst - F.saisonFreiAb) / F.saisonFreiBreite, 0, 1);
+  return Math.max(F.saison[m], frei);
+}
+
+// Zufluss aus den Anden in mm: Regen an den Westhängen bei warmem Meer vor der Nordküste.
+// Angetrieben von der Erwärmung in Niño 1+2, nicht von der Küste der einzelnen Region.
+export function andenZufluss(anteil, saison, erwaermungNino, F = FAKTOREN) {
+  return F.andenFaktor * anteil * saison * Math.max(0, erwaermungNino);
+}
 
 // Hülle 0..1 des Ereignisses im freien Modus
 function huelle(param, n, F) {
@@ -106,10 +121,15 @@ export function simuliere(param, regionen = REGIONEN, F = FAKTOREN) {
     // Abschwächung der Winde (0..1): wirkt sofort, das warme Wasser folgt verzögert
     wind = { pazifik: h.map((x) => p.pazifik * x), kueste: h.map((x) => p.kueste * x) };
   }
-  const impulsRegen = new Array(n).fill(0);
-  for (const i of p.impulse) {
-    if (Number.isInteger(i.monat) && i.monat >= 0 && i.monat < n) impulsRegen[i.monat] += Math.max(0, zahl(i.regenMm, 0));
-  }
+  // Regenstöße (z. B. Zyklon Yaku): je Region, ohne Angabe der Regionen in allen
+  const impulsRegen = (regionId) => {
+    const a = new Array(n).fill(0);
+    for (const i of p.impulse) {
+      if (Array.isArray(i.regionen) && !i.regionen.includes(regionId)) continue;
+      if (Number.isInteger(i.monat) && i.monat >= 0 && i.monat < n) a[i.monat] += Math.max(0, zahl(i.regenMm, 0));
+    }
+    return a;
+  };
   const g = (x) => Math.pow(Math.max(0, x - F.regenSchwelle), F.regenExponent);
 
   const ergebnis = { monate: ZEITFENSTER.slice(), wind, sstAnomalie, regionen: {}, summen: {} };
@@ -123,6 +143,7 @@ export function simuliere(param, regionen = REGIONEN, F = FAKTOREN) {
     const anteil = p.flussnaehe == null ? r.anteilFlussnaehe : p.flussnaehe;
     const grenze = r.abflussGrenze * F.vorsorgeGrenze[p.vorsorge];
     const z = { sst: [], regen: [], abfluss: [], ueberflutung: [], betroffene: [], obdachlose: [], haeuser: [], bruecken: [], strassen: [], ernte: [], dengue: [] };
+    const stoss = impulsRegen(r.id);
     let speicher = 0;
     let abflussVorher = 0;
     let maxBetroffen = 0;
@@ -138,13 +159,14 @@ export function simuliere(param, regionen = REGIONEN, F = FAKTOREN) {
       const aw = F.anomalieWeich, ag = F.anomalieGrenze;
       const sstRoh = klima + (aRoh <= aw ? aRoh : aw + (ag - aw) * Math.tanh((aRoh - aw) / (ag - aw)));
       const sst = sstRoh <= F.sstWeich ? sstRoh : F.sstWeich + (F.sstGrenze - F.sstWeich) * Math.tanh((sstRoh - F.sstWeich) / (F.sstGrenze - F.sstWeich));
-      const roh = F.regenFaktor * F.saison[m] * (g(sst) - g(klima));
+      const sg = saisonGewicht(m, sst, F);
+      const roh = F.regenFaktor * sg * (g(sst) - g(klima));
       const zusatz = roh > 0 ? F.regenMax * (1 - Math.exp(-roh / F.regenMax)) : roh;
-      const regen = Math.max(0, r.regenNormal[m] + zusatz + impulsRegen[t]);
+      const regen = Math.max(0, r.regenNormal[m] + zusatz + stoss[t]);
       speicher = F.speicherRest * speicher + regen;
       const anteilAbfluss = Math.min(F.abflussMax, F.abflussBasis + speicher / F.abflussSpeicher);
       // Regen an den Westhängen der Anden kommt über die Flüsse an die Küste
-      const anden = F.andenFaktor * (r.andenAnteil ?? 0) * F.saison[m] * Math.max(0, sst - klima);
+      const anden = andenZufluss(r.andenAnteil ?? 0, sg, sstAnomalie[t], F);
       const abfluss = regen * anteilAbfluss + anden + F.abflussRest * abflussVorher;
       abflussVorher = abfluss;
       const ueber = 1 - Math.exp(-Math.max(0, abfluss - grenze) / grenze);

@@ -1,5 +1,5 @@
 import { test, gleich, nahe, wahr } from './pruefer.js';
-import { simuliere, ZEITFENSTER, erwaermungKueste, FAKTOREN } from '../js/modell.js';
+import { simuliere, ZEITFENSTER, erwaermungKueste, FAKTOREN, saisonGewicht, andenZufluss } from '../js/modell.js';
 import { REGIONEN } from '../daten/regionen.js';
 
 const BASIS = { pazifik: 0, kueste: 0, dauer: 6, beginn: 6, vorsorge: 'mittel', flussnaehe: null, impulse: [] };
@@ -236,4 +236,44 @@ test('Mehr Vorsorge, weniger zerstörte Brücken', () => {
   const wenig = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'gering' }));
   const viel = simuliere(p({ pazifik: 0.9, kueste: 0.6, dauer: 10, beginn: 4, vorsorge: 'hoch' }));
   wahr(viel.summen.bruecken < wenig.summen.bruecken);
+});
+
+test('Saison: bei normalem Meer das Monatsgewicht, bei sehr warmem Meer volle Regenzeit', () => {
+  const F = FAKTOREN;
+  for (let m = 0; m < 12; m++) {
+    nahe(saisonGewicht(m, F.saisonFreiAb - 1, F), F.saison[m], 1e-12, `Monat ${m} kühl`);
+    nahe(saisonGewicht(m, F.saisonFreiAb + F.saisonFreiBreite + 0.1, F), 1, 1e-12, `Monat ${m} sehr warm`);
+  }
+  // Mai: steigt mit der Temperatur, nie unter das Monatsgewicht
+  let vorher = 0;
+  for (let sst = 20; sst <= 32; sst += 0.25) {
+    const w = saisonGewicht(4, sst, F);
+    wahr(w >= F.saison[4] - 1e-12 && w >= vorher - 1e-12 && w <= 1, `Mai bei ${sst} °C: ${w}`);
+    vorher = w;
+  }
+});
+
+test('Andenzufluss: proportional zur Erwärmung in Niño 1+2, null bei Abkühlung', () => {
+  const F = FAKTOREN;
+  nahe(andenZufluss(1, 1, 2, F), 2 * andenZufluss(1, 1, 1, F), 1e-12);
+  nahe(andenZufluss(1, 0.5, 2, F), 0.5 * andenZufluss(1, 1, 2, F), 1e-12);
+  gleich(andenZufluss(1, 1, -1.5, F), 0);
+  gleich(andenZufluss(0, 1, 3, F), 0);
+});
+
+test('Andenzufluss hängt nicht am Messfaktor der Region', () => {
+  const kurve = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3, 3, 3, 3, 2.5, 2, 1, 0.5, 0, 0, 0];
+  const lib = REGIONEN.find((r) => r.id === 'la_libertad');
+  const kalt = { ...lib, messFaktor: 0.3, regenNormal: new Array(12).fill(0), sstKlima: new Array(12).fill(10) };
+  const warm = { ...kalt, messFaktor: 3 };
+  const a = simuliere(p({ messkurve: kurve }), [kalt]).regionen.la_libertad.abfluss;
+  const b = simuliere(p({ messkurve: kurve }), [warm]).regionen.la_libertad.abfluss;
+  a.forEach((x, i) => nahe(x, b[i], 1e-9, `Monat ${i}`));
+});
+
+test('Regenstoß wirkt nur in den genannten Regionen', () => {
+  const ohne = simuliere(p({}));
+  const mit = simuliere(p({ impulse: [{ monat: 9, regenMm: 150, regionen: ['piura'] }] }));
+  nahe(mit.regionen.piura.regen[9] - ohne.regionen.piura.regen[9], 150, 1e-9);
+  nahe(mit.regionen.la_libertad.regen[9], ohne.regionen.la_libertad.regen[9], 1e-9);
 });

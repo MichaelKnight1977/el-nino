@@ -13,15 +13,16 @@ const ANDEN = { tumbes: 0.3, piura: 0.5, lambayeque: 0.6, la_libertad: 1, el_oro
 const P = [
   ['regenFaktor', 234, 40, 1500], ['regenMax', 1000, 200, 2000], ['regenSchwelle', 24.1, 22, 29],
   ['s4', 0.5, 0.2, 1], ['s1011', 0.3, 0.05, 1], ['anden', 20, 0.5, 500],
-  ['kv2017', 1.2, 0.5, 5], ['a_la_libertad', 1, 0.2, 15], ['a_piura', 0.5, 0.05, 20], ['kv2023', 1, 1, 1],
+  ['kv2017', 1.2, 0.5, 5], ['a_la_libertad', 1, 0.05, 15], ['a_piura', 0.5, 0.05, 20], ['a_lambayeque', 0.6, 0.05, 15], ['kv2023', 1, 1, 1],
+  ['saisonFreiAb', 27, 25, 31],
   ...REGIONEN.map((r) => [`m_${r.id}`, 1.5, 0.2, 6]),
   ...REGIONEN.map((r) => [`g_${r.id}`, r.abflussGrenze, 10, 3000]),
 ];
 function baue(x) {
   const v = Object.fromEntries(P.map(([n], i) => [n, x[i]]));
-  const F = { ...FAKTOREN, regenMax: v.regenMax, messKueste: 1, andenFaktor: v.anden, regenFaktor: v.regenFaktor, regenSchwelle: v.regenSchwelle,
+  const F = { ...FAKTOREN, regenMax: v.regenMax, messKueste: 1, andenFaktor: v.anden, regenFaktor: v.regenFaktor, regenSchwelle: v.regenSchwelle, saisonFreiAb: v.saisonFreiAb,
     saison: FAKTOREN.saison.map((s, m) => (m === 4 ? v.s4 : m === 10 || m === 11 ? v.s1011 : s)) };
-  const R = REGIONEN.map((r) => ({ ...r, abflussGrenze: v[`g_${r.id}`], messFaktor: v[`m_${r.id}`], andenAnteil: r.id === 'la_libertad' ? v.a_la_libertad : r.id === 'piura' ? v.a_piura : ANDEN[r.id] }));
+  const R = REGIONEN.map((r) => ({ ...r, abflussGrenze: v[`g_${r.id}`], messFaktor: v[`m_${r.id}`], andenAnteil: r.id === 'la_libertad' ? v.a_la_libertad : r.id === 'piura' ? v.a_piura : r.id === 'lambayeque' ? v.a_lambayeque : ANDEN[r.id] }));
   return { F, R, v };
 }
 export function bewerte(x, ausgabe = false) {
@@ -65,7 +66,7 @@ export function bewerte(x, ausgabe = false) {
   if (ausgabe) print(zeilen.join('\n'));
   return f;
 }
-const START = {"regenFaktor": 371, "regenMax": 448, "regenSchwelle": 24.3, "s4": 0.48, "s1011": 0.32, "anden": 3.92, "kv2017": 1.23, "a_la_libertad": 1.29, "a_piura": 2.5, "kv2023": 1, "m_tumbes": 1.22, "m_piura": 3.34, "m_lambayeque": 1.51, "m_la_libertad": 3.18, "m_el_oro": 1.66, "m_guayas": 2.11, "m_manabi": 0.62, "g_tumbes": 259, "g_piura": 398, "g_lambayeque": 69, "g_la_libertad": 86, "g_el_oro": 656, "g_guayas": 907, "g_manabi": 462};
+const START = {"regenFaktor": 1071.487, "regenMax": 541.317, "regenSchwelle": 26.938, "s4": 0.458, "s1011": 0.181, "anden": 41.425, "kv2017": 1.671, "a_la_libertad": 0.378, "a_piura": 0.987, "a_lambayeque": 3.611, "kv2023": 1, "saisonFreiAb": 28.837, "m_tumbes": 0.365, "m_piura": 2.787, "m_lambayeque": 2.57, "m_la_libertad": 2.798, "m_el_oro": 1.43, "m_guayas": 1.785, "m_manabi": 0.861, "g_tumbes": 198.422, "g_piura": 335.431, "g_lambayeque": 446.89, "g_la_libertad": 27.108, "g_el_oro": 856.901, "g_guayas": 1088.163, "g_manabi": 725.905};
 let x = P.map((p) => START[p[0]] ?? p[1]);
 let best = bewerte(x);
 print('start', best.toFixed(3));

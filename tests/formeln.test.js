@@ -36,8 +36,8 @@ test('Formeln: MathML-Elemente sind geschlossen', () => {
 });
 
 test('Formeln: Werte mit Dezimaltrenner der Sprache', () => {
-  gleich(faktorText('regenSchwelle', 'de'), '24,3');
-  gleich(faktorText('regenSchwelle', 'es'), '24.3');
+  gleich(faktorText('regenSchwelle', 'de'), '26,9');
+  gleich(faktorText('regenSchwelle', 'es'), '26.9');
   gleich(faktorText('vorsorgeGrenze', 'de'), '0,7 / 1 / 1,5');
   gleich(faktorText('saison', 'es').split(' · ').length, 12);
 });
