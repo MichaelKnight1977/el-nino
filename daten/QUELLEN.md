@@ -96,6 +96,28 @@ Abgerufen am 25.12.2026.
 
 Vergleich mit dem Modell (Stand 25.12.2026, Verlauf „laut ENFEN“): Für Dezember 2026 rechnet das Modell in Piura 203 mm, gemessen sind bis zum 23. schon 443,9 mm. Das Modell ist dort im Dezember also deutlich zu trocken. 2026 geht nicht in die Kalibrierung ein, die Faktoren bleiben unverändert.
 
+**Ursache (geprüft am 25.12.2026):** Das Modell begrenzt die Erwärmung an der Küste auf +10 °C (`anomalieGrenze`). Für Dezember 2026 ergibt sich ohne Grenze +17,3 °C, die Grenze macht daraus +10 °C und 28,3 °C Wassertemperatur. Vor Paita waren es laut DHN aber mehr:
+
+| Messtag | Paita | Abweichung | Quelle |
+|---|---|---|---|
+| 09.12.2026 | 29,8 °C | +10,9 °C | SENAMHI und DHN über El Tiempo, 10.12.2026 (Einzelmessung) |
+| 20.12.2026 | 29,3 °C | +10,4 °C | DHN über La República, 23.12.2026 |
+| 23.12.2026 | 30,2 °C | +11,3 °C | DHN über Cutivalú, 24.12.2026 |
+
+Das fehlende Grad wirkt doppelt. Es senkt den Regen direkt, und die Regenzeit öffnet sich im Modell erst ab 28,8 °C (`saisonFreiAb`). Darunter zählt der Dezember nur mit Gewicht 0,17. Mit 29,3 °C rechnet die Regenformel 376 mm, mit 29,8 °C 511 mm. Hochgerechnet auf 31 Tage entsprechen die gemessenen 443,9 mm etwa 600 mm (B). Die Regenformel passt also ungefähr, der Fehler liegt in der Temperaturgrenze.
+
+Durch die Grenze kann das Modell in Piura im Dezember nie mehr als 203 mm ergeben, auch bei doppelter Stärke. Eine zweite Grenze ist `regenMax`: Kein Monat kommt in Piura über etwa 573 mm, gemessen wurden 594 mm (Januar 1998) und 742 mm (April 1983).
+
+Test mit höherer Grenze, alle anderen Faktoren unverändert (Zielwert: Abweichung von 1997/98, 2017 und 2023 mit den Gewichten der Kalibrierung, kleiner ist besser):
+
+| `anomalieGrenze` | Piura Dez 2026 | Piura Dez 1997 (gemessen 151 mm) | Piura Nov 1997 (gemessen 9 mm) | Zielwert |
+|---|---|---|---|---|
+| 10 °C (jetzt) | 203 mm | 164 mm | 13 mm | 32,0 |
+| 11 °C | 370 mm | 203 mm | 68 mm | 35,7 |
+| 11,5 °C | 506 mm | 213 mm | 82 mm | 36,8 |
+
+Eine höhere Grenze allein verschlechtert also 1997/98. Sie braucht eine neue Kalibrierung. Piura 1982/83 hat eine andere Ursache: Dort liegt das Küstenmeer im Modell unter der Regenschwelle, die Obergrenze spielt keine Rolle.
+
 ## Varianten 2026 (S)
 
 Gemessen ist Niño 1+2 bis November 2026 (+5,68 °C). Ab Dezember 2026 gibt es drei angenommene Verläufe in `daten/varianten2026.js`. Für Dezember nutzen alle +6,2 °C nach den vorläufigen Wochenwerten:
@@ -141,7 +163,7 @@ MTC, „Red Vial Existente del Sistema Nacional de Carreteras, según Departamen
 ## Modellannahmen (S)
 
 - `anteilFlussnaehe`: Anteil der Bevölkerung in überflutungsgefährdeten Gebieten. Geschätzt, kein Messwert.
-- Obergrenzen der Meerestemperatur an der Küste: Die Erwärmung wird ab +8 °C weich auf höchstens +10 °C begrenzt (`anomalieWeich`, `anomalieGrenze`), die Temperatur ab 29,5 °C weich auf höchstens 31,5 °C (`sstWeich`, `sstGrenze`). Mehr wurde an der Küste nie gemessen (1983 und 1998 etwa +8 bis +10 °C, Wasser bis gut 30 °C). Ohne Grenze ergäbe die Rekordabweichung 2026 mit den hohen `messFaktor` über 35 °C.
+- Obergrenzen der Meerestemperatur an der Küste: Die Erwärmung wird ab +8 °C weich auf höchstens +10 °C begrenzt (`anomalieWeich`, `anomalieGrenze`), die Temperatur ab 29,5 °C weich auf höchstens 31,5 °C (`sstWeich`, `sstGrenze`). 1983 und 1998 waren es etwa +8 bis +10 °C, Wasser bis gut 30 °C. Im Dezember 2026 wurden vor Paita bis +11,3 °C gemessen, die Grenze von +10 °C ist damit überholt (siehe [Aktuelle Lage 2026](#aktuelle-lage-2026)). Ohne Grenze ergäbe die Rekordabweichung 2026 mit den hohen `messFaktor` über 35 °C.
 - `abflussGrenze`, `messFaktor`: je Region kalibriert, `andenAnteil` nur für Piura, Lambayeque und La Libertad, sonst geschätzt (siehe Abgleich). Keine Messwerte, sondern Werte, mit denen das Modell die Messungen am besten trifft. `kuestenFaktor` ist geschätzt.
 - `hausZerstoert` 0,75: Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist. Getrennt kalibriert (siehe Abgleich). Die Haushalte ergeben sich aus den Obdachlosen geteilt durch `haushalt`.
 - `brueckenDichte` 10,2: zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung. Getrennt kalibriert (siehe Abgleich). Je Region zählt die stärkste Überflutung bis zum jeweiligen Monat, weil Brücken beim höchsten Hochwasser brechen.

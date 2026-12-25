@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 25.12.2026 | Geprüft, warum Piura im Dezember 2026 zu trocken ist: Die Obergrenze von +10 °C für das Küstenmeer ist zu niedrig, vor Paita wurden bis +11,3 °C gemessen, siehe [Aktuelle Lage 2026](daten/QUELLEN.md#aktuelle-lage-2026). Modell unverändert |
 | 25.12.2026 | Szenario 2026 nachgeführt: Verläufe an ENFEN N° 22-2026 angepasst (außergewöhnlich bis März 2027, Ende Juli/August), Dezember nach Wochenwerten von NOAA, Regen in Piura 1.–23. Dezember, Betroffene in Piura und Ecuador als Zwischenstand, siehe [Aktuelle Lage 2026](daten/QUELLEN.md#aktuelle-lage-2026) |
 | 05.12.2026 | Modell für Peru verbessert nach der Prüfung an 1982/83: Regenzeit verlängert sich bei sehr warmem Meer, Zufluss aus den Anden folgt Niño 1+2, Zyklon Yaku 2023 nicht in La Libertad, Monatsregen der Flughafenstationen ergänzt, neu kalibriert. Trujillo und Chiclayo 1983 jetzt getroffen, Piura 1983 deutlich zu trocken. Ein Antrieb mit Satellitendaten der Küste wurde getestet und verworfen, siehe [Prüfung 1982/83](daten/QUELLEN.md#prüfung-198283) |
 | 04.12.2026 | Neues Szenario „1982/83 · Test“: unabhängiger Test des Modells mit einem Ereignis, das nicht in die Kalibrierung eingeht. Piura trifft die Regenmenge, nicht den Verlauf. Lambayeque und La Libertad verfehlt, siehe [Unabhängiger Test](daten/QUELLEN.md#prüfung-198283) |
