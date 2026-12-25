@@ -96,6 +96,8 @@ Abgerufen am 25.12.2026.
 
 Vergleich mit dem Modell (Stand 25.12.2026, Verlauf „laut ENFEN“): Für Dezember 2026 rechnet das Modell in Piura 203 mm, gemessen sind bis zum 23. schon 443,9 mm. Das Modell ist dort im Dezember also deutlich zu trocken. 2026 geht nicht in die Kalibrierung ein, die Faktoren bleiben unverändert.
 
+**Ergebnis nach der neuen Kalibrierung (25.12.2026):** Obergrenze +11,5 °C. Das Modell rechnet für Piura im Dezember 2026 jetzt +11,5 °C, 29,8 °C Wassertemperatur und 501 mm Regen (hochgerechnete Messung etwa 600 mm). Der folgende Abschnitt beschreibt den Stand davor.
+
 **Ursache (geprüft am 25.12.2026):** Das Modell begrenzt die Erwärmung an der Küste auf +10 °C (`anomalieGrenze`). Für Dezember 2026 ergibt sich ohne Grenze +17,3 °C, die Grenze macht daraus +10 °C und 28,3 °C Wassertemperatur. Vor Paita waren es laut DHN aber mehr:
 
 | Messtag | Paita | Abweichung | Quelle |
@@ -163,83 +165,87 @@ MTC, „Red Vial Existente del Sistema Nacional de Carreteras, según Departamen
 ## Modellannahmen (S)
 
 - `anteilFlussnaehe`: Anteil der Bevölkerung in überflutungsgefährdeten Gebieten. Geschätzt, kein Messwert.
-- Obergrenzen der Meerestemperatur an der Küste: Die Erwärmung wird ab +8 °C weich auf höchstens +10 °C begrenzt (`anomalieWeich`, `anomalieGrenze`), die Temperatur ab 29,5 °C weich auf höchstens 31,5 °C (`sstWeich`, `sstGrenze`). 1983 und 1998 waren es etwa +8 bis +10 °C, Wasser bis gut 30 °C. Im Dezember 2026 wurden vor Paita bis +11,3 °C gemessen, die Grenze von +10 °C ist damit überholt (siehe [Aktuelle Lage 2026](#aktuelle-lage-2026)). Ohne Grenze ergäbe die Rekordabweichung 2026 mit den hohen `messFaktor` über 35 °C.
+- Obergrenzen der Meerestemperatur an der Küste: Die Erwärmung wird ab +8 °C weich auf höchstens +11,5 °C begrenzt (`anomalieWeich`, `anomalieGrenze`), die Temperatur ab 29,5 °C weich auf höchstens 31,5 °C (`sstWeich`, `sstGrenze`). 1983 und 1998 waren es etwa +8 bis +10 °C, Wasser bis gut 30 °C. Im Dezember 2026 wurden vor Paita bis +11,3 °C gemessen, deshalb liegt die Grenze seit dem 25.12.2026 bei +11,5 °C statt +10 °C (siehe [Aktuelle Lage 2026](#aktuelle-lage-2026)). Ohne Grenze ergäbe die Rekordabweichung 2026 mit den hohen `messFaktor` über 35 °C.
 - `abflussGrenze`, `messFaktor`: je Region kalibriert, `andenAnteil` nur für Piura, Lambayeque und La Libertad, sonst geschätzt (siehe Abgleich). Keine Messwerte, sondern Werte, mit denen das Modell die Messungen am besten trifft. `kuestenFaktor` ist geschätzt.
-- `hausZerstoert` 0,75: Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist. Getrennt kalibriert (siehe Abgleich). Die Haushalte ergeben sich aus den Obdachlosen geteilt durch `haushalt`.
-- `brueckenDichte` 10,2: zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung. Getrennt kalibriert (siehe Abgleich). Je Region zählt die stärkste Überflutung bis zum jeweiligen Monat, weil Brücken beim höchsten Hochwasser brechen.
-- `regenSchwelle` 26,9 °C ist ein kalibrierter Wert. Er liegt im Bereich, den die Literatur für tiefe Konvektion nennt (26–27 °C). Bis zum 04.12.2026 lag er bei 24,3 °C. Der höhere Wert ergab sich, nachdem die Monatswerte der Flughafenstationen dazukamen und der abgelesene Kartenwert für La Libertad 2017 wegfiel.
-- `saisonFreiAb` 28,8 °C und `saisonFreiBreite` 2 °C: Ab 28,8 °C Küstenmeer wächst das Gewicht der Regenzeit über das Monatsgewicht hinaus und erreicht bei 30,8 °C die volle Regenzeit. Grund: Das Regenband der Tropen folgt sehr warmem Wasser nach Süden, 1983 regnete es in Piura bis Juni. `saisonFreiAb` ist kalibriert, `saisonFreiBreite` gesetzt.
+- `hausZerstoert` 0,79: Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist. Getrennt kalibriert (siehe Abgleich). Die Haushalte ergeben sich aus den Obdachlosen geteilt durch `haushalt`.
+- `brueckenDichte` 10,6: zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung. Getrennt kalibriert (siehe Abgleich). Je Region zählt die stärkste Überflutung bis zum jeweiligen Monat, weil Brücken beim höchsten Hochwasser brechen.
+- `regenSchwelle` 26,94 °C ist ein kalibrierter Wert. Er liegt im Bereich, den die Literatur für tiefe Konvektion nennt (26–27 °C). Bis zum 04.12.2026 lag er bei 24,3 °C. Der höhere Wert ergab sich, nachdem die Monatswerte der Flughafenstationen dazukamen und der abgelesene Kartenwert für La Libertad 2017 wegfiel.
+- `saisonFreiAb` 28,84 °C und `saisonFreiBreite` 2 °C: Ab 28,84 °C Küstenmeer wächst das Gewicht der Regenzeit über das Monatsgewicht hinaus und erreicht bei 30,84 °C die volle Regenzeit. Grund: Das Regenband der Tropen folgt sehr warmem Wasser nach Süden, 1983 regnete es in Piura bis Juni. `saisonFreiAb` ist kalibriert, `saisonFreiBreite` gesetzt.
 - Zufluss aus den Anden hängt an der Erwärmung im Gebiet Niño 1+2, nicht an der Küstenerwärmung der Region. Grund: Die Westhänge der Anden reagieren auf das warme Meer vor der ganzen Nordküste. Mit dem alten Ansatz trug der hohe `messFaktor` von La Libertad den Andenzufluss mit.
 - Regenstöße wie Zyklon Yaku (März 2023, 150 mm) gelten nur in den genannten Regionen. Yaku ist für alle Regionen außer La Libertad gesetzt, weil Trujillo im März 2023 nur 5,8 mm meldete (GSOD).
 
-## Abgleich (Stand 05.12.2026, nach der Prüfung an 1982/83 neu kalibriert)
+## Abgleich (Stand 25.12.2026, mit höherer Obergrenze für das Küstenmeer neu kalibriert)
 
 **Antrieb:** 1997/98, 2017 und 2023 rechnen mit der gemessenen Niño-1+2-Abweichung (NOAA). Die Regler „Stärke“ (0–200 % der Messung) und „Zeitpunkt“ (±4 Monate) verändern sie. Das Normaljahr nutzt die freien Regler. 2026 rechnet bis November mit der Messung, danach mit einem von drei angenommenen Verläufen (siehe „Varianten 2026“).
 
-**Kette im Messmodus:** Küstenabweichung = `messFaktor` der Region × Niño-1+2-Abweichung, nur bei Erwärmung. Abkühlung geht 1:1 ein. 2017 zusätzlich × 1,67 (`kuestenVerstaerkung`, Niño Costero war an der Küste stärker als im Mittel von Niño 1+2), ebenfalls nur bei Erwärmung. Regen = Normalregen + Sättigungsfunktion mit Obergrenze `regenMax` 541 mm/Monat, gewichtet mit der wirksamen Regenzeit. Zufluss aus den Anden: `andenFaktor` 42,6 mm je °C Niño 1+2 × `andenAnteil` × wirksame Regenzeit. Alle Formeln: `docs/Formeln.md` und Reiter „Formeln“.
+**Kette im Messmodus:** Küstenabweichung = `messFaktor` der Region × Niño-1+2-Abweichung, nur bei Erwärmung. Abkühlung geht 1:1 ein. 2017 zusätzlich × 1,67 (`kuestenVerstaerkung`, Niño Costero war an der Küste stärker als im Mittel von Niño 1+2), ebenfalls nur bei Erwärmung. Regen = Normalregen + Sättigungsfunktion mit Obergrenze `regenMax` 541 mm/Monat, gewichtet mit der wirksamen Regenzeit. Zufluss aus den Anden: `andenFaktor` 41,4 mm je °C Niño 1+2 × `andenAnteil` × wirksame Regenzeit. Alle Formeln: `docs/Formeln.md` und Reiter „Formeln“.
 
-**Kalibrierung:** `skripte/kalibrieren.js` (JavaScriptCore, Laufzeit einige Minuten) sucht gemeinsam für alle drei Ereignisse die Faktoren mit der kleinsten gewichteten Abweichung zu allen Messwerten in `daten/messreihen.js`. Gewichte: Monatsregen 3, gemessene Regensummen 2, abgelesene Summen 1, Küstentemperatur 1,5 je °C Abstand zum gemessenen Bereich, Betroffene 1 (Ecuador 1997/98 0,5). 1997/98 Peru zählt als Untergrenze (nur zu wenig bestraft, oder mehr als das Vierfache). Peru 2023 ohne Zahlen je Region: Summe der vier Regionen gegen 68 % der Landeszahl (Anteil dieser Regionen 2017), Gewicht 2, weil die Landeszahl ein fester Messwert ist. Zielwert 28,4. Er ist mit dem früheren Wert 3,41 nicht vergleichbar, weil seit dem 05.12.2026 viel mehr Monatswerte eingehen (Flughafenstationen, siehe Messreihen). `START` im Skript entspricht den Werten im Modell.
+**Kalibrierung:** `skripte/kalibrieren.js` (JavaScriptCore, Laufzeit rund zehn Sekunden) sucht gemeinsam für alle drei Ereignisse die Faktoren mit der kleinsten gewichteten Abweichung zu allen Messwerten in `daten/messreihen.js`. Gewichte: Monatsregen 3, gemessene Regensummen 2, abgelesene Summen 1, Küstentemperatur 1,5 je °C Abstand zum gemessenen Bereich, Betroffene 1 (Ecuador 1997/98 0,5). 1997/98 Peru zählt als Untergrenze (nur zu wenig bestraft, oder mehr als das Vierfache). Peru 2023 ohne Zahlen je Region: Summe der vier Regionen gegen 68 % der Landeszahl (Anteil dieser Regionen 2017), Gewicht 2, weil die Landeszahl ein fester Messwert ist. Zielwert 28,4 (mit den Werten im Code nachgerechnet). Er ist mit dem früheren Wert 3,41 nicht vergleichbar, weil seit dem 05.12.2026 viel mehr Monatswerte eingehen (Flughafenstationen, siehe Messreihen). `START` im Skript entspricht den Werten im Modell.
 
-Neu gesetzt am 05.12.2026: `regenSchwelle` 26,9 °C, `regenFaktor` 1062, `regenMax` 541, `saison` Mai 0,47 und Nov/Dez 0,17, `saisonFreiAb` 28,8 °C, `andenFaktor` 42,6, `messBezug` 2,79, `kuestenVerstaerkung` 2017 1,67, `messFaktor` Tumbes 0,37, Piura 2,79, Lambayeque 2,57, La Libertad 2,8, El Oro 1,43, Guayas 1,77, Manabí 0,89, `andenAnteil` Piura 0,97, Lambayeque 3,51, La Libertad 0,37, `abflussGrenze` Tumbes 197, Piura 335, Lambayeque 447, La Libertad 27, El Oro 857, Guayas 1088, Manabí 733, `hausZerstoert` 0,75, `brueckenDichte` 10,2.
+Neu gesetzt am 25.12.2026: `anomalieGrenze` 11,5 °C (nicht kalibriert, folgt der Messung vor Paita), `regenSchwelle` 26,94 °C, `regenFaktor` 1081, `regenMax` 541, `saison` Mai 0,458, November 0,05 und Dezember 0,117 (vorher gemeinsam 0,17), `saisonFreiAb` 28,84 °C, `andenFaktor` 41,4, `messBezug` 2,74, `kuestenVerstaerkung` 2017 1,67, `messFaktor` Tumbes 0,365, Piura 2,74, Lambayeque 2,57, La Libertad 2,8, El Oro 1,43, Guayas 1,77, Manabí 1,2, `andenAnteil` Piura 0,98, Lambayeque 3,61, La Libertad 0,38, `abflussGrenze` Tumbes 198, Piura 329, Lambayeque 447, La Libertad 27,1, El Oro 857, Guayas 1088, Manabí 780, `hausZerstoert` 0,79, `brueckenDichte` 10,6.
 
-**Freier Modus:** `pazifikKueste` 7,5 °C und `kuesteKueste` 7,0 °C bei 100 %. 90 % Pazifik mit Beginn Juni und 10 Monaten Dauer ergibt ungefähr 1997/98 (Regen Piura Jan–Apr 1.750 mm gegen 1.829 mm im Messmodus, Betroffene 1,04 Mio. gegen 1,05 Mio.). 75 % Küste mit Beginn Januar und 4 Monaten ergibt beim Regen ungefähr 2017 (1.027 mm gegen 993 mm), bei den Betroffenen weniger (0,63 Mio. gegen 0,93 Mio.). Mit den Standardwerten der Regler (Beginn Dezember, 6 Monate) passt der Vergleich nicht.
+**Auswahl der Lösung:** Viele Kombinationen passen fast gleich gut (Zielwert 27,7 bis 28,7), ergeben für Piura im Dezember 2026 aber etwa 170 bis 580 mm. Die drei Ereignisse legen diesen Wert also nicht fest. Gewählt wurde die Lösung, bei der außer dem Novembergewicht kein Faktor am Rand seines Suchbereichs liegt (November ist nach unten auf das Gewicht des Oktobers begrenzt). Das traf bei einem von sechs Suchläufen mit verschiedenen Startwerten zu. Die Suchbereiche von `regenFaktor`, `saisonFreiAb` und `messFaktor` wurden vorher enger gesetzt, weil die ersten Läufe an unplausible Ränder liefen. Der gewählte Zielwert (28,4) ist so gut wie der frühere, aber nicht der kleinste. Die Ergebnisse für Dezember 2026 waren bei der Auswahl bekannt. Der gute Wert für Piura im Dezember 2026 ist deshalb kein Beleg für die Vorhersagekraft des Modells.
+
+**Rundung:** Bis zum 25.12.2026 standen gerundete Werte im Modell, vor allem `regenSchwelle` 26,9 statt 26,94 °C. Das Meer vor Piura liegt oft nahe an der Schwelle, daher lag der Zielwert im Code bei 32,0 statt 28,4. Jetzt stehen die genaueren Werte im Modell.
+
+**Freier Modus:** `pazifikKueste` 7,5 °C und `kuesteKueste` 9,0 °C bei 100 % (bis zum 25.12.2026 7,0 °C). 75 % Küste mit Beginn Januar und 4 Monaten ergibt in Piura Jan–Apr 775 mm, ungefähr wie 2017 (rund 800 mm). Mit 7,0 °C waren es seit dem 05.12.2026 nur noch 93 mm, weil die Regenschwelle gestiegen war. 90 % Pazifik mit Beginn Juni und 10 Monaten Dauer ergibt 1.151 mm gegen 1.201 mm im Messmodus 1997/98, bei den Betroffenen mehr (1,43 gegen 0,88 Mio.). Mit den Standardwerten der Regler (Beginn Dezember, 6 Monate) passt der Vergleich nicht.
 
 Ergebnis (gemessen / Modell):
 
 | Ereignis | Größe | gemessen | Modell |
 |---|---|---|---|
-| 1997/98 | Regen Piura Dez 1997 / Jan / Feb / Mär 1998 | 151 / 594 / 412 / 431 mm | 164 / 510 / 368 / 416 mm |
+| 1997/98 | Regen Piura Dez 1997 / Jan / Feb / Mär 1998 | 151 / 594 / 412 / 431 mm | 145 / 492 / 314 / 372 mm |
 | 1997/98 | Regen Piura Apr 1998 | 101 mm | 24 mm |
 | 1997/98 | Regen Guayaquil Nov 1997 / Feb 1998 | 549 / 795 mm | 548 / 826 mm |
-| 1997/98 | Regen Machala Nov 1997 / Feb 1998 | 391 / 701 mm | 401 / 636 mm |
-| 1997/98 | Regen Portoviejo Nov 1997 / Mär 1998 | 157 / 460 mm | 147 / 610 mm |
-| 1997/98 | Regen Piura Dez–Apr | 1.802 mm | 1.482 mm |
-| 1997/98 | Regen Piura Jan–Apr (Kennzahl) | 1.650 mm (S) | 1.319 mm |
-| 1997/98 | Regen Tumbes Sep–Apr | 3.200 mm | 1.003 mm |
-| 1997/98 | Regen Chiclayo Sep–Apr | 380 mm | 647 mm |
-| 1997/98 | Meer vor Paita Dez–Apr | über +8 °C | +7,0 °C |
+| 1997/98 | Regen Machala Nov 1997 / Feb 1998 | 391 / 701 mm | 386 / 636 mm |
+| 1997/98 | Regen Portoviejo Nov 1997 / Mär 1998 | 157 / 460 mm | 135 / 639 mm |
+| 1997/98 | Regen Piura Dez–Apr | 1.802 mm | 1.347 mm |
+| 1997/98 | Regen Piura Jan–Apr (Kennzahl) | 1.650 mm (S) | 1.201 mm |
+| 1997/98 | Regen Tumbes Sep–Apr | 3.200 mm | 921 mm |
+| 1997/98 | Regen Chiclayo Sep–Apr | 380 mm | 578 mm |
+| 1997/98 | Meer vor Paita Dez–Apr | über +8 °C | +6,9 °C |
 | 1997/98 | Meer vor Puerto Chicama Jan 1998 | +8,2 bis +9,2 °C | +8,1 °C |
-| 1997/98 | Betroffene Tumbes / Piura / Lambayeque / La Libertad | mind. 32.055 / 120.637 / 152.305 / 72.306 | 69.205 / 426.484 / 165.715 / 242.082 |
-| 1997/98 | Betroffene El Oro / Guayas / Manabí | 7.577 / 36.492 / 26.135 | 6.151 / 38.049 / 31.908 |
-| 2017 | Regen Piura Jan / Feb / Mär | 79 / 205 / 481 mm | 17 / 362 / 573 mm |
-| 2017 | Regen Piura Jan–Apr (Kennzahl) | 800 mm (S) | 976 mm |
-| 2017 | Regen Tumbes Jan–Mär (abgelesen) | ~750 mm | 730 mm |
+| 1997/98 | Betroffene Tumbes / Piura / Lambayeque / La Libertad | mind. 32.055 / 120.637 / 152.305 / 72.306 | 60.335 / 357.221 / 151.173 / 240.033 |
+| 1997/98 | Betroffene El Oro / Guayas / Manabí | 7.577 / 36.492 / 26.135 | 5.770 / 36.724 / 27.798 |
+| 2017 | Regen Piura Jan / Feb / Mär | 79 / 205 / 481 mm | 17 / 305 / 573 mm |
+| 2017 | Regen Piura Jan–Apr (Kennzahl) | 800 mm (S) | 919 mm |
+| 2017 | Regen Tumbes Jan–Mär (abgelesen) | ~750 mm | 680 mm |
 | 2017 | Meer vor Paita Feb–Mär | +5 bis +6 °C | +6,8 °C |
 | 2017 | Meer vor Puerto Chicama Feb | +4,7 bis +5,7 °C | +5,3 °C |
-| 2017 | Betroffene Tumbes / Piura / Lambayeque / La Libertad | 75.084 / 464.974 / 182.955 / 466.144 | 78.840 / 469.413 / 185.886 / 410.787 |
-| 2023 | Regen Piura Jan–Apr (Kennzahl) | 800 mm (S) | 279 mm |
+| 2017 | Betroffene Tumbes / Piura / Lambayeque / La Libertad | 75.084 / 464.974 / 182.955 / 466.144 | 75.024 / 465.518 / 180.671 / 410.560 |
+| 2023 | Regen Piura Jan–Apr (Kennzahl) | 800 mm (S) | 243 mm |
 | 2023 | Meer vor Puerto Chicama Mär–Mai | +4,3 bis +5,3 °C | +5,6 °C |
-| 2023 | Betroffene Peru, vier Regionen | ~301.000 (68 % der Landeszahl) | 310.291 |
-| 2023 | Betroffene Tumbes / Piura / Lambayeque / La Libertad | – | 77.134 / 0 / 11.992 / 221.166 |
-| 2023 | Betroffene El Oro / Guayas / Manabí | 2.355 / 48.012 / 13.635 | 3.254 / 49.120 / 16.625 |
-| 1997/98 | Häuser Peru, vier Regionen | 40.150 | 45.764 |
-| 2017 | Häuser Peru, vier Regionen | 50.927 | 58.000 |
-| 2023 | Häuser Peru, vier Regionen | 20.846 | 15.932 |
-| 1997/98 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 478 / 13.672 / 14.500 / 11.500 | 3.707 / 21.612 / 8.177 / 12.268 |
-| 2017 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 313 / 21.412 / 10.051 / 19.151 | 4.224 / 23.788 / 9.172 / 20.817 |
-| 2023 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 121 / 8.243 / 8.296 / 4.186 | 4.132 / 0 / 592 / 11.208 |
-| 1997/98 | Brücken Peru, vier Regionen | 93 | 129 |
-| 2017 | Brücken Peru, vier Regionen | 128 | 174 |
-| 2023 | Brücken Peru, vier Regionen | 107 | 58 |
-| 1997/98 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 2 / 9 / 51 / 31 | 7 / 53 / 16 / 53 |
-| 2017 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 0 / 27 / 63 / 38 | 8 / 58 / 18 / 90 |
-| 2023 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 0 / 89 / 0 / 18 | 8 / 0 / 1 / 49 |
+| 2023 | Betroffene Peru, vier Regionen | ~301.000 (68 % der Landeszahl) | 302.394 |
+| 2023 | Betroffene Tumbes / Piura / Lambayeque / La Libertad | – | 71.277 / 0 / 11.829 / 219.288 |
+| 2023 | Betroffene El Oro / Guayas / Manabí | 2.355 / 48.012 / 13.635 | 2.462 / 47.546 / 13.774 |
+| 1997/98 | Häuser Peru, vier Regionen | 40.150 | 43.142 |
+| 2017 | Häuser Peru, vier Regionen | 50.927 | 60.387 |
+| 2023 | Häuser Peru, vier Regionen | 20.846 | 16.342 |
+| 1997/98 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 478 / 13.672 / 14.500 / 11.500 | 3.405 / 19.068 / 7.857 / 12.813 |
+| 2017 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 313 / 21.412 / 10.051 / 19.151 | 4.233 / 24.849 / 9.390 / 21.915 |
+| 2023 | Häuser Tumbes / Piura / Lambayeque / La Libertad | 121 / 8.243 / 8.296 / 4.186 | 4.022 / 0 / 615 / 11.705 |
+| 1997/98 | Brücken Peru, vier Regionen | 93 | 122 |
+| 2017 | Brücken Peru, vier Regionen | 128 | 179 |
+| 2023 | Brücken Peru, vier Regionen | 107 | 59 |
+| 1997/98 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 2 / 9 / 51 / 31 | 6 / 46 / 15 / 55 |
+| 2017 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 0 / 27 / 63 / 38 | 8 / 60 / 18 / 94 |
+| 2023 | Brücken Tumbes / Piura / Lambayeque / La Libertad | 0 / 89 / 0 / 18 | 7 / 0 / 1 / 50 |
 
-**Häuser:** `hausZerstoert` wird nach den übrigen Faktoren bestimmt (`skripte/kalibrieren.js`, letzter Abschnitt). Je Ereignis: gemessene Häuser der vier Regionen Perus geteilt durch die Haushalte ohne Obdach im Modell. Verhältnisse 0,66 (1997/98), 0,66 (2017), 0,98 (2023), geometrisches Mittel 0,75.
+**Häuser:** `hausZerstoert` wird nach den übrigen Faktoren bestimmt (`skripte/kalibrieren.js`, letzter Abschnitt). Je Ereignis: gemessene Häuser der vier Regionen Perus geteilt durch die Haushalte ohne Obdach im Modell. Verhältnisse 0,74 (1997/98), 0,67 (2017), 1,01 (2023), geometrisches Mittel 0,79.
 
-**Brücken:** `brueckenDichte` wird ebenfalls zuletzt bestimmt. Je Ereignis: gemessene Brücken der vier Regionen Perus geteilt durch die Summe aus Straßennetz in 1000 km mal stärkster Überflutung. Verhältnisse 7,4 (1997/98), 7,5 (2017), 19,0 (2023), geometrisches Mittel 10,2.
+**Brücken:** `brueckenDichte` wird ebenfalls zuletzt bestimmt. Je Ereignis: gemessene Brücken der vier Regionen Perus geteilt durch die Summe aus Straßennetz in 1000 km mal stärkster Überflutung. Verhältnisse 8,1 (1997/98), 7,6 (2017), 19,3 (2023), geometrisches Mittel 10,6.
 
 Bekannte Schwächen (im Test `Abgleich` mit weiterem Rahmen festgehalten, damit eine weitere Verschlechterung auffällt):
-- Tumbes 1997/98: Das Modell rechnet ein Drittel der gemeldeten 3.200 mm (SENAMHI). Die Stationsmonate für Tumbes 2017 und 2023 sind trocken und drücken den `messFaktor` von Tumbes auf 0,37. Beides zusammen lässt sich mit einem Faktor nicht treffen.
-- Meer vor Paita 1997/98 mit +7,0 °C knapp unter der gemessenen Untergrenze von +8 °C.
-- Chiclayo 1997/98 1,7-fach zu nass. Lambayeque im März 2017 mit 548 mm sehr nass, gemessen ist dieser Monat nicht.
-- Piura 2023: Regen Jan–Apr 279 mm gegen die geschätzte Kennzahl 800 mm, und keine Betroffenen in Piura. Die Betroffenen der vier Regionen Perus treffen die Landeszahl trotzdem, vor allem über La Libertad und Tumbes. Zahlen je Region fehlen.
+- Tumbes 1997/98: Das Modell rechnet ein Drittel der gemeldeten 3.200 mm (SENAMHI). Die Stationsmonate für Tumbes 2017 und 2023 sind trocken und drücken den `messFaktor` von Tumbes auf 0,365. Beides zusammen lässt sich mit einem Faktor nicht treffen.
+- Meer vor Paita 1997/98 mit +6,9 °C knapp unter der gemessenen Untergrenze von +8 °C.
+- Chiclayo 1997/98 1,5-fach zu nass. Lambayeque im März 2017 mit 548 mm sehr nass, gemessen ist dieser Monat nicht.
+- Piura 2023: Regen Jan–Apr 243 mm gegen die geschätzte Kennzahl 800 mm, und keine Betroffenen in Piura. Die Betroffenen der vier Regionen Perus treffen die Landeszahl trotzdem, vor allem über La Libertad und Tumbes. Zahlen je Region fehlen.
 - La Libertad: Betroffene kommen fast nur über den Zufluss aus den Anden und die niedrige `abflussGrenze` von 27 mm, der Regen an der Küste bleibt richtig gering.
 - Trockene Monate 2023 (Piura, Tumbes, Trujillo): gemessen 0 bis 7 mm, das Modell rechnet den langjährigen Normalregen.
 - Piura 2017: Januar zu trocken (17 gegen 79 mm), März zu nass (573 gegen 481 mm).
 - Für 1997/98 liegen die Betroffenen in Peru weit über den Meldungen, die als unvollständig gelten.
 - `messFaktor` von La Libertad (2,8), Piura (2,8) und Lambayeque (2,6) sind hoch. Für Auftriebsküsten passt das zur starken Erwärmung. Der Abgleich mit Satellitendaten (siehe „Prüfung 1982/83“) zeigt aber, dass die Küste einzeln betrachtet schwächer reagiert (Steigung etwa 1,3 bis 1,5). Der hohe Faktor steht daher für warmes Wasser in einem größeren Gebiet vor der Küste. Gemessene Küstentemperaturen für Ecuador fehlen im Abgleich.
-- Häuser: Die Summe für Peru trifft 1997/98 und 2017 auf 15 % genau, 2023 liegt sie 24 % darunter. Tumbes liegt 8- bis 30-fach zu hoch (gemeldet wurden dort nur wenige Hundert Häuser bei vielen Betroffenen). Piura und Lambayeque 2023 sind zu niedrig, weil das Modell dort 2023 kaum Überflutung rechnet.
+- Häuser: Die Summe für Peru trifft 1997/98 und 2017 auf 20 % genau, 2023 liegt sie 22 % darunter. Tumbes liegt 8- bis 30-fach zu hoch (gemeldet wurden dort nur wenige Hundert Häuser bei vielen Betroffenen). Piura und Lambayeque 2023 sind zu niedrig, weil das Modell dort 2023 kaum Überflutung rechnet.
 - Brücken: Die Summe für Peru liegt zwischen der Hälfte (2023) und dem 1,4-Fachen (1997/98, 2017) der Meldungen. Die Regionen streuen stärker: Lambayeque ist zu niedrig, Piura 1997/98 und La Libertad 2017 zu hoch, Piura 2023 null statt 89. Das Straßennetz ist ein grober Ersatz für die Zahl der Brücken.
 - Normalregen Tumbes (1961–1990) enthält das Jahr 1983 und ist für ein Normaljahr eher zu nass (Mai 52,5 mm).
 - Die Dauer eines Ereignisses nach ICEN (1997/98 rund 19 Monate ab April 1997, 2023 rund 14 Monate ab Februar 2023) ist länger als das Zeitfenster von 18 Monaten ab Juni abbildet.
@@ -297,6 +303,7 @@ Bewertung des zweiten Durchlaufs:
 - Schlechter: Piura bekommt nur 29 % des gemessenen Regens (vorher 97 %) und keine Betroffenen. Tumbes erreicht 56 % (vorher 130 %).
 - Ursache Piura: Von Januar bis April 1983 liegt das Küstenmeer vor Piura im Modell bei 26,4 bis 27,0 °C, knapp an der neuen Schwelle von 26,9 °C. Erst im Mai mit 28,0 °C regnet es kräftig. Das Modell schätzt die Küste aus Niño 1+2, und dort sank die Abweichung Anfang 1983 auf 1,5 bis 2,3 °C. Satellitenwerte vor Paita (NOAA OISST v2.1, Gitterzelle 5,1° S 81,4° W, abgerufen am 05.12.2026 über NOAA CoastWatch ERDDAP) zeigen für Februar bis April 1983 27,0 / 27,7 / 28,4 °C, das Modell 26,4 / 27,0 / 26,7 °C. Das Modell ist dort also 0,6 bis 1,7 °C zu kühl. Eine studentische Zusammenfassung (Studocu, „Análisis Climatológico del Fenómeno del Niño“) nennt nach Rocha (IMEFEN UNI, „El Meganiño 1982-83“) etwa +11 °C vor Paita im März 1983. Das PDF von Rocha war am 05.12.2026 nicht abrufbar, der Wert ist ungeprüft.
 - Verworfener Versuch: Am 05.12.2026 trieb die Satellitentemperatur je Region probeweise das Küstenmeer an, mit Normalwerten aus derselben Quelle (Mittel 1991–2020). Die Kalibrierung traf die Messungen danach viermal schlechter (Zielwert 112,6 gegen 28,4), Piura 1997/98 fiel von 1.482 auf 939 mm, Piura 1983 stieg nur auf 1.088 mm, und Trujillo 1983 wurde wieder zu nass (325 mm). Die Satellitenzelle liegt etwa 25 km vor der Küste und war im Dezember 1997 und Januar 1998 nur 25,5 bis 27,4 °C warm, obwohl Piura 151 und 594 mm Regen bekam. Der Regen an der Küste hängt offenbar am warmen Wasser in einem größeren Gebiet. Der Umbau wurde zurückgenommen, die Satellitendaten sind nicht im Repository.
+- Dritter Durchlauf (25.12.2026, nach der neuen Kalibrierung, gemessen / Modell): Regen Piura Jan–Jun 2.361 / 581 mm, Tumbes Dez–Jun 2.014 / 1.078 mm, Chiclayo 320 / 419 mm, Trujillo 8 / 21 mm. Betroffene der vier Regionen mindestens 436.319 / 306.238. Piura ist damit noch etwas trockener als im zweiten Durchlauf (25 statt 29 %), weil die Schwelle jetzt ungerundet ist. Der Test lässt für Piura nun ein Fünftel statt ein Viertel der Messung zu.
 - Offene Frage: Ein Antrieb, der 1997/98 und 1983 in Piura zugleich trifft, ist nicht gefunden. Weitere Versuche, die sich am Ergebnis von 1983 orientieren, würden die Prüfung weiter entwerten.
 
 ## Karte (`daten/karte.js`)

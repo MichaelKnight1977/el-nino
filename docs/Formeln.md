@@ -93,14 +93,14 @@ $$\mu = \mu_0 + (1-\mu_0)\,\kappa \quad \text{(nur ohne kalibriertes } \mu\text{
 | $\overline{T}_m$ | langjähriges Mittel der Meerestemperatur | je Region und Monat |
 | $\Delta T^{*}$ | Erwärmung vor der Küste vor der Begrenzung | °C |
 | $c_P$ | Küstenerwärmung vor Piura bei voller Pazifik-Stärke | 7,5 °C |
-| $c_K$ | Küstenerwärmung bei voller Küsten-Erwärmung | 7 °C |
+| $c_K$ | Küstenerwärmung bei voller Küsten-Erwärmung | 9 °C |
 | $\mu$ | Messfaktor: Küstenerwärmung je °C Niño 1+2 | je Region |
-| $\mu_P$ | Messfaktor von Piura, Bezug für den freien Modus | 2,79 |
+| $\mu_P$ | Messfaktor von Piura, Bezug für den freien Modus | 2,74 |
 | $\mu_0$ | Grundanteil, falls eine Region keinen Messfaktor hat | 0,5 |
 | $\kappa$ | Küstenfaktor: wie stark ein Küsten-Niño die Region erreicht | je Region |
 | $c_M$ | Umrechnung im Messmodus | 1 |
 | $\beta$ | Verstärkung an der Küste beim Küsten-Niño | 2017: 1,67, sonst 1 |
-| $\Delta T_1,\ \Delta T_2$ | Beginn und Obergrenze der weichen Grenze für die Erwärmung | 8 / 10 °C |
+| $\Delta T_1,\ \Delta T_2$ | Beginn und Obergrenze der weichen Grenze für die Erwärmung | 8 / 11,5 °C |
 | $T_1,\ T_2$ | Beginn und Obergrenze der weichen Grenze für die Temperatur | 29,5 / 31,5 °C |
 
 Mehr dazu: [Meeresoberflächentemperatur](https://de.wikipedia.org/wiki/Meeresoberfl%C3%A4chentemperatur), [Humboldtstrom](https://de.wikipedia.org/wiki/Humboldtstrom), [Tangens hyperbolicus](https://de.wikipedia.org/wiki/Tangens_hyperbolicus_und_Kotangens_hyperbolicus), [El Niño Costero (spanisch)](https://es.wikipedia.org/wiki/El_Ni%C3%B1o_costero)
@@ -126,12 +126,12 @@ $$R_t = \max\!\left(0,\ \overline{R}_m + R_{+} + I_t\right)$$
 |---|---|---|
 | $R_t$ | Monatsregen | mm |
 | $\overline{R}_m$ | normaler Monatsregen der Hauptstation | je Region und Monat |
-| $\theta$ | Schwelle für Gewitterwolken | 26,9 °C |
+| $\theta$ | Schwelle für Gewitterwolken | 26,94 °C |
 | $p$ | Exponent des Anstiegs über der Schwelle | 1 |
-| $c_R$ | Regen je °C über der Schwelle | 1062 mm je °C |
-| $S_m$ | Jahreszeit, Januar bis Dezember | 1 · 1 · 1 · 1 · 0,47 · 0,1 · 0,05 · 0,05 · 0,05 · 0,05 · 0,17 · 0,17 |
+| $c_R$ | Regen je °C über der Schwelle | 1081 mm je °C |
+| $S_m$ | Jahreszeit, Januar bis Dezember | 1 · 1 · 1 · 1 · 0,458 · 0,1 · 0,05 · 0,05 · 0,05 · 0,05 · 0,05 · 0,117 |
 | $S^{*}_m$ | wirksame Jahreszeit: bei sehr warmem Meer volle Regenzeit | |
-| $T_S$ | ab dieser Küstentemperatur regnet es unabhängig von der Jahreszeit | 28,8 °C |
+| $T_S$ | ab dieser Küstentemperatur regnet es unabhängig von der Jahreszeit | 28,84 °C |
 | $b_S$ | Übergang bis zur vollen Regenzeit | 2 °C |
 | $R_{\max}$ | Obergrenze des zusätzlichen Regens im Monat | 541 mm |
 | $I_t$ | einzelne Starkregen, nur in den genannten Regionen (2023: Zyklon Yaku, ohne La Libertad) | je Szenario |
@@ -161,7 +161,7 @@ $$Q_t = \alpha_t\, R_t + A_t + q\, Q_{t-1}$$
 | $\alpha_0,\ \alpha_{\max}$ | kleinster und größter Abflussanteil | 0,2 / 0,9 |
 | $W_0$ | Bodenwasser, bei dem der Abflussanteil um 1 steigt | 1000 mm |
 | $A_t$ | Zufluss aus den Anden | mm |
-| $c_A$ | Zufluss je °C Erwärmung in Niño 1+2 | 42,6 mm je °C |
+| $c_A$ | Zufluss je °C Erwärmung in Niño 1+2 | 41,4 mm je °C |
 | $\lambda$ | Anden-Anteil der Region | je Region |
 | $Q_t$ | Abfluss | mm |
 | $q$ | Anteil, der im nächsten Monat nachläuft | 0,3 |
@@ -210,9 +210,9 @@ $$D_t = E\, \delta\, \min\!\left(1,\ \frac{\Delta R_{t-1} + \Delta R_{t-2}}{R_D}
 | $o_V$ | Anteil der Betroffenen, die ihr Zuhause verlieren (gering / mittel / hoch) | 0,35 / 0,25 / 0,15 |
 | $H_t$ | zerstörte oder unbewohnbare Häuser | |
 | $\eta$ | Personen je Haushalt (INEI 2017, INEC 2022) | je Region |
-| $\zeta$ | Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist | 0,75 |
+| $\zeta$ | Anteil der Haushalte ohne Obdach, deren Haus zerstört oder unbewohnbar ist | 0,79 |
 | $N_t$ | zerstörte Brücken bis Monat $t$ | |
-| $\rho$ | zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung | 10,2 |
+| $\rho$ | zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung | 10,6 |
 | $\ell$ | Länge des Straßennetzes (MTC, Stand 2023, nur Peru) | je Region, km |
 | $\varepsilon$ | Anteil der Ernte, der bei voller Überflutung verloren geht | 0,6 |
 | $\delta$ | Dengue-Fälle je Einwohner bei vollem Risiko | 0,002 |
@@ -252,10 +252,10 @@ Summe der vier Regionen mit 68 % davon (Gewicht 2).
 Der Anteil $\zeta$ wird danach getrennt bestimmt, mit den fertigen übrigen
 Faktoren. Je Ereignis wird die Summe der gemessenen Häuser in den vier
 Regionen Perus durch die Haushalte ohne Obdach im Modell geteilt. $\zeta$ ist
-das geometrische Mittel dieser drei Verhältnisse (0,60, 0,83, 0,69).
+das geometrische Mittel dieser drei Verhältnisse (0,74, 0,67, 1,01).
 Ebenso die Brückendichte $\rho$: gemessene Brücken der vier Regionen geteilt
 durch die Summe aus $\ell/1000$ mal stärkster Überflutung, geometrisch
-gemittelt (6,2, 9,5, 20,2).
+gemittelt (8,1, 7,6, 19,3).
 
 | Zeichen | Bedeutung |
 |---|---|
@@ -273,10 +273,10 @@ Anden-Anteil von Piura, Lambayeque und La Libertad (`daten/regionen.js`).
 
 | Region | $E$ | $\eta$ | $\ell$ | $\varphi$ | $\kappa$ | $\mu$ | $\lambda$ | $G_r$ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Tumbes | 257.000 | 3,5 | 1.003 | 0,4 | 1 | 0,37 | 0,3 | 197 |
-| Piura | 2.115.000 | 3,7 | 8.961 | 0,35 | 1 | 2,79 | 0,97 | 335 |
-| Lambayeque | 1.405.000 | 3,8 | 3.260 | 0,25 | 0,9 | 2,57 | 3,51 | 447 |
-| La Libertad | 2.056.560 | 3,7 | 8.879 | 0,2 | 0,7 | 2,8 | 0,37 | 27 |
+| Tumbes | 257.000 | 3,5 | 1.003 | 0,4 | 1 | 0,365 | 0,3 | 198 |
+| Piura | 2.115.000 | 3,7 | 8.961 | 0,35 | 1 | 2,74 | 0,98 | 329 |
+| Lambayeque | 1.405.000 | 3,8 | 3.260 | 0,25 | 0,9 | 2,57 | 3,61 | 447 |
+| La Libertad | 2.056.560 | 3,7 | 8.879 | 0,2 | 0,7 | 2,8 | 0,38 | 27,1 |
 | El Oro | 714.592 | 3,2 | – | 0,25 | 0,6 | 1,43 | 0,5 | 857 |
 | Guayas | 4.391.923 | 3,3 | – | 0,2 | 0,5 | 1,77 | 0,5 | 1088 |
-| Manabí | 1.592.840 | 3,3 | – | 0,25 | 0,5 | 0,89 | 0,2 | 733 |
+| Manabí | 1.592.840 | 3,3 | – | 0,25 | 0,5 | 1,2 | 0,2 | 780 |

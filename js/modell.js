@@ -13,12 +13,12 @@ export const FAKTOREN = {
   pazifikNino12: 4.0,      // °C Abweichung Niño 1+2 bei voller Pazifik-Stärke
   kuesteNino12: 1.5,       // °C Abweichung Niño 1+2 bei voller Küsten-Erwärmung
   pazifikKueste: 7.5,      // °C Abweichung vor Piura aus dem Pazifik-Anteil (andere Regionen: messFaktor / messBezug)
-  kuesteKueste: 7.0,       // °C Abweichung direkt an der Küste aus dem Küsten-Anteil
-  regenSchwelle: 26.9,     // °C, ab hier bilden sich über dem Meer Gewitterwolken
-  regenFaktor: 1062,        // mm/Monat je (°C über Schwelle)^regenExponent
+  kuesteKueste: 9.0,       // °C Abweichung direkt an der Küste aus dem Küsten-Anteil
+  regenSchwelle: 26.94,    // °C, ab hier bilden sich über dem Meer Gewitterwolken
+  regenFaktor: 1081,        // mm/Monat je (°C über Schwelle)^regenExponent
   regenExponent: 1,
   anomalieWeich: 8,       // °C: ab dieser Erwärmung des Küstenmeers weiche Begrenzung
-  anomalieGrenze: 10,     // °C: mehr Erwärmung an der Küste wurde nie gemessen (1983, 1998 etwa +8 bis +10)
+  anomalieGrenze: 11.5,   // °C: höchste Erwärmung an der Küste (gemessen vor Paita bis +11,3 im Dezember 2026)
   sstWeich: 29.5,           // °C: ab hier wird das Küstenmeer weich begrenzt
   sstGrenze: 31.5,          // °C: wärmer wird tropisches Küstenmeer praktisch nicht (Verdunstung, Durchmischung)
   regenMax: 541,          // mm/Monat: mehr zusätzlicher Regen ist auch bei extremer Wärme kaum möglich
@@ -29,20 +29,20 @@ export const FAKTOREN = {
   abflussRest: 0.3,        // Anteil des Abflusses, der in den nächsten Monat nachläuft
   vorsorgeGrenze: { gering: 0.7, mittel: 1.0, hoch: 1.5 },
   vorsorgeObdachlos: { gering: 0.35, mittel: 0.25, hoch: 0.15 },
-  hausZerstoert: 0.75,       // Anteil der Haushalte ohne Obdach, deren Haus zerstört ist (kalibriert)
-  brueckenDichte: 10.2,      // zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung (kalibriert)
+  hausZerstoert: 0.79,       // Anteil der Haushalte ohne Obdach, deren Haus zerstört ist (kalibriert)
+  brueckenDichte: 10.6,      // zerstörte Brücken je 1000 km Straßennetz bei voller Überflutung (kalibriert)
   ernteAnteil: 0.6,
   dengueRate: 0.002,       // Fälle je Einwohner bei vollem Risiko
   dengueRegen: 300,        // mm Regenüberschuss für volles Risiko
   dengueWaerme: 24,        // °C Meerestemperatur, ab der Mücken sich stark vermehren
   messKueste: 1,           // Messmodus: Küstenabweichung je °C Niño-1+2-Abweichung (mal messFaktor der Region)
-  messBezug: 2.79,         // messFaktor von Piura: Bezug für den freien Modus
+  messBezug: 2.74,         // messFaktor von Piura: Bezug für den freien Modus
   messBasis: 0.5,          // Messmodus: Anteil, der unabhängig vom kuestenFaktor wirkt (ohne messFaktor der Region)
-  andenFaktor: 42.6,        // mm Zufluss aus den Anden je °C Erwärmung in Niño 1+2 und Monat (mal andenAnteil der Region)
-  saisonFreiAb: 28.8,         // °C Küstenmeer: ab hier verlängert sich die Regenzeit über das Monatsgewicht hinaus
+  andenFaktor: 41.4,        // mm Zufluss aus den Anden je °C Erwärmung in Niño 1+2 und Monat (mal andenAnteil der Region)
+  saisonFreiAb: 28.84,        // °C Küstenmeer: ab hier verlängert sich die Regenzeit über das Monatsgewicht hinaus
   saisonFreiBreite: 2,      // °C: so viel wärmer, und es herrscht volle Regenzeit
   // Wie stark warmes Meer im jeweiligen Kalendermonat Regen auslöst (Jan..Dez)
-  saison: [1, 1, 1, 1, 0.47, 0.1, 0.05, 0.05, 0.05, 0.05, 0.17, 0.17],
+  saison: [1, 1, 1, 1, 0.458, 0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.117],
 };
 
 
