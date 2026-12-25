@@ -69,35 +69,44 @@ Quelle: https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices
 | 1997/98 | +3,73 °C, Nov/Dez 1997 (M) | 1.650 mm (S, aus Dez–Apr 1.802 mm, Takahashi 2004) | 549.000 damnificados (M, INDECI, Untergrenze) |
 | 2017 | +1,83 °C, März 2017 (M) | 800 mm (S, Jan–Mär gemessen 764,6 mm, MDPI Remote Sensing 14(4):824) | 1.454.051 afectados + 285.453 damnificados (M, INDECI Boletín N°07, 04.07.2017) |
 | 2023 | +3,30 °C, Aug 2023 (M) | 800 mm (S, laut SENAMHI/COEN übertraf die Summe 2023 die von 2017) | 377.199 afectados + 65.289 damnificados (M, COEN 24.04.2023 über Infobae) |
-| 2026 | +5,68 °C, Nov 2026 (M, bisher höchster Wert seit 1982) | noch offen | noch offen |
+| 2026 | +5,68 °C, Nov 2026 (M, bisher höchster Wert seit 1982) | noch offen | noch offen, Zwischenstände unter [Aktuelle Lage 2026](#aktuelle-lage-2026) |
 
 Weitere Zahlen für die Ansicht „Echte Ereignisse“:
 - 2017 Peru: 162 Tote, 66.093 zerstörte Häuser (einschließlich unbewohnbarer, siehe unten), 64.431 Dengue-Fälle (INDECI/CDC, Aug 2017), 449 zerstörte Brücken (INDECI Boletín N°07, 04.07.2017).
 - 2023 Peru: 99 Tote (COEN 24.04.2023, INDECI nennt mit früherem Stand 84), 17.934 zerstörte oder unbewohnbare Häuser (6.107 destruidas und 11.827 inhabitables, INDECI über EFE/swissinfo 17.04.2023), 222.620 Dengue-Fälle und 381 Dengue-Tote (INDECI, CDC MMWR 73(4)).
 - 1997/98 Peru: 366–374 Tote, 344 zerstörte Brücken (INDECI, siehe „Zerstörte Brücken je Region“), 47.409 zerstörte Häuser (INDECI, Compendio Estadístico 1998, Abschnitt 3.4, bestätigt im Compendio 2002).
-- Häuser Ecuador (620 im Jahr 2023, 98 im Jahr 2026) zählen nur zerstörte Häuser. Sie sind mit dem Modell, das unbewohnbare einschließt, nur bedingt vergleichbar.
+- Häuser Ecuador (620 im Jahr 2023, 362 im Jahr 2026, Stand 24.12.) zählen nur zerstörte Häuser. Sie sind mit dem Modell, das unbewohnbare einschließt, nur bedingt vergleichbar.
 - Früher stand für Peru 2023 „6.197 zerstörte Häuser (INDECI 17.04.2023)“. Diese Zahl ließ sich am 04.12.2026 nicht bestätigen. Die einzige Quelle mit diesem Datum nennt 6.107.
 - 1997/98 Ecuador: 292 Tote, 63.896 afectados, 29.655 damnificados (Defensa Civil über OPS/WHO Crónicas).
 - 2023 Ecuador: 37 Tote, 134.087 Betroffene (SGR SITREP 111). 63 zerstörte Brücken, davon El Oro 10, Guayas 0, Manabí 1 (SNGR SitRep 119, ganzes Jahr 2023, S. 2–3).
 - 2023 Peru: 292 zerstörte Brücken (COEN über Andina, 24.04.2023). Ob Fußgängerbrücken mitgezählt sind, lässt der Artikel offen.
-- 2026 Ecuador (29.08.–24.11.2026): 27 Tote, 73.295 afectados und 41.454 damnificados (SNGR via El Mercurio). Eine früher notierte Summe von 114.148 passte nicht zu den Teilwerten (Summe 114.749) und ist gestrichen. Bei der Prüfung am 04.12.2026 fand eine Suche nur ältere SNGR-Stände (18.11.2026: 16 Tote, 56.224 afectados, 36.729 damnificados). Die Zahlen vom 24.11. sind daher nicht erneut bestätigt.
+- 2026 Ecuador (29.08.–24.12.2026): 89 Tote, 185.757 afectados, 183.452 damnificados, 362 zerstörte Häuser, 22 zerstörte Brücken (SNGR SitRep 165). Der frühere Stand vom 24.11.2026 (27 Tote, 73.295 afectados, 41.454 damnificados, über El Mercurio) ist ersetzt.
 - 2017 Küstenmeer Paita/Talara: +5 bis +6 °C im Februar/März (ENFEN Informe Técnico Extraordinario 001-2017).
 
 ## Aktuelle Lage 2026
 
-ENFEN Comunicado Oficial N° 21-2026 vom 30.11.2026 (über Presseberichte, canaln.pe, elperuano.pe): Alarm „El Niño Costero“, außergewöhnliche Stärke bis Februar 2027, stark bis Mai 2027. Niño 3.4 sehr stark bis Februar 2027. Regen an der Küste über normal im Sommer 2027 der Südhalbkugel (etwa Januar bis März). Flüsse Tumbes, Chira, Piura, La Leche, Jequetepeque über normal.
+Abgerufen am 25.12.2026.
+
+- **Niño 1+2:** November 2026 +5,68 °C (M, NOAA CPC `sstoi.indices`). Der Dezemberwert fehlt noch. Wochenwerte (NOAA CPC `wksst9120.for`, vorläufig): 2.12. +6,4 °C, 9.12. +6,4 °C, 16.12. +6,0 °C (M).
+- **ENFEN**, Comunicado Oficial N° 22-2026 vom 14.12.2026: El Niño Costero außergewöhnlich bis März 2027, stark im April und Mai, Ende zwischen Juli und August 2027. Gelesen über Cosmos Televisión (cosmos.pe/332484, 14.12.2026), die ENFEN-Seite lässt keinen automatischen Abruf zu. Das Original ist nicht geprüft. Nächste Mitteilung laut Suchergebnis am 30.12.2026.
+- **NOAA CPC**, ENSO Diagnostic Discussion vom 10.12.2026: El Niño Advisory. Der Höhepunkt im zentralen Pazifik wird in den nächsten ein bis zwei Monaten erwartet, danach Abschwächung.
+- **Regen Piura**, Station Miraflores, 1. bis 23. Dezember 2026: 443,9 mm (M, SENAMHI über Crónica Viva und La República, 23.12.2026, Zeitraum über El Comercio). Höchster Tageswert 150,4 mm am 10.12. Dezember 1997 an derselben Station: 165,0 mm. Der Wert ist ein Zwischenstand und steht in `daten/messreihen.js` als Dezember 2026. Nach Monatsende ersetzen.
+- **Region Piura:** etwas mehr als 40.000 afectados und damnificados, 6 Tote, vorläufig (INDECI Piura über Altavoz, 23.12.2026). Stand 02.12.2026: 10.698 afectados, 1.398 damnificados, 22 zerstörte und 662 unbewohnbare Häuser (INDECI über El Comercio, 03.12.2026). Eine Gesamtzahl für Peru fand sich nicht.
+- **Ecuador**, 29.08. bis 24.12.2026, 15:07 Uhr (M, SNGR, Infografik zu SitRep 165): 185.757 afectados, 183.452 damnificados, zusammen 369.209 „personas impactadas“, 89 Tote, 362 zerstörte Häuser, 22 zerstörte Brücken. Impactadas je Provinz: Los Ríos 117.721, Guayas 78.608, Manabí 66.664, Esmeraldas 52.029, El Oro 20.069.
+
+Vergleich mit dem Modell (Stand 25.12.2026, Verlauf „laut ENFEN“): Für Dezember 2026 rechnet das Modell in Piura 203 mm, gemessen sind bis zum 23. schon 443,9 mm. Das Modell ist dort im Dezember also deutlich zu trocken. 2026 geht nicht in die Kalibrierung ein, die Faktoren bleiben unverändert.
 
 ## Varianten 2026 (S)
 
-Gemessen ist Niño 1+2 bis November 2026 (+5,68 °C). Ab Dezember 2026 gibt es drei angenommene Verläufe in `daten/varianten2026.js`:
+Gemessen ist Niño 1+2 bis November 2026 (+5,68 °C). Ab Dezember 2026 gibt es drei angenommene Verläufe in `daten/varianten2026.js`. Für Dezember nutzen alle +6,2 °C nach den vorläufigen Wochenwerten:
 
 | Variante | Annahme | Niño 1+2 Dez / Feb / Apr / Jun |
 |---|---|---|
-| laut ENFEN (Standard) | außergewöhnlich bis Februar 2027, stark bis Mai, ab Juli neutral | +5,6 / +3,8 / +2,4 / +0,9 °C |
-| länger warm | zwei Monate länger: außergewöhnlich bis April, stark bis Juli | +5,7 / +5,4 / +4,0 / +2,2 °C |
-| rasches Ende | halbiert sich etwa alle zwei Monate wie nach dem Höhepunkt 2015/16, ab Juli neutral | +4,8 / +2,5 / +1,1 / +0,4 °C |
+| laut ENFEN (Standard) | außergewöhnlich bis März 2027, stark bis Mai, ab August neutral | +6,2 / +4,6 / +2,6 / +1,4 °C |
+| länger warm | zwei Monate länger: außergewöhnlich bis Mai, stark bis Juli | +6,2 / +5,8 / +4,4 / +2,4 °C |
+| rasches Ende | halbiert sich etwa alle zwei Monate wie nach dem Höhepunkt 2015/16, ab Juli neutral | +6,2 / +3,1 / +1,6 / +0,6 °C |
 
-Grundlage: ENFEN Comunicado Oficial N° 21-2026 vom 30.11.2026 (außergewöhnlich bis Februar, stark bis Mai 2027) und N° 20-2026 vom 13.11.2026 (Abklingen bis Juli 2027), https://www.gob.pe/institucion/senamhi/informes-publicaciones/8827660-comunicado-oficial-enfen-n-20-2026 und https://enfen.imarpe.gob.pe/comunicados/, abgerufen am 04.12.2026. Stärkeklassen nach dem ICEN (gleitendes Dreimonatsmittel von Niño 1+2): El Niño Costero ab 0,4 °C, mäßig ab 1,0 °C, stark ab 1,7 °C, außergewöhnlich ab 3,0 °C. Die Tests in `tests/varianten.test.js` prüfen diese Grenzen für jeden Verlauf. Näherung: ENFEN rechnet den ICEN mit ERSST, hier dient die OISST-Reihe von NOAA. Rasches Ende: NOAA Niño 1+2, Januar 2016 bei 59 % des Werts von November 2015. Die Verläufe sind Annahmen, keine Vorhersage.
+Grundlage: ENFEN Comunicado Oficial N° 22-2026 vom 14.12.2026 (siehe oben). Bis zum 24.12.2026 galten die Mitteilungen N° 21-2026 (30.11.2026, außergewöhnlich bis Februar, stark bis Mai) und N° 20-2026 (13.11.2026, Abklingen bis Juli 2027). Stärkeklassen nach dem ICEN (gleitendes Dreimonatsmittel von Niño 1+2): El Niño Costero ab 0,4 °C, mäßig ab 1,0 °C, stark ab 1,7 °C, außergewöhnlich ab 3,0 °C. Die Tests in `tests/varianten.test.js` prüfen diese Grenzen für jeden Verlauf. Näherung: ENFEN rechnet den ICEN mit ERSST, hier dient die OISST-Reihe von NOAA. Rasches Ende: NOAA Niño 1+2, Januar 2016 bei 59 % des Werts von November 2015. Die Verläufe sind Annahmen, keine Vorhersage.
 
 ## Zerstörte oder unbewohnbare Häuser je Region (`daten/messreihen.js`, `haeuser`)
 
@@ -274,13 +283,13 @@ geoBoundaries gbOpen ADM1, vereinfachte Fassung, Peru (gemeinfrei) und Ecuador (
 
 ## Messreihen (`daten/messreihen.js`)
 
-- Niño-1+2-Abweichung monatlich: NOAA CPC `sstoi.indices` (OISST v2, Basis 1991–2020), abgerufen am 04.12.2026, letzter Wert November 2026.
+- Niño-1+2-Abweichung monatlich: NOAA CPC `sstoi.indices` (OISST v2, Basis 1991–2020), abgerufen am 25.12.2026, letzter Monatswert November 2026.
 - Regen monatlich je Region: Piura Jan–Mär 2017 (MDPI Remote Sensing 14(4):824), Piura Feb 1998 (OPS/WHO Crónicas, Kap. 4), Guayaquil, Machala, Portoviejo Nov 1997 und Feb/Mär 1998 (INAMHI über CAF, Band Ecuador).
 - Regensummen: Piura Dez 1997–Apr 1998 1.802 mm (Takahashi 2004, Tabelle 1), Tumbes 3.200 mm und Chiclayo 380 mm Sep 1997–Apr 1998 (SENAMHI über Rocha, Cuadro 4), Tumbes ~750 mm und La Libertad ~300 mm Jan–Mär 2017 (SENAMHI-Karte, abgelesen).
 - Meer an der Küste: Paita Dez 1997–Apr 1998 über +8 °C (Takahashi 2004), Paita/Talara Feb–Mär 2017 +5 bis +6 °C (ENFEN Informe Técnico Extraordinario 001-2017).
 - Betroffene je Region (afectados + damnificados): Peru 2017 INDECI Boletín Estadístico N°07 (Stand 04.07.2017). Peru 1997/98 jeweils der höhere Wert aus INDECI (damnificados, über Rocha) und PREDES (población afectada, über Tapia 2004), Untergrenze. Ecuador 1997/98 Defensa Civil (OPS/WHO Crónicas, Kap. 10, Cuadro 8). Ecuador 2023 SNGR SitRep 119 (ganzes Jahr 2023).
 - Nicht gefunden: Monatsregen Piura 2023 und 1998 außer Februar, Betroffene je Region Peru 2023, Küstentemperatur als Monatsreihe.
-- Folgen je Land: siehe Tabelle „Kennzahlen“ und Zusatzzahlen oben. Peru 2026: noch keine Gesamtzahl. Ecuador 2026: SNGR 29.08.–24.11.2026.
+- Folgen je Land: siehe Tabelle „Kennzahlen“ und Zusatzzahlen oben. Peru 2026: noch keine Gesamtzahl. Ecuador 2026: SNGR SitRep 165, 29.08.–24.12.2026. Betroffene je Region 2026 sind Zwischenstände und als Untergrenze gekennzeichnet.
 - Aufbereitung: `python3 -I skripte/messreihen_aufbereiten.py daten/roh/noaa/sstoi.indices daten/messreihen.js`.
 
 Rand des Zeitfensters: Je Ereignis liegen die Messwerte der vier Monate vor Juni (`sstVor`) und nach November (`sstNach`) bei. Der Regler „Zeitpunkt“ schiebt damit echte Messwerte ins Fenster, statt den ersten oder letzten Wert zu wiederholen. Für 2026 gibt es noch keine Werte danach, dort gilt der letzte Wert des gewählten Verlaufs.

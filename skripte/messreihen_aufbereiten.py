@@ -45,6 +45,10 @@ REGEN = {
         'lambayeque': {'2022-12': 1.0, '2023-01': 3.1, '2023-02': 1.5, '2023-04': 0.5, '2023-05': 0.3, '2023-06': 0.0},
         'la_libertad': {'2022-12': 0.0, '2023-01': 0.3, '2023-02': 1.0, '2023-03': 5.8, '2023-04': 0.0, '2023-05': 0.0, '2023-06': 0.0},
     },
+    # Zwischenstand 1.–23. Dezember, SENAMHI Miraflores über Presse. Nach Monatsende ersetzen
+    '2026': {
+        'piura': {'2026-12': 443.9},
+    },
 }
 
 # Gemessene Regensummen über mehrere Monate, mm
@@ -73,7 +77,8 @@ KUESTE_SST = {
 }
 
 # Regionen, deren Meldung nur eine Untergrenze ist
-UNTERGRENZE = {'1982_83': ['tumbes', 'piura', 'lambayeque', 'la_libertad'], '1997_98': ['tumbes', 'piura', 'lambayeque', 'la_libertad']}
+UNTERGRENZE = {'1982_83': ['tumbes', 'piura', 'lambayeque', 'la_libertad'], '1997_98': ['tumbes', 'piura', 'lambayeque', 'la_libertad'],
+               '2026': ['piura', 'el_oro', 'guayas', 'manabi']}
 
 # Betroffene je Region (afectados + damnificados), Personen
 BETROFFENE = {
@@ -83,6 +88,8 @@ BETROFFENE = {
                 'el_oro': 7577, 'guayas': 36492, 'manabi': 26135},
     '2017': {'tumbes': 75084, 'piura': 464974, 'lambayeque': 182955, 'la_libertad': 466144},
     '2023': {'el_oro': 2355, 'guayas': 48012, 'manabi': 13635},
+    # Zwischenstände im laufenden Ereignis: Piura INDECI 23.12.2026 (vorläufig, gerundet), Ecuador SNGR SitRep 165
+    '2026': {'piura': 40000, 'el_oro': 20069, 'guayas': 78608, 'manabi': 66664},
 }
 
 # Zerstörte oder unbewohnbare Häuser je Region (INDECI). 1997/98 ohne eigene Kategorie
@@ -116,7 +123,7 @@ FOLGEN = {
         {'land': 'EC', 'betroffene': 134087, 'obdachlose': None, 'haeuser': 620, 'bruecken': 63, 'tote': 37, 'dengue': None},
     ],
     '2026': [
-        {'land': 'EC', 'betroffene': 73295, 'obdachlose': 41454, 'haeuser': 98, 'bruecken': None, 'tote': 27, 'dengue': None},
+        {'land': 'EC', 'betroffene': 185757, 'obdachlose': 183452, 'haeuser': 362, 'bruecken': 22, 'tote': 89, 'dengue': None},
     ],
 }
 
@@ -184,10 +191,16 @@ QUELLEN = {
     ],
     '2026': [
         {'de': 'NOAA CPC, Niño-1+2-Index (OISST, Basis 1991–2020), Stand November 2026', 'es': 'NOAA CPC, índice Niño 1+2 (OISST, base 1991–2020), a noviembre de 2026'},
-        {'de': 'SNGR Ecuador über El Mercurio (29.08.–24.11.2026): 73.295 Betroffene, 41.454 damnificados, 27 Tote, 98 zerstörte Häuser',
-         'es': 'SNGR Ecuador, según El Mercurio (29/08–24/11/2026): 73,295 afectados, 41,454 damnificados, 27 fallecidos, 98 viviendas destruidas'},
-        {'de': 'Peru: noch keine Gesamtzahl. ENFEN Comunicado Oficial N° 21-2026 vom 30.11.2026',
-         'es': 'Perú: aún no hay cifra consolidada. ENFEN Comunicado Oficial N° 21-2026 del 30/11/2026'},
+        {'de': 'Dezember 2026: vorläufige Wochenwerte von NOAA CPC (2., 9. und 16.12.): +6,4 / +6,4 / +6,0 °C',
+         'es': 'Diciembre de 2026: valores semanales preliminares de NOAA CPC (2, 9 y 16/12): +6.4 / +6.4 / +6.0 °C'},
+        {'de': 'SNGR Ecuador, SitRep 165 (29.08.–24.12.2026), ganzes Land: 185.757 Betroffene, 183.452 damnificados, 89 Tote, 362 zerstörte Häuser, 22 zerstörte Brücken. Je Provinz: El Oro 20.069, Guayas 78.608, Manabí 66.664',
+         'es': 'SNGR Ecuador, SitRep 165 (29/08–24/12/2026), todo el país: 185,757 afectados, 183,452 damnificados, 89 fallecidos, 362 viviendas destruidas, 22 puentes destruidos. Por provincia: El Oro 20,069, Guayas 78,608, Manabí 66,664'},
+        {'de': 'Regen Piura 1.–23. Dezember 2026: 443,9 mm, Station Miraflores (SENAMHI über Crónica Viva und La República, 23.12.2026). Zwischenstand, der Monat ist nicht zu Ende. Dezember 1997 dort: 165,0 mm',
+         'es': 'Lluvia en Piura del 1 al 23 de diciembre de 2026: 443.9 mm, estación Miraflores (SENAMHI según Crónica Viva y La República, 23/12/2026). Valor parcial, el mes no ha terminado. Diciembre de 1997 allí: 165.0 mm'},
+        {'de': 'Region Piura: etwas mehr als 40.000 Betroffene und damnificados, 6 Tote, vorläufig (INDECI Piura über Altavoz, 23.12.2026). Peru gesamt: noch keine Gesamtzahl',
+         'es': 'Región Piura: algo más de 40,000 afectados y damnificados, 6 fallecidos, preliminar (INDECI Piura según Altavoz, 23/12/2026). Perú total: aún no hay cifra consolidada'},
+        {'de': 'Verlauf „laut ENFEN“: Comunicado Oficial N° 22-2026 vom 14.12.2026 (über Cosmos)',
+         'es': 'Evolución «según ENFEN»: Comunicado Oficial N° 22-2026 del 14/12/2026 (según Cosmos)'},
     ],
 }
 

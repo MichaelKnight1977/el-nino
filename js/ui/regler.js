@@ -5,6 +5,8 @@ import { formatiereGrad, staerkeStufe } from '../spannen.js';
 import { SZENARIEN, wendeSzenarioAn, aendereRegler } from '../szenarien.js';
 import { erzeugeFeder } from '../feder.js';
 import { monatsText } from '../zeit.js';
+import { gemesseneSpitze } from '../herkunft.js';
+import { MESSREIHEN } from '../../daten/messreihen.js';
 import { VARIANTEN_2026 } from '../../daten/varianten2026.js';
 
 const STAERKE_TEXT = (v) => `${v} % · ${t(`regler.stufe.${staerkeStufe(v / 100)}`)}`;
@@ -25,11 +27,11 @@ const SCHIEBER = [
   { id: 'versatz', modus: 'mess', min: -4, max: 4, schritt: 1, aus: (p) => p.versatz ?? 0, ein: (v) => v, text: VERSATZ_TEXT, skala: 'regler.skala.versatz' },
 ];
 
-function gradText(s, wert, param) {
+function gradText(s, wert, param, szenarioId) {
   const sprache = aktuelleSprache();
   if (s.id === 'staerke') {
     const spitze = Math.max(0, ...(param.messkurve || []).filter(Number.isFinite));
-    return t('regler.staerke.grad', { grad: formatiereGrad(spitze * wert / 100, sprache), gemessen: formatiereGrad(spitze, sprache) });
+    return t('regler.staerke.grad', { grad: formatiereGrad(spitze * wert / 100, sprache), gemessen: formatiereGrad(gemesseneSpitze(MESSREIHEN[szenarioId]) ?? spitze, sprache) });
   }
   return t(`regler.${s.id}.grad`, { grad: formatiereGrad(erwaermungKueste(s.id, wert / 100), sprache) });
 }
@@ -111,7 +113,7 @@ export function erzeugeRegler(wurzel, { beiAenderung }) {
       eingabe.value = String(Math.round(wert));
       eingabe.style.setProperty('--fuellung', `${((wert - s.min) / (s.max - s.min)) * 100}%`);
       wurzel.querySelector(`#w-${s.id}`).textContent = s.text(Math.round(wert), jahr0());
-      if (s.grad) wurzel.querySelector(`#g-${s.id}`).textContent = gradText(s, Math.round(wert), param);
+      if (s.grad) wurzel.querySelector(`#g-${s.id}`).textContent = gradText(s, Math.round(wert), param, szenarioId);
     }
     const fn = wurzel.querySelector('#r-flussnaehe');
     const fnWert = param.flussnaehe == null ? 30 : Math.round(param.flussnaehe * 100);

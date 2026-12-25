@@ -84,7 +84,8 @@ export function erzeugeEreignisse(wurzel) {
   }
 
   // band: je Monat [kleinster, größter] Wert der angenommenen Verläufe, nur für ein laufendes Ereignis
-  function linienpaar(sel, x, y, modell, letzter, laeuft, band = null) {
+  // flaecheAb: x-Wert, ab dem es keine Messung mehr gibt
+  function linienpaar(sel, x, y, modell, letzter, laeuft, band = null, flaecheAb = null) {
     const mitte = (i) => x(i) + x.bandwidth() / 2;
     const linie = d3.line().defined((v) => v !== null).x((_, i) => mitte(i)).y(y).curve(d3.curveMonotoneX);
     if (laeuft && band) {
@@ -96,7 +97,7 @@ export function erzeugeEreignisse(wurzel) {
       const nachher = modell.map((v, i) => (i >= letzter ? v : null));
       sel.append('path').attr('class', 'e-modell').attr('d', linie(vorher));
       sel.append('path').attr('class', 'e-modell e-zukunft').attr('d', linie(nachher));
-      const xz = mitte(Math.min(17, letzter + 1));
+      const xz = flaecheAb ?? mitte(Math.min(17, letzter + 1));
       sel.append('rect').attr('class', 'e-zukunft-flaeche').attr('x', xz).attr('y', RAND.oben)
         .attr('width', x.range()[1] - xz).attr('height', y.range()[0] - RAND.oben);
       sel.append('text').attr('class', 'achse e-zukunft-text').attr('x', xz + 6).attr('y', RAND.oben + 12).text(t('ereig.zukunft'));
@@ -164,7 +165,9 @@ export function erzeugeEreignisse(wurzel) {
       sel.append('g').selectAll('rect').data(gemessen.map((v, i) => [v, i]).filter(([v]) => v !== null)).join('rect')
         .attr('class', 'e-balken').attr('x', ([, i]) => x(i)).attr('width', x.bandwidth())
         .attr('y', ([v]) => y(v)).attr('height', ([v]) => y(0) - y(v)).attr('rx', 2);
-      linienpaar(sel, x, y, modell, letzter, laeuft, bandRegen);
+      const letzterRegen = letzterMesswert(gemessen);
+      const ab = letzterRegen > letzter && letzterRegen < 17 ? x(letzterRegen + 1) - x.step() * 0.1 : null;
+      linienpaar(sel, x, y, modell, letzter, laeuft, bandRegen, ab);
       wurzel.querySelector('[data-art="regen"] .legende').innerHTML =
         eintrag('regen-s', t('ereig.gemessen')) + eintrag('e-modell-s', t('ereig.modell')) + bandEintrag;
       wurzel.querySelector('.ereig-leer').hidden = gemessen.some((v) => v !== null);

@@ -31,6 +31,6 @@ export const KENNZAHLEN = {
     sstSpitze: 5.68,
     regenPiuraJanApr: null,
     betroffenePeru: null,
-    quelle: 'NOAA CPC sstoi.indices, Stand November 2026; ENFEN Comunicado Oficial N° 21-2026 vom 30.11.2026',
+    quelle: 'NOAA CPC sstoi.indices, Stand November 2026, ENFEN Comunicado Oficial N° 22-2026 vom 14.12.2026',
   },
 };

@@ -87,3 +87,11 @@ test('1982/83: Messwerte belegt', () => {
   wahr(MESSREIHEN['1982_83'].untergrenze.includes('piura'), 'damnificados als Untergrenze');
 });
 
+test('2026: Zwischenstände vom Dezember', () => {
+  const m = MESSREIHEN['2026'];
+  gleich(m.regen.piura[6], 443.9, 'Piura-Miraflores 1.–23. Dezember 2026');
+  const ec = m.folgen.find((f) => f.land === 'EC');
+  gleich(ec.betroffene + ec.obdachlose, 369209, 'SNGR SitRep 165, personas impactadas');
+  for (const region of Object.keys(m.betroffene)) wahr(m.untergrenze.includes(region), `${region}: Zwischenstand ist Untergrenze`);
+  gleich(m.betroffene.guayas, 78608);
+});

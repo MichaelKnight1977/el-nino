@@ -13,3 +13,9 @@ export function gemessenerRegen(messung, regionId, monat) {
   const wert = reihe ? reihe[monat] : null;
   return Number.isFinite(wert) ? wert : null;
 }
+
+// Höchste gemessene Niño-1+2-Abweichung eines Ereignisses, sonst null. Angenommene Monate zählen nicht
+export function gemesseneSpitze(messung) {
+  const werte = messung ? messung.sstAnomalie.filter(Number.isFinite) : [];
+  return werte.length ? Math.max(...werte) : null;
+}

@@ -4,6 +4,7 @@
 
 | Datum      | Änderung |
 | ---------- | -------- |
+| 25.12.2026 | Szenario 2026 nachgeführt: Verläufe an ENFEN N° 22-2026 angepasst (außergewöhnlich bis März 2027, Ende Juli/August), Dezember nach Wochenwerten von NOAA, Regen in Piura 1.–23. Dezember, Betroffene in Piura und Ecuador als Zwischenstand, siehe [Aktuelle Lage 2026](daten/QUELLEN.md#aktuelle-lage-2026) |
 | 05.12.2026 | Modell für Peru verbessert nach der Prüfung an 1982/83: Regenzeit verlängert sich bei sehr warmem Meer, Zufluss aus den Anden folgt Niño 1+2, Zyklon Yaku 2023 nicht in La Libertad, Monatsregen der Flughafenstationen ergänzt, neu kalibriert. Trujillo und Chiclayo 1983 jetzt getroffen, Piura 1983 deutlich zu trocken. Ein Antrieb mit Satellitendaten der Küste wurde getestet und verworfen, siehe [Prüfung 1982/83](daten/QUELLEN.md#prüfung-198283) |
 | 04.12.2026 | Neues Szenario „1982/83 · Test“: unabhängiger Test des Modells mit einem Ereignis, das nicht in die Kalibrierung eingeht. Piura trifft die Regenmenge, nicht den Verlauf. Lambayeque und La Libertad verfehlt, siehe [Unabhängiger Test](daten/QUELLEN.md#prüfung-198283) |
 | 04.12.2026 | Gemessen und gerechnet gekennzeichnet: Herkunft je Glied der Wirkungskette („aus Messung“ oder „Modell“), gemessener Regen neben dem Modellwert, Summen als Modell betitelt mit Knopf zum Vergleich mit den Meldungen, Hinweis in der Kartenlegende, Modellkurven in den Diagrammen benannt |

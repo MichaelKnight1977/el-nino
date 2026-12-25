@@ -1,6 +1,6 @@
 # Projektstatus
 
-Stand: 05.12.2026
+Stand: 25.12.2026
 
 Der Simulator ist fertig und nutzbar. Keine laufenden Arbeitssitzungen.
 
@@ -8,13 +8,14 @@ Der Simulator ist fertig und nutzbar. Keine laufenden Arbeitssitzungen.
 
 | Priorität | Schritt |
 | --------- | ------- |
-| 1 | Szenario 2026 monatlich nachführen: neuen NOAA-Wert in die Messreihe, Verläufe in `daten/varianten2026.js` an die nächste ENFEN-Mitteilung anpassen |
+| 1 | Anfang Januar 2027 nachführen: Dezemberwert von NOAA in die Messreihe (Verläufe beginnen dann im Januar), ENFEN-Mitteilung vom 30.12.2026, Dezemberregen Piura für den ganzen Monat. Danach monatlich |
 | 2 | Nach der Regenzeit 2027 Regen und Betroffene mit den Meldungen von SENAMHI und INDECI abgleichen |
 | 3 | Piura 1983 offen: Das Modell trifft Piura 1997/98, aber nur 29 % des Regens 1983. Ein Antrieb für beide fehlt, siehe [Prüfung 1982/83](daten/QUELLEN.md#prüfung-198283) |
 | 4 | Fehlende Messwerte suchen, siehe [IDEEN.md](IDEEN.md) |
 
 ## Zuletzt abgeschlossen
 
+- 25.12.2026: Szenario 2026 mit Daten vom Dezember nachgeführt
 - 05.12.2026: Modell für Peru nach der Prüfung an 1982/83 verbessert und neu kalibriert, Satellitenantrieb der Küste getestet und verworfen
 - 04.12.2026: Unabhängiger Test des Modells an 1982/83
 - 04.12.2026: In der Simulation gekennzeichnet, was gemessen und was gerechnet ist
